@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionar: simplificar antes de automatizar | Del mapa al piloto</title>
+<meta name="description" content="Aprende a decidir, paso por paso, qué se elimina, se combina, se reordena o se simplifica antes de escribir código, y a reconocer los olores que señalan dónde puede haber una oportunidad.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="con-indice modulo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html" aria-current="page"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<article class="hoja" data-modulo="06">
+  <header class="cabecera">
+    <p class="paso">Paso 5: Cuestionar</p>
+    <h1>Cuestionar: simplificar antes de automatizar</h1>
+    <p class="resumen">Aprende a decidir, paso por paso, qué se elimina, se combina, se reordena o se simplifica antes de escribir código, y a reconocer los olores que señalan dónde puede haber una oportunidad.</p>
+    <p class="datos">Módulo 6 de 13, 55 min de lectura y práctica</p>
+    <div class="objetivos"><h2>Al terminar podrás</h2><ul><li>Aplicar ECRS a cada paso de un proceso y dejar la automatización para el final</li><li>Reconocer los ocho desperdicios en trabajo de oficina y clasificar cada paso por el valor que aporta</li><li>Ubicar la restricción del proceso antes de proponer qué acelerar</li><li>Registrar los olores de automatización como hipótesis, no como soluciones</li><li>Dibujar el proceso simplificado y validarlo con quienes lo ejecutan</li></ul></div>
+  </header>
+  <div class="columnas">
+    <div class="prosa">
+<p class="entrada">Ya tienes el mapa AS-IS y su línea base. La tentación es abrir el editor y automatizar los pasos más lentos tal como están. Este módulo pone un filtro antes: cada paso tiene que justificar que existe, y solo lo que sobreviva pasa a la escalera de soluciones del módulo 07.</p>
+
+<h2 id="automatizar-va-al-final">Automatizar va al final</h2>
+
+<p>La regla tiene nombre: ECRS. Eliminar, Combinar, Reordenar, Simplificar y, solo después, Automatizar. El orden importa por una razón de costo que <a href="https://blog.gembaacademy.com/?p=22165" rel="noopener">Gemba Academy</a> explica así: «la automatización va al final porque queremos evitar a toda costa automatizar procesos innecesarios, inconexos, mal ordenados y complejos». Una vez hecha la inversión, añade, es muy difícil volver atrás para eliminar o simplificar. El código que escribes hoy para copiar pedidos a una hoja es el argumento con el que mañana alguien defenderá que la hoja siga existiendo.</p>
+
+<p>La idea es vieja. En 1990 Michael Hammer la formuló en Harvard Business Review con la frase que todavía se cita: «Es hora de dejar de pavimentar los caminos de vacas. En lugar de incrustar procesos anticuados en silicio y software, deberíamos arrasarlos y empezar de nuevo» (<a href="https://folk.idi.ntnu.no/thomasos/paper/hammer_reengineering.pdf" rel="noopener">«Reengineering Work: Don't Automate, Obliterate»</a>; traducción propia). El contrapeso también es suyo: según <a href="https://www.computerworld.com/article/1726087/reengineering-revisited.html" rel="noopener">Computerworld</a>, en 1996 admitió que la reingeniería había olvidado a las personas. Por eso en este curso se cuestiona el paso, no a quien lo ejecuta, y se hace con esa persona en la mesa.</p>
+
+<aside class="aviso aviso-ejemplo">
+  <p class="aviso-titulo">Delivery Hero: primero quién aprueba, después el flujo</p>
+  <p>Según el <a href="https://n8n.io/case-studies/delivery-hero/" rel="noopener">caso publicado por n8n</a> (cifras del proveedor, no auditadas), el equipo de TI de Delivery Hero recibía unas 800 solicitudes al mes de recuperación de cuenta y cada empleado quedaba bloqueado 35 minutos en promedio. El primer cambio no fue técnico: la aprobación pasó de TI al jefe directo. Después un flujo de n8n conectó Okta, Jira y Google. El bloqueo bajó de 35 a 20 minutos, unas 200 horas menos al mes. Si hubieran automatizado la aprobación tal como estaba, tendrían una cola más rápida frente al aprobador equivocado.</p>
+</aside>
+
+<p>Las fuentes recientes dicen lo mismo con otras palabras. <a href="https://www.forrester.com/blogs/automation-builders-beware-dont-repeat-the-rpa-mistakes-with-agentic-automation/" rel="noopener">Forrester</a> recomienda identificar el problema de negocio y cuestionar el proceso antes de mejorarlo, y solo entonces decidir si la solución es un agente, un bot de RPA, una API o un proceso mejor. En la <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">encuesta State of AI 2026 de McKinsey</a> (1.719 participantes), casi tres cuartos de las empresas de alto desempeño rediseñan sus flujos de trabajo, frente a un cuarto del resto.</p>
+
+<p>En el método, este paso produce el primer peldaño de la escalera de soluciones: «eliminar o simplificar el paso». Todo lo que resuelvas aquí no hay que construirlo, probarlo ni mantenerlo. El módulo recorre cuatro lentes (desperdicio, valor, restricción y ECRS) y termina con la lista de olores que alimenta el paso 6.</p>
+
+<h2 id="los-ocho-desperdicios-en-trabajo-de-oficina">Los ocho desperdicios en trabajo de oficina</h2>
+
+<p>La primera lente es mirar el mapa buscando trabajo que no sirve a nadie. Lean lo clasifica en ocho tipos: eran siete, de Taiichi Ohno, y el octavo, el talento no utilizado, se sumó cuando Lean salió de la fábrica, según el <a href="https://www.lean.org/the-lean-post/articles/the-eight-wastes-of-lean/" rel="noopener">Lean Enterprise Institute</a>. Los ejemplos de oficina son de la <a href="https://oakland.edu/lean/resources/eight-wastes/" rel="noopener">Universidad de Oakland</a> (según el extracto consultado); los de la tercera columna, del caso Circuito.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Desperdicio</th>
+      <th>En trabajo de oficina</th>
+      <th>En Circuito (caso)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Defectos</td>
+      <td>Errores de digitación, documentos incompletos</td>
+      <td>3 % de las facturas sale con error de digitación; 6 % de los pedidos llega con la dirección incompleta</td>
+    </tr>
+    <tr>
+      <td>Sobreproducción</td>
+      <td>Más informes o copias de los que alguien usa</td>
+      <td>El pedido existe en Shopify, en el correo, en la hoja «Pedidos del día» y otra vez en Siigo</td>
+    </tr>
+    <tr>
+      <td>Esperas</td>
+      <td>Aprobaciones, reuniones que no arrancan</td>
+      <td>4 horas hasta que Sofía factura en la tarde; 40 minutos mientras Andrés revisa el correo por tandas</td>
+    </tr>
+    <tr>
+      <td>Talento no utilizado</td>
+      <td>Gente capacitada copiando y pegando</td>
+      <td>Andrés, líder de operaciones, copia pedidos, direcciones y números de guía</td>
+    </tr>
+    <tr>
+      <td>Transporte</td>
+      <td>Reenvíos y traspasos entre áreas (lectura del curso)</td>
+      <td>El pedido pasa de Andrés a Sofía, a bodega, de vuelta a Andrés y a Camila</td>
+    </tr>
+    <tr>
+      <td>Inventario</td>
+      <td>Bandejas llenas, archivos obsoletos</td>
+      <td>Pedidos acumulados en el correo entre tanda y tanda; la lista de «a los que hay que avisarles» en las notas del celular de Camila</td>
+    </tr>
+    <tr>
+      <td>Movimiento</td>
+      <td>Buscar archivos, duplicados en varias carpetas</td>
+      <td>Sofía alterna entre la ventana del correo del pedido y Siigo para digitar cada factura</td>
+    </tr>
+    <tr>
+      <td>Sobreprocesamiento</td>
+      <td>Métricas que nadie usa; calcular al centavo cuando basta un estimado</td>
+      <td>Por confirmar: el reporte semanal de ventas (P8, 2,5 horas). Hay que preguntarle a Laura qué cifras usa</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>La última fila está sin confirmar a propósito. El sobreprocesamiento crece sin que nadie lo decida y se esconde bien; según el Lean Enterprise Institute, solo se ve preguntándole al cliente interno «¿para qué usas esto?». Mientras no hagas esa pregunta, lo honesto es escribir «por confirmar».</p>
+
+<p>Usa la lista como recorrido: pasa por cada caja y cada flecha del mapa y anota la letra del desperdicio que veas. La línea base te dice cuánto pesa cada uno. En Circuito, las esperas suman 446 de los 460 minutos de lead time y los defectos cuestan 16,2 horas de retrabajo al mes.</p>
+
+<h2 id="analisis-de-valor-quien-pagaria-por-este-paso">Análisis de valor: quién pagaría por este paso</h2>
+
+<p>La segunda lente clasifica cada paso por el valor que aporta. <a href="https://www.isixsigma.com/dictionary/value-added/" rel="noopener">iSixSigma</a> propone tres pruebas: el paso transforma el entregable, al cliente le importa y pagaría por ello, y se hace bien a la primera. Con ellas salen tres categorías: valor para el cliente; valor para el negocio, que es necesario pero invisible para el cliente, y sin valor, que se elimina.</p>
+
+<p>Hay una prueba rápida para los casos dudosos: imagina el paso como una línea aparte en la factura. «Alistamiento y empaque» pasaría. «Copia de su pedido a una hoja de cálculo» no. Después colorea el mapa por categoría; la proporción de colores suele decir más que cualquier presentación.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Paso de P1</th>
+      <th>Min</th>
+      <th>Categoría</th>
+      <th>Por qué</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Copiar el pedido a la hoja «Pedidos del día»</td>
+      <td>2,0</td>
+      <td>Sin valor</td>
+      <td>No transforma nada: duplica lo que ya está en Shopify</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Verificar el pago en Wompi (20 % de los pedidos)</td>
+      <td>0,2</td>
+      <td>Valor para el negocio</td>
+      <td>Es un control: el cliente no lo ve, pero el negocio no despacha sin pago</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Digitar la factura en Siigo</td>
+      <td>3,0</td>
+      <td>Valor para el negocio</td>
+      <td>El negocio necesita que la factura exista; no necesita que alguien la digite</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Alistar y empacar</td>
+      <td>4,0</td>
+      <td>Valor para el cliente</td>
+      <td>Transforma el pedido en un paquete</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Generar la guía copiando la dirección</td>
+      <td>2,5</td>
+      <td>Valor para el cliente</td>
+      <td>Sin guía el paquete no viaja; copiar la dirección a mano es la parte que sobra</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Pegar la guía en Shopify y marcar enviado</td>
+      <td>1,0</td>
+      <td>Valor para el negocio</td>
+      <td>Deja el registro oficial del estado; hoy se logra redigitando</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Avisar al cliente por WhatsApp</td>
+      <td>1,5</td>
+      <td>Valor para el cliente</td>
+      <td>Al cliente le importa: 400 consultas al mes preguntan dónde está el pedido (P3)</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>La clasificación es de este curso sobre el caso Circuito y se puede discutir; lo que no se puede es saltarse la discusión. Con ella, los 14,2 minutos de trabajo se reparten en 8,0 de valor para el cliente, 4,2 de valor para el negocio y 2,0 sin valor. Si cuentas como valor agregado solo los 8,0 minutos, la eficiencia del ciclo es 8,0 ÷ 460 ≈ 1,7 %.</p>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">Clasifica el resultado, cuestiona la manera</p>
+  <p>«Valor para el negocio» no quiere decir «se queda como está». La categoría le pertenece al resultado del paso (que la factura exista, que el estado quede registrado). La forma de lograrlo, digitar mirando otra ventana, sigue en discusión. Y la tercera prueba, hacerlo bien a la primera, deja por fuera todo el retrabajo: las 9 horas de corregir facturas y las 7,2 de gestionar direcciones son desperdicio por definición.</p>
+</aside>
+
+<h2 id="la-restriccion-donde-se-atasca-de-verdad">La restricción: dónde se atasca de verdad</h2>
+
+<p>La tercera lente busca el único punto que fija la velocidad de todo el proceso. La teoría de restricciones lo resume en cinco pasos, según el <a href="https://www.tocinstitute.org/five-focusing-steps.html" rel="noopener">TOC Institute</a>: identificar la restricción, explotarla, subordinar lo demás a ella, elevarla y evitar que la inercia se vuelva la nueva restricción. La consecuencia para quien automatiza, que es criterio de este curso: acelerar un paso que no es el cuello de botella no acelera el proceso.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Paso</th>
+      <th>Qué significa</th>
+      <th>En el P1 de Circuito (ejemplo ilustrativo)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Identificar</td>
+      <td>Encontrar el punto donde el trabajo se acumula</td>
+      <td>La espera de la factura: 240 de los 446 minutos de espera. El pedido aguarda a que empiece el turno de Sofía</td>
+    </tr>
+    <tr>
+      <td>2. Explotar</td>
+      <td>Sacarle el máximo a la restricción con lo que ya hay</td>
+      <td>Que el tiempo de Sofía no se vaya en corregir: 36 facturas con error le cuestan 9 horas al mes</td>
+    </tr>
+    <tr>
+      <td>3. Subordinar</td>
+      <td>Organizar el resto alrededor de la restricción</td>
+      <td>Que la bodega no espere la factura para alistar, si se confirma que no la necesita dentro de la caja</td>
+    </tr>
+    <tr>
+      <td>4. Elevar</td>
+      <td>Ampliar la capacidad: comprar, contratar, automatizar</td>
+      <td>Crear la factura desde el pedido pagado (oportunidad O1 del caso)</td>
+    </tr>
+    <tr>
+      <td>5. Evitar la inercia</td>
+      <td>Volver al paso 1: la restricción cambió de lugar</td>
+      <td>Sin la cola de la factura, las esperas más largas pasan a ser las de 1 hora antes de empacar y antes de avisar</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>El TOC Institute advierte del error típico: saltar a «elevar» (contratar, comprar una herramienta) sin haber explotado ni subordinado. En automatización el salto se ve así: alguien propone un asistente que le ahorre a Sofía dos de los tres minutos por factura. Libera 40 horas al mes, y el lead time no se mueve ni un minuto, porque el pedido espera el horario de Sofía, no sus manos.</p>
+
+<p>Una prueba que puedes hacer con la línea base: «si este paso tardara cero, ¿cuánto bajaría el lead time?». Empacar en cero minutos quita 4 de 460. Quitar la cola de la factura quita 240, más de la mitad. La respuesta depende del resultado que el negocio definió en el paso 1: si busca entregar más rápido, manda la restricción; si busca liberar horas, manda el tiempo base. Casi siempre son pasos distintos, y conviene decirlo antes de priorizar.</p>
+
+<h2 id="ecrs-aplicado-al-p1-de-circuito">ECRS aplicado al P1 de Circuito</h2>
+
+<p>Con las tres lentes encima del mapa, cada paso recibe una decisión, siempre en el mismo orden: ¿se puede eliminar?; si no, ¿se puede combinar con otro?; si no, ¿va en otro momento o lo hace otra persona?; si no, ¿se puede hacer más simple? Lo que quede es candidato a automatizar.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Paso</th>
+      <th>Decisión</th>
+      <th>Qué cambia</th>
+      <th>Qué hay que validar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Copiar el pedido a la hoja</td>
+      <td>Eliminar</td>
+      <td>La hoja existe porque la bodega no tiene usuario de Shopify. Con usuario, la bodega trabaja sobre los pedidos pagados. No se automatiza la copia: se quita (O2)</td>
+      <td>Qué más hace la hoja hoy que nadie mencionó</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Verificar el pago en Wompi</td>
+      <td>Mantener</td>
+      <td>Es un control y solo afecta al 20 % de los pedidos. Sigue como excepción a cargo de Andrés</td>
+      <td>En el paso 6: si el estado del pago puede llegar sin que alguien lo consulte</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Digitar la factura</td>
+      <td>Reordenar</td>
+      <td>Sale del camino crítico: se emite en paralelo con el alistamiento, no antes. La digitación queda como candidata a integración (O1)</td>
+      <td>Si la bodega necesita la factura para despachar; se pregunta a Andrés y a Sofía</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Alistar y empacar</td>
+      <td>Mantener</td>
+      <td>Es el paso con valor para el cliente. Cambia de dónde lee: de la hoja a Shopify</td>
+      <td>Que Kevin y Daniela encuentren en Shopify lo que hoy ven en la hoja</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Generar la guía copiando la dirección</td>
+      <td>Simplificar</td>
+      <td>La dirección se valida en el checkout, donde nace el 6 % de incompletas, y deja de corregirse después (O3)</td>
+      <td>Qué campos faltan en las 72 direcciones incompletas de un mes</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Pegar la guía en Shopify</td>
+      <td>Combinar con el 5</td>
+      <td>Generar la guía y registrar el envío pasan a ser un solo paso (O3)</td>
+      <td>En el paso 6: la vía, que hoy es la pantalla del agregador</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Avisar al cliente por WhatsApp</td>
+      <td>Combinar con el 6</td>
+      <td>Registrar el envío dispara el aviso; nadie lleva una lista aparte de pendientes (O4)</td>
+      <td>Si al cliente le sirve el aviso por correo o lo espera por WhatsApp</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  subgraph cli["Cliente"]
+    A["Paga con dirección validada"]
+    G["Recibe el número de guía"]
+  end
+  subgraph ops["Operaciones"]
+    V["Verificar pago pendiente"]
+    D["Generar guía y registrar envío"]
+  end
+  subgraph bod["Bodega"]
+    B["Abrir pedidos pagados en Shopify"]
+    C["Alistar y empacar"]
+  end
+  subgraph con["Contabilidad"]
+    F["Emitir factura en Siigo"]
+  end
+  A -->|"pago aprobado"| B
+  A -->|"pago pendiente"| V
+  V --> B
+  B --> C
+  C --> D
+  D -->|"sale el aviso"| G
+  A --> F
+  </pre>
+  <figcaption>P1 simplificado (caso Circuito, propuesta por validar). Compáralo con el AS-IS: desaparece la hoja, la factura corre en paralelo y el aviso sale al registrar el envío. Todavía no dice con qué tecnología se hace cada cosa.</figcaption>
+</figure>
+
+<p>Cuenta lo que se logró sin elegir una sola herramienta. Eliminar el paso 1 quita 40 horas al mes (2,0 minutos × 1.200 pedidos) y una espera de 40 minutos. Sacar la factura del camino crítico quita otros 240 minutos de espera. Son 280 de los 446 minutos de cola, casi dos tercios, atados a dos decisiones que dependen de un usuario de Shopify para la bodega y de un acuerdo entre Andrés y Sofía. Esa cuenta es una estimación sobre la línea base; el efecto real se mide después del cambio.</p>
+
+<p>Lo que queda en el mapa (emitir la factura, generar la guía, enviar el aviso, verificar pagos pendientes) es lo que pasa al módulo 07 para decidir el tipo de solución. Ahí llegan menos pasos y mejor definidos que los siete del AS-IS.</p>
+
+<h3>La pregunta de hoja en blanco</h3>
+
+<p>ECRS es mejora incremental: parte del mapa actual y lo va podando, y por eso puede conservar cosas que nadie crearía hoy. Las grandes consultoras entran por el otro extremo, con el rediseño «base cero» y una sola pregunta: ¿cómo sería este proceso si lo diseñáramos hoy? McKinsey sostiene, según el extracto disponible de su <a href="https://www.mckinsey.com/capabilities/operations/our-insights/unlocking-enterprise-efficiencies-through-zero-based-design" rel="noopener">artículo sobre diseño base cero</a>, que aplicar RPA antes de rediseñar puede ser tiempo perdido; <a href="https://www.bain.com/insights/how-digital-technology-supercharges-zero-based-redesign/" rel="noopener">Bain</a> trabaja la misma idea.</p>
+
+<p>Ese enfoque tiene sus puntos ciegos: las cifras de ahorro son propias de cada firma y un rediseño completo es poco aplicable a una pyme. En este curso la pregunta se usa como contraste de diez minutos al terminar ECRS, no como proyecto. Si Circuito abriera mañana con Shopify, Wompi, Siigo y el agregador, ¿alguien propondría que una persona avise cada guía desde un celular? Si la respuesta es no y tu mapa simplificado todavía lo tiene, vuelve a mirar ese paso.</p>
+
+<h2 id="los-olores-de-automatizacion">Los olores de automatización</h2>
+
+<p>Un olor es una señal observable de que hay trabajo que una máquina podría hacer. La lista es una síntesis del curso para usar mientras observas; el primero, la silla giratoria (swivel chair), es un término de proveedores para la persona que copia o reteclea datos entre aplicaciones que no se hablan (<a href="https://web.pixiebrix.com/glossary/swivel-chair-integration" rel="noopener">glosario de PixieBrix</a>, según el extracto consultado). La última columna marca lo que apareció en Circuito.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Olor</th>
+      <th>Qué se observa</th>
+      <th>Hipótesis de solución</th>
+      <th>En Circuito (caso)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Silla giratoria: copiar y pegar entre sistemas</td>
+      <td>Dos ventanas abiertas, el mismo dato tecleado dos veces</td>
+      <td>Integración por API; RPA si no hay API</td>
+      <td>Sí. Sofía digita la factura mirando el correo del pedido; Andrés copia la dirección al agregador</td>
+    </tr>
+    <tr>
+      <td>Doble digitación</td>
+      <td>El pedido se captura en la tienda y otra vez en el ERP</td>
+      <td>Integración o funcionalidad nativa</td>
+      <td>Sí. El pedido de Shopify se vuelve a digitar en Siigo; la guía del agregador se pega en Shopify</td>
+    </tr>
+    <tr>
+      <td>Excel como pegamento</td>
+      <td>Exportar un CSV, limpiarlo y volver a importarlo; macros que solo una persona entiende</td>
+      <td>Integración, base de datos compartida o reporte nativo</td>
+      <td>Sí. Tres hojas: «Pedidos del día», «Inventario bodega» y «Garantías»</td>
+    </tr>
+    <tr>
+      <td>Correo o WhatsApp como cola de trabajo</td>
+      <td>«Reenvíame el pedido»; estados que viven en la memoria de alguien</td>
+      <td>Formulario y cola con estados; IA para clasificar lo que entra</td>
+      <td>Sí. Andrés trabaja desde las notificaciones de Gmail; Camila guarda en notas a quién falta avisarle</td>
+    </tr>
+    <tr>
+      <td>Reportes manuales periódicos</td>
+      <td>Cada lunes alguien arma el mismo informe</td>
+      <td>Reporte programado o panel</td>
+      <td>Sí. P8: 2,5 horas cada lunes</td>
+    </tr>
+    <tr>
+      <td>Aprobaciones por correo</td>
+      <td>Hilos de «¿me apruebas?» sin trazabilidad</td>
+      <td>Flujo de aprobación con reglas y registro</td>
+      <td>No se observó</td>
+    </tr>
+    <tr>
+      <td>Conciliaciones</td>
+      <td>Cruzar dos listados para encontrar diferencias</td>
+      <td>Regla determinista; IA solo para explicar excepciones</td>
+      <td>Sí. P5: Wompi, banco y Siigo, 3 horas por semana</td>
+    </tr>
+    <tr>
+      <td>Seguimiento manual</td>
+      <td>Recordatorios, «¿ya pagó?», «¿ya llegó?»</td>
+      <td>Disparadores por tiempo o por evento</td>
+      <td>Sí. La verificación de pagos pendientes y las 400 consultas al mes de P3</td>
+    </tr>
+    <tr>
+      <td>Persona cuello de botella</td>
+      <td>Solo una persona «sabe hacerlo»</td>
+      <td>Estandarizar primero; después automatizar</td>
+      <td>Sí. Sofía es la única persona de contabilidad y trabaja medio tiempo</td>
+    </tr>
+    <tr>
+      <td>Triage de texto libre</td>
+      <td>Leer cada mensaje para decidir a quién le toca</td>
+      <td>IA como paso de clasificación y extracción</td>
+      <td>Sí. Camila y Julián leen cada conversación de WhatsApp (P2, P3 y P4)</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">Un olor dice dónde mirar, no qué construir</p>
+  <p>La tercera columna es una hipótesis, y la primera pregunta sigue siendo si el paso debe existir. La hoja «Pedidos del día» huele a «Excel como pegamento» y la hipótesis de la tabla dice «integración». ECRS dijo otra cosa: eliminarla. Quien salta del olor a la solución termina integrando con cuidado una hoja que sobraba.</p>
+</aside>
+
+<p>Hay una señal más, reciente. En la muestra del <a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf" rel="noopener">informe del MIT NANDA de 2025</a>, el 40 % de las empresas había comprado una suscripción oficial a un modelo de lenguaje, pero en más del 90 % los trabajadores usaban herramientas personales de IA para su trabajo. Como recomendación del curso, pregunta en qué tareas usa cada persona un asistente de IA por su cuenta: te está mostrando dónde siente que el trabajo es repetitivo, y también por dónde salen datos de la empresa sin control.</p>
+
+<p>En la lista de olores anota cuatro cosas por fila: el olor, el paso donde aparece, la evidencia (qué viste o qué número lo respalda) y la hipótesis. Con evidencia, «Sofía hace doble digitación» se vuelve «1.200 facturas al mes digitadas a mano, 3 % con error, 9 horas de corrección».</p>
+
+<h2 id="como-cuestionar-un-paso-sin-perder-al-equipo">Cómo cuestionar un paso sin perder al equipo</h2>
+
+<p>Cuestionar un paso es cuestionar algo que una persona hace todos los días, a veces desde hace años. Las preguntas que funcionan apuntan al paso y a su razón de ser, y se hacen a quien lo ejecuta y a quien recibe su resultado. Estas son literales; puedes leerlas tal cual.</p>
+
+<ul class="preguntas">
+  <li>«¿Para qué usas esto?» <span class="para-que">Se le hace a quien recibe la salida del paso. Es la única forma de ver el sobreprocesamiento (Lean Enterprise Institute).</span></li>
+  <li>«¿Para qué sirve esta actividad y quién necesita su salida?» <span class="para-que">Si nadie puede nombrar a quien la necesita, el paso es candidato a eliminar (pregunta de Gemba Academy).</span></li>
+  <li>«¿Qué pasaría si quitáramos este paso por completo?» <span class="para-que">Obliga a nombrar el riesgo real que el paso cubre, si cubre alguno (<a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework" rel="noopener">Iyara Labs</a>).</span></li>
+  <li>«¿Qué dejarías de hacer mañana si pudieras?» <span class="para-que">Saca a la luz lo que el propio operador considera que sobra (<a href="https://www.lowcode.agency/blog/zapier-automation-audit" rel="noopener">LOW/CODE Agency</a>).</span></li>
+  <li>«¿Qué atajos existen hoy y por qué se crearon?» <span class="para-que">La razón del atajo es la causa que hay que resolver. En Circuito: la hoja nació porque la bodega no tiene usuario de Shopify (<a href="https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=1539" rel="noopener">Universidad de Arkansas</a>).</span></li>
+  <li>«¿Por qué?», varias veces seguidas. <span class="para-que">Para pasar del síntoma a la causa; el cinco de los <a href="https://www.lean.org/lexicon-terms/5-whys/" rel="noopener">5 porqués</a> no es literal. ¿Por qué llega incompleta la dirección? ¿Por qué el checkout la deja pasar?</span></li>
+  <li>«Si lo diseñáramos hoy, ¿cómo sería?» <span class="para-que">La pregunta de hoja en blanco, como contraste al final.</span></li>
+</ul>
+
+<p>Dos advertencias de la <a href="https://sheffield.pressbooks.pub/workarounds/chapter/discovery/" rel="noopener">guía de la Universidad de Sheffield sobre atajos</a> (según el extracto consultado): nadie tiene incentivo para confesar un atajo, y si eliminas uno tienes que reemplazarlo por algo. La hoja «Pedidos del día» resuelve un problema real de la bodega; quitarla sin darle a Kevin y a Daniela otra forma de ver los pedidos solo consigue que aparezca otra hoja.</p>
+
+<h3>Errores frecuentes</h3>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Error</th>
+      <th>Cómo se ve</th>
+      <th>Cómo evitarlo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Automatizar lo que debería eliminarse</td>
+      <td>Un script que copia pedidos a la hoja más rápido</td>
+      <td>Preguntar en cada paso «¿y si lo quitamos?» antes de estimar cómo se automatiza</td>
+    </tr>
+    <tr>
+      <td>Herramienta primero</td>
+      <td>La conversación empieza por la plataforma. Según la agencia <a href="https://somosidle.com/blog-automatizacion-pymes-latinoamerica-casos-reales/" rel="noopener">Idle</a>, los proyectos que fallan en la región eligieron la herramienta antes de mapear el proceso</td>
+      <td>La herramienta se decide al final, en los pasos 6 y 8</td>
+    </tr>
+    <tr>
+      <td>Tratar el olor como diagnóstico</td>
+      <td>«Hay Excel, entonces integración»</td>
+      <td>El olor entra a la lista como hipótesis y pasa primero por ECRS</td>
+    </tr>
+    <tr>
+      <td>Acelerar lo que no es la restricción</td>
+      <td>Ahorrar minutos de digitación cuando el pedido espera 4 horas</td>
+      <td>Ubicar la restricción con la línea base; explotar y subordinar antes de elevar</td>
+    </tr>
+    <tr>
+      <td>Excepciones primero</td>
+      <td>La discusión se va al caso raro y el camino frecuente queda igual</td>
+      <td>Simplificar el camino frecuente; las excepciones siguen yendo a una persona</td>
+    </tr>
+    <tr>
+      <td>Ignorar al operador</td>
+      <td>El proceso simplificado se diseña sin quien lo ejecuta. <a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/" rel="noopener">Lilach Bullock</a> cuenta un caso de 4.000 USD en software sin usar porque nadie capacitó al equipo</td>
+      <td>El operador es coautor del mapa simplificado</td>
+    </tr>
+    <tr>
+      <td>Quitar un atajo sin reemplazo</td>
+      <td>Se prohíbe la hoja y aparece otra</td>
+      <td>Resolver la causa del atajo antes de eliminarlo</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<aside class="adhesivo">
+  <p class="adhesivo-titulo">Entregable del paso 5</p>
+  <p>Dos documentos. El proceso simplificado: el mapa después de ECRS, con la decisión de cada paso del AS-IS (eliminar, combinar, reordenar, simplificar o mantener) y lo que falta validar. Y la lista de olores: olor, paso, evidencia e hipótesis de solución. Está terminado cuando ningún paso quedó sin decisión y quienes ejecutan el proceso revisaron el mapa nuevo.</p>
+</aside>
+
+<section class="ejercicio">
+  <h3>Aplícalo: pasa tu proceso por el filtro</h3>
+  <ol>
+    <li>Toma el mapa y la línea base del módulo 05. Clasifica cada paso como valor para el cliente, valor para el negocio o sin valor, y suma los minutos de cada categoría.</li>
+    <li>Ubica la restricción: la espera más larga. Responde «si este paso tardara cero, ¿cuánto bajaría el lead time?» para los tres pasos que pensabas automatizar.</li>
+    <li>Recorre los pasos en orden y escribe una decisión ECRS para cada uno, con lo que habría que validar y con quién.</li>
+    <li>Dibuja el proceso simplificado. Cuenta cuántos pasos y cuántos minutos de espera quitaste sin elegir una herramienta.</li>
+    <li>Llena la lista de olores con evidencia: qué viste y qué número lo respalda.</li>
+    <li>Haz la pregunta de hoja en blanco y anota qué paso no sobrevivió.</li>
+    <li>Muéstrale el mapa nuevo a una persona que ejecute el proceso y pregúntale qué se rompería.</li>
+  </ol>
+  <p>Registra las decisiones y dibuja el mapa nuevo en la <a href="herramienta-ficha.html">ficha de proceso</a>. Para preparar la conversación con el equipo, apóyate en el <a href="banco-preguntas.html">banco de preguntas</a>.</p>
+  <details>
+    <summary>Ver una respuesta posible para un proceso de garantías</summary>
+    <p>Ejemplo ilustrativo sobre P4 de Circuito, del que el caso solo da el volumen (45 casos al mes, 25 minutos cada uno). Olores: la hoja «Garantías» (Excel como pegamento) y la lectura de cada mensaje del cliente (triage de texto libre). Antes de pensar en IA, las preguntas son de ECRS: ¿qué datos pide Julián en cada caso y cuáles usa de verdad?, ¿cuántos mensajes de ida y vuelta se evitarían si el cliente los enviara completos desde el primer contacto? Lo que quede después de simplificar es lo que se clasifica en el módulo 07.</p>
+  </details>
+</section>
+
+<section class="quiz">
+  <h2 id="comprueba-lo-aprendido">Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">En un cliente, una persona copia cada pedido de la tienda a una hoja de cálculo que usa la bodega. El gerente te pide un script que haga esa copia sola. ¿Cuál es tu primer movimiento?</p>
+    <ul>
+      <li data-op="a">Escribir el script: es simple, de alto volumen y libera horas de inmediato.</li>
+      <li data-op="b">Proponer una integración por API entre la tienda y la hoja, que es más robusta que un script.</li>
+      <li data-op="c">Preguntar por qué existe la hoja y si la bodega puede trabajar directamente sobre los pedidos de la tienda.</li>
+    </ul>
+    <p class="q-porque">Eliminar va antes que automatizar. Si la hoja existe solo porque la bodega no tiene acceso a la tienda, el script y la integración automatizan un paso que sobra, y después será más difícil quitarlo.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">En el análisis de valor, «digitar la factura en el sistema contable» queda como valor para el negocio. ¿Qué implica esa clasificación?</p>
+    <ul>
+      <li data-op="a">Que el resultado (la factura emitida) se conserva y la manera de producirlo se puede cambiar.</li>
+      <li data-op="b">Que el paso no se toca, porque es necesario.</li>
+      <li data-op="c">Que el paso se elimina, porque el cliente no pagaría por él.</li>
+    </ul>
+    <p class="q-porque">Valor para el negocio significa necesario pero invisible para el cliente. Se conserva el resultado y se busca la forma más barata de lograrlo; no se elimina (eso es para los pasos sin valor) ni queda intocable.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">En el P1 de Circuito, la bodega propone reorganizar la mesa de empaque para bajar ese paso de 4 a 3 minutos. Si el objetivo es entregar más rápido, ¿qué efecto tendrá?</p>
+    <ul>
+      <li data-op="a">Grande: empacar es el paso con más tiempo de proceso.</li>
+      <li data-op="b">Casi ninguno: el pedido sigue esperando 4 horas a que se emita la factura.</li>
+      <li data-op="c">Negativo: mejorar un paso manual retrasa la automatización.</li>
+    </ul>
+    <p class="q-porque">Un minuto menos sobre un lead time de unos 460 minutos no se nota mientras la restricción sea la cola de la factura. La mejora no hace daño, pero no ataca el cuello de botella.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Observando a un equipo ves hilos de correo con el asunto «¿me apruebas este descuento?». ¿Qué escribes en la lista de olores?</p>
+    <ul>
+      <li data-op="a">«Construir flujo de aprobación con reglas», y lo paso a la matriz de prioridades.</li>
+      <li data-op="b">El olor, la evidencia y la hipótesis de un flujo de aprobación, con una pregunta pendiente: si esa aprobación debe existir y quién debería darla.</li>
+      <li data-op="c">Nada todavía: las aprobaciones son decisiones humanas y no se automatizan.</li>
+    </ul>
+    <p class="q-porque">El olor es una hipótesis con evidencia, no una orden de trabajo. Antes de construir el flujo hay que cuestionar la aprobación misma; en el caso de Delivery Hero, lo primero que cambió fue quién aprueba.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">El 6 % de los pedidos de Circuito llega con la dirección incompleta y alguien le escribe al cliente para completarla. ¿Qué propuesta respeta el orden de ECRS?</p>
+    <ul>
+      <li data-op="a">Validar la dirección en el checkout, para que el defecto no entre al proceso.</li>
+      <li data-op="b">Un agente de IA que detecte direcciones incompletas y le escriba al cliente.</li>
+      <li data-op="c">Asignar a una persona la revisión de todas las direcciones antes de generar la guía.</li>
+    </ul>
+    <p class="q-porque">Simplificar en el origen va antes que automatizar la corrección. El agente acelera un retrabajo que no debería existir, y la revisión manual agrega un paso de inspección a todos los pedidos por culpa del 6 %.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2 id="fuentes-de-este-modulo">Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://blog.gembaacademy.com/?p=22165" rel="noopener">Gemba Academy, blog sobre ECRS</a>: por qué la automatización va al final.</li>
+    <li><a href="https://folk.idi.ntnu.no/thomasos/paper/hammer_reengineering.pdf" rel="noopener">Michael Hammer, «Reengineering Work: Don't Automate, Obliterate», Harvard Business Review (1990)</a>: la cita de los caminos de vacas.</li>
+    <li><a href="https://www.computerworld.com/article/1726087/reengineering-revisited.html" rel="noopener">Computerworld, «Reengineering revisited»</a>: el reconocimiento de Hammer de que la reingeniería olvidó a las personas (consultada por extracto).</li>
+    <li><a href="https://n8n.io/case-studies/delivery-hero/" rel="noopener">n8n, caso Delivery Hero</a>: rediseñar quién aprueba antes de automatizar (cifras del proveedor).</li>
+    <li><a href="https://www.forrester.com/blogs/automation-builders-beware-dont-repeat-the-rpa-mistakes-with-agentic-automation/" rel="noopener">Forrester, blog sobre los errores de RPA y la automatización agéntica</a>: cuestionar el proceso antes de mejorarlo.</li>
+    <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">McKinsey, «The state of AI» (2026)</a>: proporción de empresas que rediseñan sus flujos de trabajo.</li>
+    <li><a href="https://www.lean.org/the-lean-post/articles/the-eight-wastes-of-lean/" rel="noopener">Lean Enterprise Institute, «The eight wastes of lean»</a>: origen de los ocho desperdicios y la pregunta «¿para qué usas esto?».</li>
+    <li><a href="https://oakland.edu/lean/resources/eight-wastes/" rel="noopener">Universidad de Oakland, «Eight wastes»</a>: ejemplos de oficina (consultada por extracto).</li>
+    <li><a href="https://www.isixsigma.com/dictionary/value-added/" rel="noopener">iSixSigma, «Value added»</a>: las tres pruebas, las categorías de valor y la eficiencia del ciclo.</li>
+    <li><a href="https://www.tocinstitute.org/five-focusing-steps.html" rel="noopener">TOC Institute, «Five focusing steps»</a>: los cinco pasos y el error de saltar a elevar.</li>
+    <li><a href="https://www.mckinsey.com/capabilities/operations/our-insights/unlocking-enterprise-efficiencies-through-zero-based-design" rel="noopener">McKinsey, diseño base cero</a> y <a href="https://www.bain.com/insights/how-digital-technology-supercharges-zero-based-redesign/" rel="noopener">Bain, rediseño base cero</a>: la pregunta de hoja en blanco (la página de McKinsey se consultó por extracto).</li>
+    <li><a href="https://web.pixiebrix.com/glossary/swivel-chair-integration" rel="noopener">PixieBrix, glosario: «swivel chair integration»</a>: definición de silla giratoria (consultada por extracto).</li>
+    <li><a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf" rel="noopener">MIT NANDA, informe sobre IA generativa en las empresas (2025)</a>: uso informal de herramientas personales de IA.</li>
+    <li><a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework" rel="noopener">Iyara Labs, «Audit, rank, ship»</a>; <a href="https://www.lowcode.agency/blog/zapier-automation-audit" rel="noopener">LOW/CODE Agency, auditoría de automatización</a>; <a href="https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=1539" rel="noopener">Universidad de Arkansas, guía de entrevistas de descubrimiento</a>: preguntas literales.</li>
+    <li><a href="https://www.lean.org/lexicon-terms/5-whys/" rel="noopener">Lean Enterprise Institute, «5 whys»</a>: del síntoma a la causa.</li>
+    <li><a href="https://sheffield.pressbooks.pub/workarounds/chapter/discovery/" rel="noopener">Universidad de Sheffield, descubrimiento de atajos</a>: nadie confiesa un atajo y hay que reemplazarlo (consultada por extracto).</li>
+    <li><a href="https://somosidle.com/blog-automatizacion-pymes-latinoamerica-casos-reales/" rel="noopener">Idle, casos de automatización en pymes de Latinoamérica</a>: el antipatrón de la herramienta primero (fuente comercial).</li>
+    <li><a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/" rel="noopener">Lilach Bullock, auditoría de IA para pequeñas empresas</a>: software sin usar por ignorar al operador.</li>
+  </ul>
+</section>
+    </div>
+    <nav class="en-pagina" aria-label="En esta página"><h2>En esta página</h2><ol><li><a href="#automatizar-va-al-final">Automatizar va al final</a></li><li><a href="#los-ocho-desperdicios-en-trabajo-de-oficina">Los ocho desperdicios en trabajo de oficina</a></li><li><a href="#analisis-de-valor-quien-pagaria-por-este-paso">Análisis de valor: quién pagaría por este paso</a></li><li><a href="#la-restriccion-donde-se-atasca-de-verdad">La restricción: dónde se atasca de verdad</a></li><li><a href="#ecrs-aplicado-al-p1-de-circuito">ECRS aplicado al P1 de Circuito</a></li><li><a href="#los-olores-de-automatizacion">Los olores de automatización</a></li><li><a href="#como-cuestionar-un-paso-sin-perder-al-equipo">Cómo cuestionar un paso sin perder al equipo</a></li><li><a href="#comprueba-lo-aprendido">Comprueba lo aprendido</a></li><li><a href="#fuentes-de-este-modulo">Fuentes de este módulo</a></li></ol></nav>
+  </div>
+  <footer class="cierre">
+    <button class="boton" type="button" id="marcar-hecho" aria-pressed="false">Marcar el módulo como completado</button>
+    <nav class="vecinos" aria-label="Módulo anterior y siguiente">
+      <a class="ant" href="modulo-05-medir.html"><small>Anterior</small>Medir: la línea base</a>
+      <a class="sig" href="modulo-07-clasificar.html"><small>Siguiente</small>Clasificar: qué tipo de solución necesita cada paso</a>
+    </nav>
+  </footer>
+</article>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/diagramas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del mapa al piloto: mapeo de procesos y automatización</title>
+<meta name="description" content="Curso para mapear los procesos de una empresa y decidir qué automatizar con software o con inteligencia artificial.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="inicio">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html" aria-current="page">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<div class="hoja"><section class="portada">
+  <h1>Del mapa al piloto</h1>
+  <p class="bajada">Un curso para mapear los procesos de una empresa, decidir qué conviene automatizar con software o con inteligencia artificial, y llevar la primera automatización a producción sin romper lo que ya funciona.</p>
+  <div class="fila-botones">
+    <a class="boton" href="modulo-00-empieza-aqui.html">Empezar por el método</a>
+    <a class="boton boton-secundario" href="herramienta-ficha.html">Mapear un proceso ahora</a>
+  </div>
+  <p id="resumen-progreso" hidden></p>
+</section>
+
+<section aria-labelledby="titulo-metodo">
+  <h2 class="solo-lector" id="titulo-metodo">El método: ocho pasos en tres fases</h2>
+  <div class="tablero">
+    <div class="carril">
+      <p class="carril-nombre">Entender<small>Cómo se trabaja hoy, con números</small></p>
+      <ol class="carril-pasos">
+        <li><a class="paso-nodo" href="modulo-02-encuadrar-inventariar.html"><span class="n">Paso 1</span><span class="verbo">Encuadrar</span><span class="pregunta">¿Qué resultado busca el negocio y qué queda fuera?</span><span class="entrega">Acta de alcance</span></a></li>
+        <li><a class="paso-nodo" href="modulo-02-encuadrar-inventariar.html"><span class="n">Paso 2</span><span class="verbo">Inventariar</span><span class="pregunta">¿Qué procesos y sistemas existen y quién responde por ellos?</span><span class="entrega">Inventario de procesos y sistemas</span></a></li>
+        <li><a class="paso-nodo" href="modulo-03-descubrir-entrevistas.html"><span class="n">Paso 3</span><span class="verbo">Descubrir</span><span class="pregunta">¿Qué pasa de verdad entre el disparador y el resultado?</span><span class="entrega">Mapa del estado actual</span></a></li>
+        <li><a class="paso-nodo" href="modulo-05-medir.html"><span class="n">Paso 4</span><span class="verbo">Medir</span><span class="pregunta">¿Cuántas veces, cuánto tarda, cuánto falla, cuánto cuesta?</span><span class="entrega">Línea base</span></a></li>
+      </ol>
+    </div>
+    <div class="carril">
+      <p class="carril-nombre">Decidir<small>Qué se quita, qué se automatiza y con qué</small></p>
+      <ol class="carril-pasos" start="5">
+        <li><a class="paso-nodo" href="modulo-06-cuestionar.html"><span class="n">Paso 5</span><span class="verbo">Cuestionar</span><span class="pregunta">¿Este paso debe existir?</span><span class="entrega">Proceso simplificado</span></a></li>
+        <li><a class="paso-nodo" href="modulo-07-clasificar.html"><span class="n">Paso 6</span><span class="verbo">Clasificar</span><span class="pregunta">¿Regla, integración, IA o agente?</span><span class="entrega">Oportunidades con su tipo de solución</span></a></li>
+        <li><a class="paso-nodo" href="modulo-08-priorizar.html"><span class="n">Paso 7</span><span class="verbo">Priorizar</span><span class="pregunta">¿Qué va primero y qué no se hace?</span><span class="entrega">Matriz y caso de negocio</span></a></li>
+      </ol>
+    </div>
+    <div class="carril">
+      <p class="carril-nombre">Construir<small>Lo mínimo, probado contra la línea base</small></p>
+      <ol class="carril-pasos" start="8">
+        <li><a class="paso-nodo" href="modulo-09-disenar-pilotar.html"><span class="n">Paso 8</span><span class="verbo">Diseñar y pilotar</span><span class="pregunta">¿Cómo se construye, se prueba y se opera?</span><span class="entrega">Ficha de automatización y piloto</span></a></li>
+        <li class="apoyo"><a class="paso-nodo" href="modulo-10-tecnologias-integracion.html"><span class="n">Con qué se construye</span><span class="verbo">Integración</span><span class="pregunta">API, webhooks, workflows, ejecución durable y pantalla.</span></a></li>
+        <li class="apoyo"><a class="paso-nodo" href="modulo-11-tecnologias-ia.html"><span class="n">Con qué se construye</span><span class="verbo">Modelos y agentes</span><span class="pregunta">Salidas estructuradas, herramientas, MCP y evaluaciones.</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="titulo-para-que">
+  <h2 id="titulo-para-que">Qué vas a saber hacer al terminar</h2>
+  <div class="dos-columnas">
+    <div class="prosa">
+      <ul>
+        <li>Levantar el proceso real de una empresa con entrevistas, observación y datos, y dibujarlo de forma que otra persona lo entienda.</li>
+        <li>Hacer las preguntas que destapan excepciones, reglas no escritas y trabajo que vive en Excel y WhatsApp.</li>
+        <li>Poner números a un proceso aunque nadie lo haya medido.</li>
+        <li>Distinguir lo que se elimina de lo que se integra, de lo que pide un modelo de lenguaje y de lo que justifica un agente.</li>
+        <li>Ordenar las oportunidades con un caso de negocio que incluya los costos de mantener.</li>
+        <li>Diseñar y pilotar una automatización con persona en el circuito, evaluaciones y dueño.</li>
+      </ul>
+    </div>
+    <div class="prosa">
+      <p>Está escrito para alguien que programa y quiere método. El hilo conductor es Circuito, una tienda en línea ficticia: la recorres de punta a punta y luego repites el recorrido con tu operación o con la de un cliente.</p>
+      <p>El contenido sale de cuatro investigaciones con fuentes enlazadas: metodologías de mapeo, criterios para identificar automatizaciones, tecnologías vigentes a finales de 2026 y la forma en que consultoras y agencias hacen un diagnóstico. El método toma de cada escuela la pieza que las demás no tienen. Puedes ver todo en <a href="fuentes.html">fuentes e investigación</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="titulo-modulos">
+  <h2 id="titulo-modulos">Módulos</h2>
+  <p class="bajada">Síguelos en orden la primera vez. Cada uno termina con un ejercicio sobre un proceso tuyo y cinco preguntas de comprobación. Tu avance se guarda en este navegador.</p>
+  <ol class="lista-llana">
+<li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span><span class="titulo">Empieza aquí: el método en una página<small>Los ocho pasos, la escalera de soluciones y la forma de recorrer el curso para terminar con un diagnóstico hecho, no solo leído.</small></span><span class="extra" data-duracion="20 min">20 min</span></a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span><span class="titulo">Qué es un proceso y por qué fallan las automatizaciones<small>Qué cuenta como proceso, en qué nivel de detalle mirarlo y por qué los proyectos de automatización e IA suelen fallar antes de que alguien escriba código.</small></span><span class="extra" data-duracion="55 min">55 min</span></a></li><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span><span class="titulo">Encuadrar el trabajo e inventariar procesos y sistemas<small>Cómo fijar el objetivo, el alcance y las reglas del diagnóstico, y dejar en una hoja todos los procesos y sistemas de la empresa para elegir cuáles mapear.</small></span><span class="extra" data-duracion="60 min">60 min</span></a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span><span class="titulo">Descubrir el proceso real: entrevistas, talleres y observación<small>Cómo levantar lo que de verdad pasa entre el disparador y el resultado: qué técnica usar, qué preguntar, cómo tratar a quien entrevistas y cómo comprobar lo que anotaste.</small></span><span class="extra" data-duracion="60 min">60 min</span></a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span><span class="titulo">Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión<small>Qué notación responde cada pregunta, cuánto detalle pide cada propósito y cómo pasar de las notas de entrevista a un mapa AS-IS que los actores reconozcan como suyo.</small></span><span class="extra" data-duracion="65 min">65 min</span></a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span><span class="titulo">Medir: la línea base<small>Aprende a poner cuatro números en cada paso del mapa y a armar la línea base contra la que se medirá cualquier automatización, incluso cuando la empresa no tiene datos.</small></span><span class="extra" data-duracion="55 min">55 min</span></a></li><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span><span class="titulo">Cuestionar: simplificar antes de automatizar<small>Aprende a decidir, paso por paso, qué se elimina, se combina, se reordena o se simplifica antes de escribir código, y a reconocer los olores que señalan dónde puede haber una oportunidad.</small></span><span class="extra" data-duracion="55 min">55 min</span></a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span><span class="titulo">Clasificar: qué tipo de solución necesita cada paso<small>Cómo decidir, paso por paso, si algo se elimina, se resuelve con lo que ya tienes, se integra por API, lleva IA como un paso o necesita un agente, y con qué controles.</small></span><span class="extra" data-duracion="80 min">80 min</span></a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span><span class="titulo">Priorizar: matriz, caso de negocio y hoja de ruta<small>Cómo ordenar las oportunidades con un puntaje simple, calcular un retorno que resista preguntas, decir por escrito qué no se hace y convertir el resultado en una hoja de ruta.</small></span><span class="extra" data-duracion="70 min">70 min</span></a></li><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span><span class="titulo">Diseñar, pilotar y operar<small>Convierte una oportunidad priorizada en un diseño TO-BE, pruébala en un piloto que no puede romper nada y déjala operando con dueño, alertas y reglas de datos claras.</small></span><span class="extra" data-duracion="75 min">75 min</span></a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span><span class="titulo">Tecnologías I: integración, workflows y pantalla<small>Qué herramientas cubren los peldaños 2 a 5 y 8 de la escalera, por qué unidad cobra cada una y cómo decidir entre conector, workflow, código propio y pantalla.</small></span><span class="extra" data-duracion="80 min">80 min</span></a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span><span class="titulo">Tecnologías II: modelos, agentes y sus protocolos<small>Cómo se usa un modelo de lenguaje como un paso más del flujo, cuánto cuesta, cuándo conviene un agente y qué controles van en el código y no en el prompt.</small></span><span class="extra" data-duracion="80 min">80 min</span></a></li><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span><span class="titulo">Caso integrador: Circuito de punta a punta<small>Los ocho pasos del método aplicados a una sola tienda, con el entregable real de cada paso: del acta de alcance al plan de piloto de la primera automatización.</small></span><span class="extra" data-duracion="90 min">90 min</span></a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span><span class="titulo">Llevarlo a clientes: el diagnóstico como servicio<small>Cómo empaquetar los ocho pasos en un diagnóstico de dos semanas para otra empresa: calendario, entregables, adaptación a la madurez del cliente y ética del oficio.</small></span><span class="extra" data-duracion="70 min">70 min</span></a></li>
+  </ol>
+</section>
+
+<section class="bloque" aria-labelledby="titulo-herramientas">
+  <h2 id="titulo-herramientas">Herramientas y referencia</h2>
+  <p class="bajada">Para usar mientras mapeas. Funcionan en el navegador y no envían tus datos a ningún servidor.</p>
+  <ul class="lista-llana">
+<li><a href="herramienta-ficha.html"><span class="num">A</span><span class="titulo">Ficha de proceso<small>Describe un proceso paso a paso y obtén sus métricas, la lectura de dónde se va el tiempo y el diagrama de carriles listo para copiar.</small></span></a></li><li><a href="herramienta-escalera.html"><span class="num">B</span><span class="titulo">Escalera de soluciones<small>Responde unas preguntas sobre un paso del proceso y obtén el tipo de solución que le corresponde, con el porqué y lo que debes verificar antes de construir.</small></span></a></li><li><a href="herramienta-matriz.html"><span class="num">C</span><span class="titulo">Matriz de oportunidades<small>Puntúa cada oportunidad, calcula su beneficio, su retorno y su recuperación, y obtén el orden en que conviene atacarlas.</small></span></a></li><li><a href="banco-preguntas.html"><span class="num">D</span><span class="titulo">Banco de preguntas<small>Preguntas de levantamiento por bloque. Marca las que necesitas y llévate el guion de tu próxima entrevista.</small></span></a></li><li><a href="plantillas.html"><span class="num">E</span><span class="titulo">Plantillas y prompts<small>Los documentos del método en Markdown y CSV, y los prompts para acelerar el diagnóstico con un modelo de lenguaje sin que invente lo que falta.</small></span></a></li><li><a href="glosario.html"><span class="num">F</span><span class="titulo">Glosario<small>Los términos del curso con una definición operativa y el módulo donde se usan.</small></span></a></li><li><a href="fuentes.html"><span class="num">G</span><span class="titulo">Fuentes e investigación<small>De dónde sale el contenido del curso, cómo se verificó cada dato y qué quedó pendiente de confirmar.</small></span></a></li>
+  </ul>
+</section></div>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

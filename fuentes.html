@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuentes e investigación | Del mapa al piloto</title>
+<meta name="description" content="De dónde sale el contenido del curso, cómo se verificó cada dato y qué quedó pendiente de confirmar.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="con-indice">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html" aria-current="page">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<article class="hoja">
+  <header class="cabecera">
+    <h1>Fuentes e investigación</h1>
+    <p class="resumen">De dónde sale el contenido del curso, cómo se verificó cada dato y qué quedó pendiente de confirmar.</p>
+  </header>
+  <div class="prosa">
+<p class="entrada">El curso se escribió a partir de cuatro investigaciones hechas el 29 de noviembre de 2026. Cada módulo enlaza sus fuentes al final; esta página explica el método y reúne las lecturas que más pesan.</p>
+
+<h2 id="las-cuatro-investigaciones">Las cuatro investigaciones</h2>
+<p>Los informes completos están en el repositorio, con la dirección de cada fuente junto a cada afirmación.</p>
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Informe</th><th>Qué cubre</th><th>Alimenta los módulos</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://github.com/ferbbo/curso-mapeo-procesos/blob/main/docs/investigacion/01-mapeo.md" rel="noopener">Metodologías de mapeo y levantamiento</a></td><td>Arquitectura de procesos, notaciones, técnicas de levantamiento, banco de preguntas, métricas, análisis Lean y herramientas para diagramar</td><td>1 a 6</td></tr>
+    <tr><td><a href="https://github.com/ferbbo/curso-mapeo-procesos/blob/main/docs/investigacion/02-identificacion.md" rel="noopener">Identificar, evaluar y priorizar automatizaciones</a></td><td>Criterios de automatizabilidad, árbol de decisión, workflow frente a agente, riesgos de la IA, retorno, tasas de fracaso, gobierno y protección de datos</td><td>1, 6, 7, 8 y 9</td></tr>
+    <tr><td><a href="https://github.com/ferbbo/curso-mapeo-procesos/blob/main/docs/investigacion/03-tecnologias.md" rel="noopener">Tecnologías vigentes a finales de 2026</a></td><td>Workflows, RPA y uso de computador, modelos, agentes y protocolos, documentos, canales, orquestación, integración, observabilidad y software de Colombia y Latinoamérica</td><td>10 y 11</td></tr>
+    <tr><td><a href="https://github.com/ferbbo/curso-mapeo-procesos/blob/main/docs/investigacion/04-auditoria.md" rel="noopener">Cómo se hace un diagnóstico en la práctica</a></td><td>Metodologías publicadas por consultoras y agencias, guiones, plantillas, uso de IA en el diagnóstico, pilotos, casos y antipatrones</td><td>2, 3, 9, 12 y 13</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="el-delta-que-se-tomo-de-cada-escuela">El delta: qué se tomó de cada escuela</h2>
+<p>Las cuatro investigaciones se cruzaron buscando dos cosas: lo que todas las escuelas hacen y lo que solo una aporta. El método del curso es el resultado.</p>
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Lo que hacen todas</th><th>Paso del método</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Empiezan por el problema de negocio, no por la herramienta</td><td>1. Encuadrar</td></tr>
+    <tr><td>Hablan con quien ejecuta el trabajo, además de quien lo dirige</td><td>3. Descubrir</td></tr>
+    <tr><td>Documentan el estado actual real: disparador, pasos, decisiones, excepciones, sistemas</td><td>2 y 3</td></tr>
+    <tr><td>Cuantifican frecuencia, tiempo, errores y costo</td><td>4. Medir</td></tr>
+    <tr><td>Simplifican antes de automatizar</td><td>5. Cuestionar</td></tr>
+    <tr><td>Separan «¿se puede?» de «¿vale la pena?»</td><td>6 y 7</td></tr>
+    <tr><td>Recomiendan pocos primeros pasos y un piloto medido antes de escalar</td><td>7 y 8</td></tr>
+    <tr><td>Nombran un dueño y validan con los participantes</td><td>3 y 8</td></tr>
+  </tbody>
+</table></div>
+<p>El aporte propio de cada escuela y su punto ciego están en el <a href="modulo-01-fundamentos.html">módulo 1</a>.</p>
+
+<h2 id="como-se-verifico-cada-dato">Cómo se verificó cada dato</h2>
+<p>Los informes marcan cada afirmación con su nivel de verificación, y los módulos respetan esas marcas.</p>
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Nivel</th><th>Qué significa</th><th>Cómo aparece en el curso</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Verificado</td><td>Se leyó la fuente primaria</td><td>Se afirma, con enlace</td></tr>
+    <tr><td>Secundario</td><td>Viene de un extracto, de prensa o de un comparador; la fuente primaria es de pago o no cargó</td><td>Se atribuye («según…») y se enlaza</td></tr>
+    <tr><td>Autorreportado</td><td>La cifra la publica el proveedor o la agencia que hizo el trabajo</td><td>Se dice quién la reporta</td></tr>
+    <tr><td>No verificado</td><td>No se encontró fuente fiable</td><td>No se usa como hecho</td></tr>
+    <tr><td>Propuesta del curso</td><td>Síntesis propia a partir de varias fuentes</td><td>Se presenta como recomendación</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">Lo que caduca primero</p>
+  <p>Precios, nombres de producto y disponibilidad de las API. En 2026 cambiaron de modelo de cobro varias plataformas de workflows y WhatsApp, y hubo adquisiciones y retiros de productos de agentes. Confirma en la página oficial el día que tomes una decisión de compra.</p>
+</aside>
+
+<h2 id="lecturas-que-mas-pesan">Lecturas que más pesan</h2>
+<h3>Mapear y medir</h3>
+<ul>
+  <li><a href="https://www.apqc.org/process-frameworks/pcf-faqs" rel="noopener">APQC, preguntas frecuentes del Process Classification Framework</a>: el inventario como lista de selección.</li>
+  <li><a href="https://docs.camunda.io/docs/components/best-practices/modeling/creating-readable-process-models/" rel="noopener">Camunda, «Creating readable process models»</a> y <a href="https://www.vdaalst.com/publications/p574.pdf" rel="noopener">Mendling, Reijers y van der Aalst, «Seven process modeling guidelines»</a>: reglas de calidad de un modelo.</li>
+  <li><a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/" rel="noopener">SAP Signavio, errores al mapear procesos</a>.</li>
+  <li><a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm" rel="noopener">Red Hat, «Metrics-based process mapping»</a>: tiempo de proceso, tiempo total y porcentaje completo y correcto.</li>
+  <li><a href="https://leanblog.org/2007/07/3-forms-of-any-process" rel="noopener">Mark Graban, las tres formas de un proceso</a>.</li>
+  <li><a href="https://www.lean.org/the-lean-post/articles/the-eight-wastes-of-lean/" rel="noopener">Lean Enterprise Institute, los ocho desperdicios</a> y <a href="https://blog.gembaacademy.com/?p=22165" rel="noopener">Gemba Academy, eliminar, combinar, reordenar y simplificar antes de automatizar</a>.</li>
+  <li><a href="https://folk.idi.ntnu.no/thomasos/paper/hammer_reengineering.pdf" rel="noopener">Michael Hammer, «Reengineering Work: Don't Automate, Obliterate» (1990)</a>.</li>
+</ul>
+<h3>Decidir qué automatizar y con qué</h3>
+<ul>
+  <li><a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Anthropic, «Building effective agents»</a>: workflows frente a agentes y sus patrones.</li>
+  <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener">OpenAI, «A practical guide to building agents»</a>: cuándo un agente y cuándo interviene una persona.</li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan" rel="noopener">Microsoft, plan de estrategia para agentes</a> y <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" rel="noopener">Google Cloud, cómo elegir un patrón de diseño agéntico</a>: cuándo no usar un agente.</li>
+  <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm" rel="noopener">UiPath Automation Hub, algoritmo de evaluación detallada</a>: factibilidad, potencial y facilidad de implementación.</li>
+  <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work" rel="noopener">McKinsey, seis lecciones de un año de IA agéntica</a>.</li>
+  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" rel="noopener">Anthropic, «Demystifying evals for AI agents»</a>.</li>
+  <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener">OWASP, inyección de prompts</a>, <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">agencia excesiva</a> y <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener">Simon Willison, la «trifecta letal»</a>.</li>
+</ul>
+<h3>Por qué fallan los proyectos</h3>
+<ul>
+  <li><a href="https://www.rand.org/pubs/research_reports/RRA2680-1.html" rel="noopener">RAND, causas raíz del fracaso de proyectos de IA (2024)</a>.</li>
+  <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener">Gartner, pronóstico de cancelación de proyectos agénticos (2025)</a>.</li>
+  <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">McKinsey, «The state of AI» (2026)</a>.</li>
+  <li><a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf" rel="noopener">EY, «Get ready for robots» (2016)</a>.</li>
+  <li><a href="https://www.forrester.com/blogs/automation-builders-beware-dont-repeat-the-rpa-mistakes-with-agentic-automation/" rel="noopener">Forrester, no repetir con agentes los errores del RPA</a>.</li>
+</ul>
+<h3>Datos personales</h3>
+<ul>
+  <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981" rel="noopener">Colombia, Ley 1581 de 2012</a>.</li>
+  <li><a href="https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf" rel="noopener">Superintendencia de Industria y Comercio, Circular Externa 002 de 2024</a>, sobre datos personales en sistemas de IA.</li>
+  <li><a href="https://gdpr-info.eu/art-22-gdpr/" rel="noopener">RGPD, artículo 22</a>, sobre decisiones automatizadas.</li>
+</ul>
+
+<h2 id="lo-que-quedo-sin-confirmar">Lo que quedó sin confirmar</h2>
+<p>Estos puntos no se pudieron verificar en fuente primaria. El curso no los afirma, y conviene que los confirmes si dependes de ellos.</p>
+<ul>
+  <li>La tarifa exacta de WhatsApp Business Platform para Colombia y los precios por plan de varias plataformas (Make, Activepieces, Pipedream, UiPath, Automation Anywhere).</li>
+  <li>La disponibilidad y el alcance de la API de varios sistemas locales: World Office, Helisa, Bold, Servientrega, las guías nacionales de Coordinadora y Envía (Colvanes). En Siigo, qué planes la habilitan.</li>
+  <li>El estado de la regulación de inteligencia artificial en Colombia: al cierre de la investigación había proyectos en trámite y ninguna ley aprobada verificada.</li>
+  <li>La cita atribuida a Bill Gates sobre automatizar operaciones ineficientes, que no se contrastó con el libro.</li>
+  <li>Las cifras sobre el peso del mantenimiento en el costo de los robots de RPA, que solo aparecen en blogs de proveedores.</li>
+  <li>Los casos de pymes latinoamericanas con cifras: son anónimos y los publica la agencia que hizo el trabajo.</li>
+</ul>
+<p>Si encuentras un dato desactualizado, abre una incidencia en <a href="https://github.com/ferbbo/curso-mapeo-procesos/issues" rel="noopener">el repositorio</a>.</p>
+  </div>
+</article>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

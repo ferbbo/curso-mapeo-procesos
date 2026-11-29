@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matriz de oportunidades | Del mapa al piloto</title>
+<meta name="description" content="Puntúa cada oportunidad, calcula su beneficio, su retorno y su recuperación, y obtén el orden en que conviene atacarlas.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="con-indice">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html" aria-current="page">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<article class="hoja">
+  <header class="cabecera">
+    <h1>Matriz de oportunidades</h1>
+    <p class="resumen">Puntúa cada oportunidad, calcula su beneficio, su retorno y su recuperación, y obtén el orden en que conviene atacarlas.</p>
+  </header>
+  <div class="herramienta">
+<p>Sirve para el paso 7 del método. Cada fila es una oportunidad que ya pasó por la <a href="herramienta-escalera.html">escalera</a>. Las cuatro notas van de 1 a 5; en riesgo, 5 significa riesgo bajo. La precisión no es la meta: el orden sí. Todo se guarda en este navegador.</p>
+
+<noscript><p class="aviso aviso-cuidado">Esta herramienta necesita JavaScript. Puedes usar la plantilla CSV de <a href="plantillas.html">plantillas y prompts</a>.</p></noscript>
+
+<div class="panel">
+  <div class="rejilla-campos">
+    <label class="campo"><span>Costo por hora de trabajo</span><input type="number" id="matriz-costo" min="0" step="100" inputmode="numeric"><small>Costo cargado, en tu moneda. Se usa para convertir horas en dinero.</small></label>
+    <div class="fila-botones al-pie">
+      <button class="boton boton-secundario boton-chico" type="button" id="matriz-ejemplo">Cargar el ejemplo de Circuito</button>
+      <button class="boton boton-secundario boton-chico" type="button" id="matriz-fichas">Traer mis procesos de la ficha</button>
+      <button class="boton boton-secundario boton-chico" type="button" id="matriz-vaciar">Vaciar la matriz</button>
+    </div>
+  </div>
+  <p class="estado" id="matriz-estado" role="status"></p>
+</div>
+
+<h2 id="oportunidades">Oportunidades</h2>
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table id="matriz-tabla">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Oportunidad</th>
+      <th>Tipo de solución</th>
+      <th>Horas al mes en juego</th>
+      <th>% automatizable</th>
+      <th>Costo de construir</th>
+      <th>Costo mensual de operar</th>
+      <th>Valor</th>
+      <th>Factibilidad</th>
+      <th>Riesgo (5 = bajo)</th>
+      <th>Adopción</th>
+      <th>Confianza del dato</th>
+      <th>Semáforo de datos</th>
+      <th><span class="solo-lector">Acciones</span></th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table></div>
+<div class="fila-botones"><button class="boton boton-secundario" type="button" id="matriz-agregar">Agregar una oportunidad</button></div>
+
+<details>
+  <summary>Cómo poner cada nota</summary>
+  <ul class="lectura">
+    <li><strong>Valor:</strong> horas liberadas, errores evitados, ingreso protegido o riesgo que desaparece. 5 = cambia el mes de alguien; 1 = apenas se nota.</li>
+    <li><strong>Factibilidad:</strong> reglas claras, datos digitales y estructurados, sistemas con API, proceso estable. 5 = todo eso se cumple; 1 = nada.</li>
+    <li><strong>Riesgo:</strong> qué pasa si falla. 5 = error reversible y sin efecto sobre clientes ni dinero; 1 = irreversible, regulado o con datos sensibles.</li>
+    <li><strong>Adopción:</strong> si el equipo que la va a usar la quiere. 5 = la pidieron ellos; 1 = hay resistencia abierta.</li>
+    <li><strong>Semáforo de datos:</strong> verde = los datos existen y son confiables; amarillo = de 2 a 4 semanas de limpieza; rojo = faltan o no son confiables.</li>
+  </ul>
+</details>
+
+<h2 id="la-matriz">La matriz</h2>
+<p>Arriba a la derecha está lo que conviene hacer ahora. La facilidad es el promedio de factibilidad, riesgo y adopción.</p>
+<figure class="panel">
+  <div id="matriz-grafica"></div>
+  <figcaption>Valor frente a facilidad. Pasa el cursor o el foco por un punto para ver el detalle; la tabla de abajo tiene los mismos datos.</figcaption>
+</figure>
+
+<h2 id="orden-recomendado">Orden recomendado</h2>
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table id="matriz-orden">
+  <thead>
+    <tr>
+      <th>N.º</th>
+      <th>ID</th>
+      <th>Oportunidad</th>
+      <th>Puntaje</th>
+      <th>Cuadrante</th>
+      <th>Beneficio mensual</th>
+      <th>Neto mensual</th>
+      <th>Recuperación</th>
+      <th>ROI año 1</th>
+      <th>Observaciones</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table></div>
+
+<details>
+  <summary>Cómo se calcula</summary>
+  <ul class="lectura">
+    <li><strong>Puntaje</strong> = valor × factibilidad × riesgo × adopción (máximo 625).</li>
+    <li><strong>Beneficio mensual</strong> = horas en juego × % automatizable × costo por hora.</li>
+    <li><strong>Neto mensual</strong> = beneficio mensual − costo mensual de operar.</li>
+    <li><strong>Recuperación</strong> (payback) = costo de construir ÷ neto mensual.</li>
+    <li><strong>ROI año 1</strong> = (12 × beneficio − costo del año 1) ÷ costo del año 1, donde el costo del año 1 es construir más doce meses de operación.</li>
+    <li>Las oportunidades con semáforo en rojo o marcadas como «No hacer por ahora» quedan fuera del orden. La confianza baja no las saca: te avisa que midas antes de decidir.</li>
+  </ul>
+</details>
+
+<h2 id="llevarte-la-matriz">Llevarte la matriz</h2>
+<div class="fila-botones">
+  <button class="boton" type="button" id="matriz-copiar-md">Copiar como Markdown</button>
+  <button class="boton boton-secundario" type="button" id="matriz-descargar-csv">Descargar .csv</button>
+  <button class="boton boton-secundario" type="button" id="matriz-descargar-json">Descargar .json</button>
+</div>
+<p>Con las tres primeras del orden, arma el caso de negocio de una página (<a href="modulo-08-priorizar.html">módulo 8</a>) y la ficha de automatización de la primera (<a href="modulo-09-disenar-pilotar.html">módulo 9</a>).</p>
+  </div>
+</article>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/tools/matriz.js" defer></script>
+</body>
+</html>

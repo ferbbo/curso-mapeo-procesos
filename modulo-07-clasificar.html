@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasificar: qué tipo de solución necesita cada paso | Del mapa al piloto</title>
+<meta name="description" content="Cómo decidir, paso por paso, si algo se elimina, se resuelve con lo que ya tienes, se integra por API, lleva IA como un paso o necesita un agente, y con qué controles.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="con-indice modulo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html" aria-current="page"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<article class="hoja" data-modulo="07">
+  <header class="cabecera">
+    <p class="paso">Paso 6: Clasificar</p>
+    <h1>Clasificar: qué tipo de solución necesita cada paso</h1>
+    <p class="resumen">Cómo decidir, paso por paso, si algo se elimina, se resuelve con lo que ya tienes, se integra por API, lleva IA como un paso o necesita un agente, y con qué controles.</p>
+    <p class="datos">Módulo 7 de 13, 80 min de lectura y práctica</p>
+    <div class="objetivos"><h2>Al terminar podrás</h2><ul><li>Evaluar con nueve criterios observables si un paso se puede automatizar</li><li>Asignar a cada paso el peldaño más bajo de la escalera de soluciones que lo resuelve y escribir por qué no basta uno más simple</li><li>Distinguir cuándo alcanza un workflow con un paso de IA y cuándo hace falta un agente</li><li>Fijar el nivel de autonomía y los controles en código de cada oportunidad que use IA</li><li>Clasificar una lista de oportunidades y dejar anotadas las que no pasan</li></ul></div>
+  </header>
+  <div class="columnas">
+    <div class="prosa">
+<p class="entrada">Con el proceso medido y simplificado, la tentación es abrir la herramienta que mejor conoces y empezar a construir. Este módulo pone una decisión antes: qué tipo de solución le corresponde a cada paso, empezando siempre por la más simple. De aquí sale la lista de oportunidades con su tipo de solución y, al lado de cada una, la razón escrita de por qué no bastaba algo más sencillo.</p>
+
+<h2 id="dos-preguntas-distintas-se-puede-y-vale-la-pena">Dos preguntas distintas: ¿se puede? y ¿vale la pena?</h2>
+
+<p>Una oportunidad se evalúa con dos preguntas que no se mezclan. La primera es de factibilidad: ¿se puede automatizar este paso, y con qué? La segunda es de valor: ¿vale la pena hacerlo? Este módulo responde la primera; la segunda es el paso 7 y está en el <a href="modulo-08-priorizar.html">módulo 8</a>.</p>
+
+<p>Los marcos publicados las separan. Blue Prism reduce su evaluación a tres preguntas (¿se puede automatizar?, ¿se debe?, ¿cuál es el beneficio?) y las responde en talleres de una a dos horas con los dueños del proceso, según su <a href="https://portal.blueprism.com/robotic-operating-model/governance-and-pipeline/process-discovery/process-assessment" rel="noopener">modelo operativo</a>. UiPath calcula por un lado el potencial y la facilidad, y por otro el beneficio. Si las mezclas, terminas construyendo algo factible que a nadie le importa, o prometiendo un ahorro grande sobre un paso que no se deja automatizar.</p>
+
+<p>En el caso Circuito se ve con dos extremos. El agente de ventas por WhatsApp (O10) toca el proceso con más horas, 110 al mes, y pasa mal la primera pregunta. El reporte semanal (O8) la pasa sin esfuerzo y mueve apenas 11 horas. Ninguna de las dos cifras decide sola.</p>
+
+<h3>Nueve criterios de automatizabilidad</h3>
+
+<p>La tabla es una síntesis del curso: reúne los criterios que se repiten en los marcos de la sección siguiente. Aplícala a cada paso del mapa AS-IS, no al proceso entero.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Criterio</th><th>Pregunta práctica</th><th>Señal favorable</th><th>Señal de alerta</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Reglas o juicio</td><td>¿Puedo escribir la decisión como «si… entonces…»?</td><td>Criterios claros y consistentes</td><td>Juicio contextual, excepciones negociadas</td></tr>
+    <tr><td>Estructura del dato</td><td>¿La entrada llega en campos o en texto libre, PDF, audio?</td><td>Digital y estructurada</td><td>Papel, escaneos, formatos que cambian</td></tr>
+    <tr><td>Volumen y frecuencia</td><td>¿Cuántas veces al mes y cuánto dura cada vez?</td><td>Alto volumen, tiempo medible</td><td>Pocas veces al año</td></tr>
+    <tr><td>Estabilidad</td><td>¿Cambiará el proceso o la aplicación en seis meses?</td><td>Sin cambios previstos</td><td>Migración de sistema en curso</td></tr>
+    <tr><td>Variabilidad</td><td>¿Cuántas formas hay de completar el proceso?</td><td>Un solo camino</td><td>Muchas variantes por persona</td></tr>
+    <tr><td>Sistemas implicados</td><td>¿Cuántas aplicaciones toca y cómo se accede a ellas?</td><td>Pocas, con API</td><td>Muchas, por escritorio remoto</td></tr>
+    <tr><td>Excepciones</td><td>¿Qué porcentaje se sale del camino feliz?</td><td>Bajo y conocido</td><td>Nadie lo ha medido</td></tr>
+    <tr><td>Estandarización y documentación</td><td>¿Existe un procedimiento escrito?</td><td>Procedimiento, mapa, ejemplos de entrada y salida</td><td>«Cada uno lo hace a su manera»</td></tr>
+    <tr><td>Riesgo y cumplimiento</td><td>¿Qué pasa si se equivoca? ¿Hay datos personales?</td><td>Reversible, bajo impacto</td><td>Irreversible, regulado, datos sensibles</td></tr>
+  </tbody>
+</table></div>
+
+<p>Dos alertas te devuelven a pasos anteriores del método: «nadie lo ha medido» es trabajo pendiente del paso 4, y «cada uno lo hace a su manera», del paso 5. En Circuito, la factura del paso 3 pasa casi todo: la decisión es una regla, la entrada son campos del pedido de Shopify, ocurre 1.200 veces al mes y hay un solo camino. Queda una duda en «sistemas implicados»: si el plan de Siigo habilita la API. Esa duda se resuelve con una consulta al proveedor, no con una suposición.</p>
+
+<h3>Qué mide cada marco</h3>
+
+<p>No necesitas adoptar ninguno completo. Sirven para comprobar que tu evaluación no dejó por fuera una dimensión.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Marco</th><th>Qué evalúa</th><th>Qué tomar de él</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm" rel="noopener">UiPath Automation Hub, evaluación detallada</a></td>
+      <td>Factibilidad (sí o no): estabilidad del proceso y de las aplicaciones. Potencial (0–100 %): estructura de la entrada, variabilidad y digitalización. Facilidad (0–100 %): seis factores y dos multiplicadores (OCR para entradas escaneadas y porcentaje de aplicaciones en cliente ligero).</td>
+      <td>Las bandas de facilidad: fácil 65–100 %, medio 35–65 %, difícil 0–35 %. El potencial solo es 100 % con entrada estructurada y digital y un único camino.</td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-idea-score" rel="noopener">UiPath, puntaje de idea</a></td>
+      <td>Promedia cinco factores de 1 a 5: reglas, digitalización de la entrada, estructura de los datos, cambios previstos y documentación.</td>
+      <td>Un filtro rápido antes de la evaluación completa.</td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/agentic-ai-assessment" rel="noopener">UiPath, evaluación de IA agéntica</a></td>
+      <td>Cuatro afirmaciones: criterios de decisión claros y consistentes; entradas digitales; entradas mayormente estructuradas; proceso sin cambios en seis meses.</td>
+      <td>Lo que pide además: rol y límites del agente, fuentes de conocimiento, cuándo interviene una persona y qué es el éxito.</td>
+    </tr>
+    <tr>
+      <td><a href="https://portal.blueprism.com/robotic-operating-model/governance-and-pipeline/process-discovery/process-assessment" rel="noopener">Blue Prism, modelo operativo</a></td>
+      <td>¿Se puede?, ¿se debe?, ¿cuál es el beneficio? Frecuencia, complejidad, volumen, tiempos, pasos y aplicaciones.</td>
+      <td>El formato: taller corto con el dueño del proceso.</td>
+    </tr>
+    <tr>
+      <td>Forrester, «regla de los cinco» (según <a href="https://www.techtarget.com/searchcio/blog/TotalCIO/In-a-hot-RPA-market-the-rule-of-five-keeps-CIOs-focused-on-use-cases" rel="noopener">TechTarget</a>; el <a href="https://www.forrester.com/report/Use-The-Rule-Of-Five-To-Find-The-Right-RPA-Process/RES144074" rel="noopener">informe</a> es de pago)</td>
+      <td>Un buen candidato a RPA tiene menos de 5 decisiones, 5 aplicaciones y 500 clics.</td>
+      <td>Con más decisiones hace falta motor de reglas, BPM o aprendizaje automático.</td>
+    </tr>
+    <tr>
+      <td>Microsoft</td>
+      <td>Según su <a href="https://www.microsoft.com/en-us/power-platform/solutions/hyperautomation" rel="noopener">página de hiperautomatización</a>, empezar por procesos repetitivos, de alto volumen, propensos a error o críticos para cumplimiento. Para agentes <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan" rel="noopener">puntúa de 1 a 5</a> impacto de negocio, factibilidad técnica y deseabilidad para el usuario.</td>
+      <td>La tercera dimensión: que el usuario lo quiera.</td>
+    </tr>
+    <tr>
+      <td>McKinsey</td>
+      <td>Analiza actividades, no puestos. Según su <a href="https://www.mckinsey.com/featured-insights/digital-disruption/harnessing-automation-for-a-future-that-works" rel="noopener">estudio de 2017</a>, menos del 5 % de las ocupaciones es totalmente automatizable, pero cerca del 60 % tiene al menos un 30 % de actividades automatizables. En <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" rel="noopener">2023</a> elevó el potencial técnico al 60–70 % del tiempo de los empleados, por la IA generativa.</td>
+      <td>La unidad de análisis es el paso. Y es potencial técnico, no una previsión de adopción.</td>
+    </tr>
+    <tr>
+      <td><a href="https://zapier.com/blog/when-to-automate/" rel="noopener">Zapier</a></td>
+      <td>Tarea frecuente o programada, que mueve información entre aplicaciones y no exige pensamiento de orden superior.</td>
+      <td>La pista más rápida: cualquier punto donde <a href="https://zapier.com/blog/how-to-automate-your-business/" rel="noopener">una persona hace de puente entre dos sistemas</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>La lectura del curso: todos separan factibilidad de beneficio, y la IA generativa amplía lo que se puede hacer sin borrar los criterios de estabilidad, documentación y riesgo.</p>
+
+<h2 id="la-escalera-de-soluciones">La escalera de soluciones</h2>
+
+<p>La escalera ordena los tipos de solución de menor a mayor complejidad. Se recorre desde el primer peldaño y se sube solo cuando el anterior no alcanza. El orden es criterio del curso; cada peldaño se apoya en una fuente publicada.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Peldaño</th><th>Cuándo aplica</th><th>Señal para subir</th><th>Caso Circuito</th><th>Respaldo</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Eliminar o simplificar el paso</td>
+      <td>El paso no agrega valor o existe por una restricción que ya se puede quitar.</td>
+      <td>El paso tiene que existir y ya está en su forma más simple.</td>
+      <td>O2: la hoja «Pedidos del día» existe porque la bodega no tiene usuario de Shopify. Se quita la copia; no se automatiza.</td>
+      <td><a href="https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate" rel="noopener">Hammer (HBR, 1990)</a>, según el resumen de la revista: eliminar los procesos obsoletos en vez de incrustarlos en software. <a href="https://www.forrester.com/blogs/automation-builders-beware-dont-repeat-the-rpa-mistakes-with-agentic-automation/" rel="noopener">Forrester</a>: cuestionar el proceso antes de mejorarlo.</td>
+    </tr>
+    <tr>
+      <td>2. Funcionalidad nativa del software que ya se tiene</td>
+      <td>Lo que ya pagas lo resuelve con configuración.</td>
+      <td>No lo hace, o lo hace a medias.</td>
+      <td>O4: correo de despacho de Shopify. O8: reporte nativo.</td>
+      <td>La consultora <a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/" rel="noopener">Lilach Bullock</a> afirma que «la mitad de las veces» la empresa ya tiene una función que nadie activó.</td>
+    </tr>
+    <tr>
+      <td>3. Comprar un SaaS</td>
+      <td>Función estándar, no diferencial, con mercado maduro.</td>
+      <td>Ningún producto encaja, o hay que conectar sistemas que ya tienes.</td>
+      <td>O1: antes de programar, revisar si ya existe un conector entre Shopify y Siigo.</td>
+      <td><a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf" rel="noopener">MIT NANDA</a>: las alianzas externas llegaron a despliegue cerca del 67 % de las veces, frente a cerca del 33 % de los desarrollos internos (autodeclarado, 52 organizaciones).</td>
+    </tr>
+    <tr>
+      <td>4. Integración por API o workflow determinista</td>
+      <td>Pasos fijos, reglas explícitas, datos estructurados y acceso por API o conector.</td>
+      <td>Un sistema solo ofrece pantalla (peldaño 5) o un paso exige leer o producir lenguaje (peldaño 6).</td>
+      <td>O1, O3, O7 y O11.</td>
+      <td><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan" rel="noopener">Microsoft</a>: con pasos claros, repetibles y reglas estrictas, código normal.</td>
+    </tr>
+    <tr>
+      <td>5. RPA o automatización de pantalla</td>
+      <td>Reglas fijas, volumen alto y un sistema sin API.</td>
+      <td>La pantalla cambia seguido o el paso tiene muchas decisiones.</td>
+      <td>El portal del banco solo ofrece pantalla y exportación. La conciliación es semanal: se exporta a mano y no se construye un robot.</td>
+      <td>Regla de los cinco de Forrester (tabla anterior). <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener">OpenAI</a>: para sistemas heredados sin API, un agente puede operar la interfaz.</td>
+    </tr>
+    <tr>
+      <td>6. IA como paso dentro de un workflow</td>
+      <td>El flujo es fijo, pero un paso exige clasificar, extraer, resumir o redactar.</td>
+      <td>No se puede predecir cuáles pasos harán falta ni cuántos.</td>
+      <td>O5, O6 y O9.</td>
+      <td><a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Anthropic</a> y <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work" rel="noopener">McKinsey</a> (sección siguiente).</td>
+    </tr>
+    <tr>
+      <td>7. Agente de IA con herramientas, acotado por un workflow</td>
+      <td>Decisiones encadenadas y una larga cola de casos variables.</td>
+      <td>Nada de lo anterior encaja y el proceso es diferencial.</td>
+      <td>Ninguna oportunidad lo necesita hoy. O10 es de este peldaño y va a la lista de «no hacer por ahora».</td>
+      <td><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener">OpenAI</a> y <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener">Gartner</a> (sección siguiente).</td>
+    </tr>
+    <tr>
+      <td>8. Software a medida</td>
+      <td>Nada encaja y el proceso es lo que te diferencia.</td>
+      <td>No hay más peldaños: si tampoco se justifica, el paso se queda manual.</td>
+      <td>Ninguna.</td>
+      <td>La comparación de MIT NANDA del peldaño 3.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Tres aclaraciones evitan los malentendidos más comunes. Primera: un paso recibe un peldaño, pero una oportunidad puede combinar varios; O3 simplifica (valida la dirección en el checkout) y además integra (genera la guía por la API del agregador). Segunda: la RPA no usa API y se rompe cuando cambian las aplicaciones, por eso solo entra cuando no hay otra puerta y el volumen la paga. El agregador de envíos de Circuito se usa hoy por pantalla, pero tiene API: le corresponde el peldaño 4.</p>
+
+<p>Tercera, para quien programa: el peldaño 8 te queda cerca y por eso es el más tentador. La frontera entre comprar y construir se está moviendo: el 32 % de los encuestados por <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">McKinsey en 2026</a> dice que su organización renunció a comprar algún software porque podía construirlo con programación agéntica. Que puedas construirlo no responde quién lo mantiene dentro de un año.</p>
+
+<h3>El árbol de decisión</h3>
+
+<p>El árbol convierte la escalera en preguntas de sí o no. Está partido en dos: el primero cubre lo que se resuelve sin IA; al segundo solo llegas si el primero no dio respuesta.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart TD
+  q1{"¿El paso debe existir?"} -->|"no"| p1["Peldaño 1: eliminar o simplificar"]
+  q1 -->|"sí"| q2{"¿Lo hace el software que ya tienes?"}
+  q2 -->|"sí"| p2["Peldaño 2: funcionalidad nativa"]
+  q2 -->|"no"| q3{"¿Función estándar, no diferencial?"}
+  q3 -->|"sí"| p3["Peldaño 3: comprar un SaaS"]
+  q3 -->|"no"| q4{"¿Pasos fijos y reglas explícitas?"}
+  q4 -->|"sí"| q5{"¿Hay API o conector?"}
+  q5 -->|"sí"| p4["Peldaño 4: integración o workflow"]
+  q5 -->|"no"| p5["Peldaño 5: RPA o pantalla"]
+  q4 -->|"no"| sig["Sigue en el segundo árbol"]
+  </pre>
+  <figcaption>Primera parte del árbol: peldaños 1 a 5. Fíjate en el orden de las preguntas: la existencia del paso va antes que cualquier tecnología, y la RPA solo aparece cuando la respuesta a «¿hay API?» es no.</figcaption>
+</figure>
+
+<figure>
+  <pre class="mermaid">
+flowchart TD
+  ini["El paso no se resuelve solo con reglas"] --> q6{"¿Flujo fijo con un paso de lenguaje?"}
+  q6 -->|"sí"| p6["Peldaño 6: IA como paso"]
+  q6 -->|"no"| q7{"¿Pasos imposibles de predecir?"}
+  q7 -->|"sí"| p7["Peldaño 7: agente acotado"]
+  q7 -->|"no"| q8{"¿Nada encaja y es diferencial?"}
+  q8 -->|"sí"| p8["Peldaño 8: software a medida"]
+  q8 -->|"no"| man["Dejar manual y revisar el proceso"]
+  </pre>
+  <figcaption>Segunda parte: peldaños 6 a 8. La salida «dejar manual» es una respuesta válida del árbol, no un fracaso del diagnóstico.</figcaption>
+</figure>
+
+<h2 id="workflow-frente-a-agente">Workflow frente a agente</h2>
+
+<p>La diferencia está en quién decide el siguiente paso: tu código o el modelo. <a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Anthropic</a> define los flujos de trabajo (workflows) como «sistemas donde los LLM y las herramientas se orquestan mediante rutas de código predefinidas», y los agentes como sistemas donde «los LLM dirigen dinámicamente sus propios procesos y el uso de herramientas». Su recomendación es buscar la solución más simple posible: para muchas aplicaciones basta optimizar una sola llamada al modelo, con recuperación de información y ejemplos.</p>
+
+<p>La oportunidad O5 de Circuito, responder «¿dónde está mi pedido?», muestra la frontera. El mensaje llega en texto libre, así que reconocer la intención es trabajo para un modelo. Todo lo demás es fijo: buscar el pedido, leer el estado del envío, contestar o pasar el caso a una persona.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart TD
+  m1["Llega un mensaje por WhatsApp"] --> m2["IA: clasificar la intención"]
+  m2 --> m3{"¿Pregunta por su pedido?"}
+  m3 -->|"no o dudosa"| m7["Relevo a Camila"]
+  m3 -->|"sí"| m4["Código: consultar estado del envío"]
+  m4 --> m5{"¿Pedido encontrado?"}
+  m5 -->|"no"| m7
+  m5 -->|"sí"| m6["Responder con plantilla y guía"]
+  </pre>
+  <figcaption>O5 como workflow con un paso de IA (caso Circuito). El modelo solo clasifica; el dato que recibe el cliente sale de una consulta determinista. Las rutas las fija el código, y por eso no es un agente.</figcaption>
+</figure>
+
+<h3>Cuándo sí y cuándo no un agente</h3>
+
+<p>La <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener">guía de OpenAI</a> reserva los agentes para flujos que se han resistido a la automatización por tres motivos: decisiones complejas con juicio y excepciones, reglas difíciles de mantener o dependencia de datos no estructurados. Si ninguno aplica, dice, «una solución determinista puede bastar».</p>
+
+<p>Los proveedores de nube dicen cuándo no. <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan" rel="noopener">Microsoft</a>: con pasos claros, repetibles y reglas estrictas, usa código normal o modelos no generativos, que son «más rápidos, baratos y fiables»; para responder sobre documentos fijos basta la recuperación clásica (RAG). <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" rel="noopener">Google</a>: si la carga es predecible, muy estructurada o se resuelve con una sola llamada al modelo, explora soluciones no agénticas.</p>
+
+<p><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work" rel="noopener">McKinsey</a> lo resume en reglas de bolsillo, y advierte que en flujos de baja variación y alta estandarización un agente «puede añadir más complejidad e incertidumbre que valor».</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Si la tarea es…</th><th>Empieza por…</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Reglada, repetitiva y con entrada estructurada</td><td>Automatización por reglas</td></tr>
+    <tr><td>De entrada no estructurada, extractiva o generativa</td><td>IA generativa, procesamiento de lenguaje o analítica predictiva</td></tr>
+    <tr><td>Clasificación o pronóstico</td><td>Analítica predictiva o IA generativa</td></tr>
+    <tr><td>Síntesis o juicio</td><td>IA generativa</td></tr>
+    <tr><td>Decisiones de varios pasos con una larga cola de entradas variables</td><td>Agentes</td></tr>
+  </tbody>
+</table></div>
+
+<p>La frase de <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener">Gartner</a> cabe en un adhesivo: «agentes cuando se necesitan decisiones, automatización para flujos rutinarios y asistentes para recuperación simple». La misma nota pronostica que más del 40 % de los proyectos de IA agéntica se cancelará antes de terminar 2027, por costos, valor poco claro o riesgo. Es una predicción, no una medición.</p>
+
+<h3>Los híbridos</h3>
+
+<p>La decisión no es «agente sí o no». <a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/automate-business-processes-with-agents-plus-workflows-in-microsoft-copilot-studio/" rel="noopener">Microsoft</a> describe dos combinaciones. En la primera, un workflow llama a un agente: el flujo aporta estructura y rastro de auditoría, el agente resuelve la parte que exige juicio y devuelve el control. En la segunda, el agente usa workflows como herramientas: él decide, y el flujo ejecuta el subproceso con las reglas de negocio.</p>
+
+<p>Por eso el peldaño 7 se llama «agente acotado por un workflow». Un ejemplo de las fuentes: aprobar un reembolso exige juicio y excepciones, así que lo evalúa un agente; la reversión del pago, que es una regla, la ejecuta un workflow después de una aprobación humana.</p>
+
+<h3>Patrones de workflow con IA</h3>
+
+<p>Entre la llamada única y el agente hay cinco patrones que <a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Anthropic</a> documenta. Los ejemplos de la tercera columna son ilustrativos, pensados para una tienda en línea.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Patrón</th><th>Cuándo usarlo</th><th>Ejemplo ilustrativo de e-commerce</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Encadenamiento de prompts</td><td>La tarea se descompone limpiamente en subtareas fijas.</td><td>Redactar la descripción de un producto desde la ficha técnica y después acortarla para un anuncio.</td></tr>
+    <tr><td>Enrutamiento</td><td>Categorías distintas que se tratan mejor por separado.</td><td>Separar los mensajes entrantes en estado del pedido, garantía y preventa; cada categoría sigue su flujo.</td></tr>
+    <tr><td>Paralelización</td><td>Subtareas independientes, o varias opiniones para ganar confianza.</td><td>Un modelo redacta la respuesta de garantía y otro revisa que no prometa nada fuera de la política.</td></tr>
+    <tr><td>Orquestador-trabajadores</td><td>No se pueden predecir las subtareas.</td><td>Reunir la información de un producto nuevo desde varias páginas del fabricante; cuántas consultas hacen falta depende del producto.</td></tr>
+    <tr><td>Evaluador-optimizador</td><td>Hay criterios claros de evaluación y la iteración aporta valor.</td><td>Un modelo redacta la ficha y otro la compara con la ficha técnica, hasta que no quede una especificación sin respaldo.</td></tr>
+    <tr><td>Agente</td><td>Problemas abiertos donde no se puede predecir el número de pasos.</td><td>Una conversación de ventas abierta: preguntar, buscar en el catálogo, comparar y cotizar (O10 en Circuito).</td></tr>
+  </tbody>
+</table></div>
+
+<p>Según la misma fuente, los agentes implican «mayores costos y la posibilidad de errores acumulados», y por eso exigen pruebas en entornos aislados, barreras de control (guardrails), condiciones de parada y puntos de control humano. Si tu caso cabe en uno de los cinco primeros patrones, quédate ahí.</p>
+
+<h2 id="cuando-si-y-cuando-no-usar-ia-generativa">Cuándo sí y cuándo no usar IA generativa</h2>
+
+<p>La IA generativa entra cuando la entrada es lenguaje y el error se puede revisar o deshacer. La tabla es una síntesis del curso, apoyada en los requisitos que <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" rel="noopener">Google</a> pide revisar (tarea, latencia, costo, intervención humana).</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Factor</th><th>Favorece IA generativa</th><th>Favorece solución determinista</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tipo de entrada</td><td>Texto libre, documentos variables, conversación</td><td>Campos estructurados</td></tr>
+    <tr><td>Tolerancia al error</td><td>Borradores, sugerencias, clasificación revisable</td><td>Cálculos, asientos contables, cumplimiento</td></tr>
+    <tr><td>Determinismo y auditoría</td><td>Basta con registrar entrada, salida y revisor</td><td>Debe dar siempre el mismo resultado y explicarse por regla</td></tr>
+    <tr><td>Costo por ejecución</td><td>Volumen moderado o alto valor por caso</td><td>Millones de ejecuciones triviales</td></tr>
+    <tr><td>Latencia</td><td>Tolera segundos o minutos</td><td>Requiere respuesta inmediata</td></tr>
+    <tr><td>Reversibilidad</td><td>La acción se puede deshacer</td><td>Pagos, borrados, envíos a clientes</td></tr>
+  </tbody>
+</table></div>
+
+<p>En Circuito, la conciliación (O7) cae entera en la columna derecha: son campos, es contabilidad y tiene que dar siempre el mismo resultado. Lo máximo que hace ahí un modelo es explicar una excepción que el código ya encontró. El borrador de ficha de producto (O9) cae en la izquierda: la entrada es un documento del fabricante y la salida es un borrador que Mateo revisa.</p>
+
+<p>La agencia <a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc" rel="noopener">Digital Colliers</a> usa un filtro parecido en sus auditorías. Encaja con datos no estructurados, trabajo cognitivo repetido cientos de veces al mes y síntesis de varias fuentes. No encaja con juicio en situaciones nuevas, datos que no existen, errores catastróficos sin supervisión ni volumen bajo.</p>
+
+<p>El costo de operación cuenta desde el diseño. El 20 % de los encuestados por <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">McKinsey en 2026</a> dice que los costos operativos de la IA, incluidos los tokens, ya limitan su uso. OpenAI recomienda en su guía fijar la línea base con el modelo más capaz y después sustituirlo por modelos pequeños donde el resultado siga siendo aceptable.</p>
+
+<h2 id="autonomia-persona-en-el-circuito-y-riesgos">Autonomía, persona en el circuito y riesgos</h2>
+
+<p>Toda oportunidad que use IA se clasifica dos veces: por peldaño y por nivel de autonomía. La escala es criterio del curso; como referencia académica, Feng, McDonald y Zhang proponen cinco niveles según el papel del usuario (operador, colaborador, consultor, aprobador y observador), de acuerdo con el <a href="https://arxiv.org/abs/2506.12469" rel="noopener">resumen de su artículo</a>.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Nivel</th><th>Qué hace cada quien</th><th>Caso Circuito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0. Manual</td><td>La persona hace todo.</td><td>Hoy: Julián tramita cada garantía.</td></tr>
+    <tr><td>1. La IA propone y la persona ejecuta</td><td>El modelo entrega un borrador; la persona lo corrige y actúa.</td><td>O9: Mateo recibe el borrador de la ficha y lo publica él.</td></tr>
+    <tr><td>2. La IA ejecuta tras aprobación</td><td>La acción queda preparada y sale cuando alguien la aprueba.</td><td>O6: la respuesta de garantía sale cuando Julián la aprueba.</td></tr>
+    <tr><td>3. La IA ejecuta y la persona revisa por muestreo o excepción</td><td>La persona ve una muestra y los casos que el sistema le pasa.</td><td>O5, después del piloto: Camila recibe los relevos y revisa una muestra.</td></tr>
+    <tr><td>4. Autónoma dentro de límites</td><td>Actúa sola dentro de topes definidos en código.</td><td>Ninguna oportunidad empieza aquí.</td></tr>
+  </tbody>
+</table></div>
+
+<p>La persona en el circuito (human in the loop) no se pone «por si acaso»: se pone donde un disparador lo exige. <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener">OpenAI</a> identifica dos: superar umbrales de fallo, y las acciones de alto riesgo, que son las irreversibles o de alto impacto, como cancelar pedidos, hacer reembolsos grandes o pagar. Propone clasificar cada herramienta en riesgo bajo, medio o alto según cuatro cosas: si lee o escribe, si es reversible, qué permisos necesita y qué impacto financiero tiene.</p>
+
+<p>Aplicado a Circuito, como recomendación del curso: consultar el estado de un envío es lectura y riesgo bajo; enviar un mensaje al cliente es escritura y riesgo medio; crear un reembolso es riesgo alto y siempre espera aprobación. El nivel de autonomía se fija por acción, no por sistema, y se sube solo cuando los resultados medidos lo respaldan.</p>
+
+<h3>Riesgos específicos de la IA</h3>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Riesgo</th><th>Qué dice la fuente</th><th>Qué hacer</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Alucinación con efectos jurídicos</td>
+      <td>En <em>Moffatt v. Air Canada</em> (2024 BCCRT 149), el tribunal responsabilizó a la aerolínea por la información errónea de su chatbot sobre tarifas de duelo; la indemnización fue de 650,88 dólares canadienses, según el <a href="https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot" rel="noopener">análisis publicado en mccarthy.ca</a>.</td>
+      <td>La empresa responde por lo que diga su automatización. Las políticas y los datos salen de una fuente consultada por código, no de la memoria del modelo.</td>
+    </tr>
+    <tr>
+      <td>Inyección de prompts</td>
+      <td>Es el riesgo n.º 1 de <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener">OWASP para aplicaciones con LLM (LLM01:2025)</a>, que reconoce que no hay un método infalible de prevención.</td>
+      <td>Validar con código el formato de salida, filtrar entradas y salidas, mínimo privilegio, aprobación humana para acciones de alto riesgo, separar el contenido externo y hacer pruebas adversarias.</td>
+    </tr>
+    <tr>
+      <td>Agencia excesiva</td>
+      <td><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">OWASP LLM06:2025</a>: demasiada funcionalidad, demasiados permisos o demasiada autonomía.</td>
+      <td>La autorización se aplica en el sistema de destino; no se delega en el modelo.</td>
+    </tr>
+    <tr>
+      <td>«Trifecta letal»</td>
+      <td><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener">Simon Willison</a>: un mismo agente con acceso a datos privados, exposición a contenido no confiable y capacidad de comunicarse hacia afuera.</td>
+      <td>Quitar una de las tres. Un asistente que lee mensajes de clientes y ve pedidos no debería poder enviar correos a cualquier dirección.</td>
+    </tr>
+    <tr>
+      <td>Calidad percibida</td>
+      <td>Klarna <a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" rel="noopener">anunció en 2024</a> que su asistente atendía dos tercios de los chats y equivalía a 700 agentes. En 2025, según <a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service" rel="noopener">Bloomberg</a>, su director ejecutivo admitió que el costo había pesado demasiado y la empresa volvió a contratar atención humana.</td>
+      <td>Medir calidad, no solo costo, y dejar siempre un relevo a una persona.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h3>Para quien programa: los controles van en código</h3>
+
+<p>Una instrucción en el prompt es una petición; un control es algo que el modelo no puede saltarse. Cuatro se implementan fuera del modelo:</p>
+
+<ul>
+  <li><strong>Validar el esquema de la salida.</strong> La respuesta del modelo se trata como entrada no confiable: acción dentro de una lista cerrada y campos del tipo esperado.</li>
+  <li><strong>Mínimo privilegio.</strong> La credencial del flujo solo alcanza lo que el flujo necesita. Si O5 solo consulta envíos, su credencial no puede crear reembolsos.</li>
+  <li><strong>Autorización en el sistema de destino.</strong> Que el pedido pertenezca a quien pregunta se comprueba con datos del sistema, no con lo que el modelo afirma.</li>
+  <li><strong>Aprobación para lo irreversible.</strong> Las acciones de riesgo alto van a una cola que una persona aprueba.</li>
+</ul>
+
+<div class="bloque-codigo"><pre><code class="lang-js">// La salida del modelo es una propuesta: el código decide qué pasa con ella.
+const ACCIONES = {
+  consultar_estado:  { riesgo: "bajo" },   // solo lectura
+  responder_cliente: { riesgo: "medio" },  // sale al cliente
+  crear_reembolso:   { riesgo: "alto" },   // irreversible
+};
+
+function decidir(propuesta, pedido) {
+  // 1. Validar el esquema: acción de la lista cerrada y campos del tipo esperado
+  const conocida = Object.hasOwn(ACCIONES, propuesta.accion);
+  if (!conocida || typeof propuesta.pedidoId !== "string") {
+    return { destino: "revision_humana", motivo: "salida inválida" };
+  }
+  // 2. Autorizar con datos del sistema, no con lo que afirma el modelo
+  if (propuesta.pedidoId !== pedido.id) {
+    return { destino: "revision_humana", motivo: "el pedido no coincide" };
+  }
+  // 3. Lo irreversible espera la aprobación de una persona
+  if (ACCIONES[propuesta.accion].riesgo === "alto") {
+    return { destino: "cola_de_aprobacion", propuesta };
+  }
+  return { destino: "ejecutar", propuesta };
+}
+// 4. Mínimo privilegio: la credencial de este flujo no puede crear reembolsos;
+//    eso vive en otro flujo, con su propia credencial y su aprobación.</code></pre></div>
+
+<p>El diseño completo de estos controles, con pruebas y evaluaciones, está en el <a href="modulo-09-disenar-pilotar.html">módulo 9</a> y en el <a href="modulo-11-tecnologias-ia.html">módulo 11</a>.</p>
+
+<h2 id="la-escalera-aplicada-areas-funcionales-y-circuito">La escalera aplicada: áreas funcionales y Circuito</h2>
+
+<p>Cuando diagnostiques a un cliente te vas a encontrar los mismos pasos con otros nombres. Esta tabla da el punto de partida por área. Las filas que nombran una fuente vienen de ella; las demás son casos típicos, no datos.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Área</th><th>Automatización típica</th><th>Peldaño</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ventas</td><td>Crear contacto y oportunidad desde un formulario web</td><td>4</td></tr>
+    <tr><td>Ventas</td><td>Calificar prospectos entrantes y redactar el seguimiento (<a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf" rel="noopener">MIT NANDA</a> reporta una calificación 40 % más rápida en los mejores casos)</td><td>6</td></tr>
+    <tr><td>Ventas</td><td>Armar una cotización: el agente reúne producto y tarifa; un workflow aplica descuentos y enruta la aprobación (Microsoft)</td><td>7 + 4, híbrido</td></tr>
+    <tr><td>Atención al cliente</td><td>Responder «¿dónde está mi pedido?» consultando el sistema de pedidos</td><td>4 o 6</td></tr>
+    <tr><td>Atención al cliente</td><td>Clasificar y enrutar consultas: general, reembolso, soporte (Anthropic)</td><td>6, enrutamiento</td></tr>
+    <tr><td>Atención al cliente</td><td>Aprobar un reembolso con juicio y excepciones (OpenAI); la reversión del pago la ejecuta un workflow con reglas (Microsoft)</td><td>7 + 4, con aprobación humana</td></tr>
+    <tr><td>Finanzas</td><td>Extraer datos de facturas que llegan en formatos variables</td><td>6, extracción</td></tr>
+    <tr><td>Finanzas</td><td>Cruce de tres vías (pedido, recepción, factura) y conciliación bancaria</td><td>4, regla determinista</td></tr>
+    <tr><td>Finanzas</td><td>Descargar extractos de un portal sin API</td><td>5</td></tr>
+    <tr><td>RR. HH.</td><td>Alta de un empleado: cuentas, accesos, lista de verificación</td><td>2 o 4</td></tr>
+    <tr><td>RR. HH.</td><td>Personalizar materiales de bienvenida por rol y área (Microsoft)</td><td>6</td></tr>
+    <tr><td>RR. HH.</td><td>Preselección de hojas de vida</td><td>6, solo con revisión humana: es una decisión con efecto significativo (<a href="https://gdpr-info.eu/art-22-gdpr/" rel="noopener">RGPD, art. 22</a>)</td></tr>
+    <tr><td>Operaciones</td><td>Sincronizar inventario entre tienda en línea, ERP y bodega</td><td>4</td></tr>
+    <tr><td>Operaciones</td><td>Evaluar propuestas o contratos de proveedores en formatos inconsistentes (Microsoft)</td><td>7, dentro de un workflow</td></tr>
+    <tr><td>Mercadeo</td><td>Generar un texto y traducirlo (Anthropic)</td><td>6, encadenamiento</td></tr>
+    <tr><td>E-commerce</td><td>Recuperación de carritos y confirmaciones de pedido</td><td>2, nativo de la plataforma</td></tr>
+    <tr><td>E-commerce</td><td>Enriquecer fichas de producto desde la ficha técnica del fabricante</td><td>6, con revisión; nunca inventar especificaciones</td></tr>
+    <tr><td>Legal</td><td>Extraer cláusulas y fechas de contratos</td><td>6, extracción</td></tr>
+    <tr><td>Legal</td><td>Revisión de seguridad de proveedores con reglas difíciles de mantener (OpenAI)</td><td>7, con aprobador humano</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Las once oportunidades de Circuito, clasificadas</h3>
+
+<p>La columna que importa es la tercera. Si no puedes escribir por qué no basta un peldaño más simple, todavía no has clasificado: has elegido una herramienta.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Oportunidad</th><th>Peldaño</th><th>Por qué no uno más simple</th><th>Autonomía y control</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>O1. Factura en Siigo desde el pedido pagado</td><td>4 (antes se revisan 2 y 3)</td><td>La factura tiene que existir. Primero se revisa si un conector ya hecho lo resuelve y si el plan de Siigo habilita la API. No necesita IA: los datos ya vienen en campos y la regla es fija.</td><td>Sin IA. Las excepciones van a Sofía.</td></tr>
+    <tr><td>O2. Eliminar la hoja «Pedidos del día»</td><td>1 + 2</td><td>Es el peldaño más bajo. Automatizar la copia sería acelerar un paso que sobra: la bodega trabaja sobre los pedidos de Shopify.</td><td>Sin IA.</td></tr>
+    <tr><td>O3. Validar la dirección y generar la guía por API</td><td>1 + 4</td><td>La validación en el checkout ataca la causa del 6 % de direcciones incompletas. La guía tiene que existir y el agregador tiene API: no hace falta RPA.</td><td>Sin IA.</td></tr>
+    <tr><td>O4. Aviso de despacho automático</td><td>2</td><td>El correo de Shopify ya lo hace. Avisar por la Cloud API de WhatsApp es subir al peldaño 4 y pagar por mensaje: solo si se justifica.</td><td>Sin IA.</td></tr>
+    <tr><td>O5. Responder «¿dónde está mi pedido?»</td><td>6 + 4</td><td>La pregunta llega en texto libre y hay que reconocer la intención. No es un agente: los pasos son fijos. Exige pasar de la app de WhatsApp a la Cloud API.</td><td>Nivel 2 en el piloto y nivel 3 después. El estado sale de una consulta, no del modelo.</td></tr>
+    <tr><td>O6. Asistir garantías</td><td>6</td><td>Cada caso llega contado a su manera: hay que extraer, clasificar según la política y redactar. No es un agente: son 45 casos al mes y hay dinero de por medio.</td><td>Nivel 2: Julián aprueba cada respuesta.</td></tr>
+    <tr><td>O7. Conciliación automática</td><td>4</td><td>Cruzar listados es una regla y debe dar siempre el mismo resultado. El extracto del banco se exporta a mano: sin RPA.</td><td>La IA, como mucho, explica excepciones.</td></tr>
+    <tr><td>O8. Reporte semanal programado</td><td>2 o 4</td><td>Si el reporte nativo cubre lo que Laura lee, no se construye nada. Si mezcla fuentes, un workflow programado.</td><td>Sin IA.</td></tr>
+    <tr><td>O9. Borrador de ficha de producto</td><td>6</td><td>Redactar desde la ficha técnica del fabricante es trabajo de lenguaje. Una plantilla fija no cubre productos distintos.</td><td>Nivel 1: Mateo revisa y publica. Nunca inventar especificaciones.</td></tr>
+    <tr><td>O10. Agente de ventas por WhatsApp</td><td>7</td><td>Es la única que de verdad pide un agente: conversación abierta y pasos impredecibles. Por eso mismo no pasa hoy: riesgo alto y catálogo con datos incompletos.</td><td>Lista de «no hacer por ahora».</td></tr>
+    <tr><td>O11. Alerta de punto de reorden</td><td>4</td><td>Es una regla: existencias por debajo de un umbral. Antes hay que arreglar el dato: el inventario de Shopify no coincide con la hoja de bodega.</td><td>Sin IA.</td></tr>
+  </tbody>
+</table></div>
+
+<p>El resultado sorprende a quien esperaba un proyecto de IA: de once oportunidades, siete se resuelven sin ningún modelo, tres usan IA como un paso y la única que pide un agente queda aplazada.</p>
+
+<aside class="adhesivo">
+  <p class="adhesivo-titulo">Entregable del paso 6</p>
+  <p>La lista de oportunidades con su tipo de solución. Cada fila lleva: el paso del mapa que ataca, el peldaño, la frase «no basta el peldaño anterior porque…», los criterios en alerta y, si usa IA, el nivel de autonomía y los controles. Las oportunidades que no pasan se quedan en la lista con su motivo: son la materia prima de la lista de «no hacer» del paso 7.</p>
+</aside>
+
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Error</th><th>Cómo evitarlo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Agente donde bastaba una regla</td><td>Recorre la escalera desde el peldaño 1 y escribe por qué no alcanza cada uno. Gartner advierte que muchos casos presentados como agénticos no lo requieren.</td></tr>
+    <tr><td>Herramienta primero</td><td>La herramienta se decide al final. La agencia <a href="https://somosidle.com/blog-automatizacion-pymes-latinoamerica-casos-reales/" rel="noopener">Idle</a> observa que los proyectos que fallan «eligieron la herramienta antes de mapear el proceso»; Bullock da como señal de alarma recomendar las mismas cinco herramientas a todo cliente.</td></tr>
+    <tr><td>Automatizar lo que debía eliminarse</td><td>Pregunta en cada paso «¿y si lo quitamos?» antes de mirar la tecnología (<a href="modulo-06-cuestionar.html">módulo 6</a>).</td></tr>
+    <tr><td>RPA habiendo API</td><td>Revisa el inventario de sistemas: que hoy se use por pantalla no significa que no tenga API.</td></tr>
+    <tr><td>IA generativa para un cálculo</td><td>Si debe dar siempre el mismo resultado y explicarse por regla, es código determinista.</td></tr>
+    <tr><td>Clasificar el proceso entero</td><td>Clasifica paso por paso. «Despachar un pedido» no tiene peldaño; sus siete pasos, sí.</td></tr>
+    <tr><td>Permisos de escritura «por si luego se necesitan»</td><td>Mínimo privilegio y autorización en el sistema de destino desde el primer día.</td></tr>
+    <tr><td>Dar por factible lo que nadie midió</td><td>Si no conoces el porcentaje de excepciones, vuelve al paso 4 antes de clasificar.</td></tr>
+  </tbody>
+</table></div>
+
+<section class="ejercicio">
+  <h3>Aplícalo: clasifica los pasos de un proceso tuyo</h3>
+  <ol>
+    <li>Toma el mapa AS-IS que simplificaste en el paso 5 y elige los tres pasos con más tiempo o más errores.</li>
+    <li>Para cada uno, responde los nueve criterios y marca los que quedan en alerta.</li>
+    <li>Recorre la escalera desde el peldaño 1. Detente en el primero que resuelve el paso y escribe la frase «no basta el peldaño anterior porque…».</li>
+    <li>Si el peldaño es 6 o 7, anota el nivel de autonomía con el que empezaría y qué acción exigiría aprobación.</li>
+    <li>Compara tu resultado con la herramienta que pensabas usar antes de empezar. Si coincide en los tres pasos, desconfía y repite el punto 3.</li>
+  </ol>
+  <p>Hazlo en el <a href="herramienta-escalera.html">asistente de la escalera de soluciones</a>: te hace las preguntas del árbol en orden y guarda la justificación de cada paso.</p>
+  <details>
+    <summary>Ver una respuesta posible (caso Circuito, paso 5 de P1)</summary>
+    <p>Paso: generar la guía en la web del agregador, copiando la dirección. Criterios en alerta: excepciones (6 % de direcciones incompletas). Peldaño 1: el paso debe existir, pero se puede simplificar validando la dirección en el checkout. Peldaños 2 y 3: se revisan; en el caso no aparece nada que lo resuelva. Peldaño 4: sí, el agregador tiene API. Justificación: «no basta simplificar porque la guía hay que generarla de todos modos; no hace falta RPA porque hay API». Sin IA.</p>
+  </details>
+</section>
+
+<section class="quiz">
+  <h2 id="comprueba-lo-aprendido">Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Sofía descarga cada lunes el extracto del portal del banco, que solo ofrece pantalla y exportación, y luego cruza tres listados a mano. ¿Qué clasificación es la más defendible?</p>
+    <ul>
+      <li data-op="a">RPA para todo el proceso, porque el banco no tiene API.</li>
+      <li data-op="b">Dejar la exportación manual y resolver el cruce con código determinista.</li>
+      <li data-op="c">Un agente que opere el portal y explique las diferencias.</li>
+    </ul>
+    <p class="q-porque">La descarga ocurre unas cuatro veces al mes: el criterio de volumen no paga un robot que se rompe cuando cambia la pantalla. El cruce es una regla y debe dar siempre el mismo resultado, así que le corresponde el peldaño 4. Un agente añade costo e incertidumbre donde no hay decisiones abiertas.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Un cliente quiere «un agente» que lea los mensajes entrantes, los separe en tres categorías y aplique a cada una un procedimiento ya escrito. ¿Qué le propones?</p>
+    <ul>
+      <li data-op="a">Un workflow con un paso de IA que enruta; el resto, pasos fijos.</li>
+      <li data-op="b">Un agente con acceso a todos los sistemas, para que decida el procedimiento.</li>
+      <li data-op="c">Software a medida, porque ningún producto estándar conoce sus categorías.</li>
+    </ul>
+    <p class="q-porque">Las rutas se conocen de antemano: es el patrón de enrutamiento, peldaño 6. Un agente se justifica cuando no se pueden predecir los pasos, y aquí están escritos. El software a medida es el último peldaño y nada indica que los anteriores no alcancen.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">En el flujo de garantías, el modelo redacta la respuesta al cliente y propone un reembolso. ¿Con qué nivel de autonomía debe arrancar la acción de reembolsar?</p>
+    <ul>
+      <li data-op="a">Nivel 4, con un tope de monto definido en el prompt.</li>
+      <li data-op="b">Nivel 3, revisando una muestra de reembolsos cada semana.</li>
+      <li data-op="c">Nivel 2: la acción queda preparada y una persona la aprueba.</li>
+    </ul>
+    <p class="q-porque">Un reembolso es una acción de alto riesgo: mueve dinero y es difícil de deshacer, uno de los dos disparadores de intervención humana de OpenAI. El muestreo detecta el error después de que ocurrió, y un tope escrito en el prompt no es un control: el límite va en código.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Un asistente lee los correos de los clientes, consulta sus pedidos y direcciones, y puede enviar correos a cualquier destinatario. ¿Qué cambias primero?</p>
+    <ul>
+      <li data-op="a">El prompt del sistema, para ordenarle que ignore instrucciones que vengan en los correos.</li>
+      <li data-op="b">Las capacidades: quitar una de las tres o poner aprobación humana al envío.</li>
+      <li data-op="c">El modelo, por uno más grande y más difícil de engañar.</li>
+    </ul>
+    <p class="q-porque">Datos privados, contenido no confiable y comunicación externa en un mismo agente forman la «trifecta letal». OWASP reconoce que no hay método infalible contra la inyección de prompts, así que ni el prompt ni un modelo mayor son un control suficiente. Lo que sí funciona es reducir lo que el sistema puede hacer.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Vas a proponer la factura automática de Circuito (O1). ¿Qué haces antes de escribir la primera línea de código?</p>
+    <ul>
+      <li data-op="a">Confirmar si existe un conector ya hecho y si el plan de Siigo habilita la API.</li>
+      <li data-op="b">Probar un modelo que lea el correo del pedido y llene la factura.</li>
+      <li data-op="c">Calcular el retorno de la inversión para decidir si es factible.</li>
+    </ul>
+    <p class="q-porque">La escalera manda revisar los peldaños 2 y 3 antes del 4, y el criterio de «sistemas implicados» sigue abierto hasta saber cómo se accede a Siigo. El pedido ya llega en campos, así que un modelo no aporta nada. El retorno responde otra pregunta, la del valor, que es el paso 7.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2 id="fuentes-de-este-modulo">Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm" rel="noopener">UiPath, «Information about the detailed assessment algorithm»</a>: factibilidad, potencial y facilidad de implementación.</li>
+    <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-idea-score" rel="noopener">UiPath, «Information about the idea score»</a>: los cinco factores del puntaje de idea.</li>
+    <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/agentic-ai-assessment" rel="noopener">UiPath, «Agentic AI assessment»</a>: las cuatro afirmaciones y los campos que pide para un agente.</li>
+    <li><a href="https://portal.blueprism.com/robotic-operating-model/governance-and-pipeline/process-discovery/process-assessment" rel="noopener">Blue Prism, «Process assessment» (Robotic Operating Model)</a>: las tres preguntas de evaluación.</li>
+    <li><a href="https://www.techtarget.com/searchcio/blog/TotalCIO/In-a-hot-RPA-market-the-rule-of-five-keeps-CIOs-focused-on-use-cases" rel="noopener">TechTarget, sobre la «regla de los cinco» de Forrester</a>: límites de un candidato a RPA (fuente secundaria; el informe original es de pago).</li>
+    <li><a href="https://www.microsoft.com/en-us/power-platform/solutions/hyperautomation" rel="noopener">Microsoft, «Hyperautomation»</a>: por qué procesos empezar (dato tomado de un extracto).</li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan" rel="noopener">Microsoft, Cloud Adoption Framework, plan de estrategia para agentes de IA</a>: puntuación de casos y cuándo no usar un agente.</li>
+    <li><a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/automate-business-processes-with-agents-plus-workflows-in-microsoft-copilot-studio/" rel="noopener">Microsoft, agentes y workflows en Copilot Studio (2026)</a>: los dos patrones híbridos.</li>
+    <li><a href="https://www.mckinsey.com/featured-insights/digital-disruption/harnessing-automation-for-a-future-that-works" rel="noopener">McKinsey, «Harnessing automation for a future that works» (2017)</a>: actividades automatizables por ocupación (dato tomado de un extracto).</li>
+    <li><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" rel="noopener">McKinsey, «The economic potential of generative AI» (2023)</a>: potencial técnico con IA generativa (dato tomado de un extracto).</li>
+    <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work" rel="noopener">McKinsey, «One year of agentic AI: six lessons from the people doing the work» (2025)</a>: reglas de bolsillo por tipo de tarea.</li>
+    <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">McKinsey, «The state of AI» (2026)</a>: construir en vez de comprar y costos operativos de la IA.</li>
+    <li><a href="https://zapier.com/blog/when-to-automate/" rel="noopener">Zapier, «When to automate»</a> y <a href="https://zapier.com/blog/how-to-automate-your-business/" rel="noopener">«How to automate your business»</a>: heurísticas para encontrar candidatos.</li>
+    <li><a href="https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate" rel="noopener">Michael Hammer, «Reengineering work: don't automate, obliterate» (HBR, 1990)</a>: eliminar antes de automatizar (por extracto).</li>
+    <li><a href="https://www.forrester.com/blogs/automation-builders-beware-dont-repeat-the-rpa-mistakes-with-agentic-automation/" rel="noopener">Forrester, «Automation builders beware»</a>: cuestionar el proceso antes de elegir tecnología.</li>
+    <li><a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/" rel="noopener">Lilach Bullock, «AI audit for small business: what it includes»</a>: funciones pagadas sin usar y señales de alarma (página comercial).</li>
+    <li><a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf" rel="noopener">MIT NANDA, informe de 2025 sobre IA generativa en las empresas</a>: comprar frente a construir y calificación de prospectos (cifras autodeclaradas y direccionales).</li>
+    <li><a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Anthropic, «Building effective agents» (2024)</a>: definiciones de workflow y agente, y patrones.</li>
+    <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener">OpenAI, «A practical guide to building agents»</a>: cuándo un agente, disparadores de intervención humana y riesgo de las herramientas.</li>
+    <li><a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" rel="noopener">Google Cloud, «Choose a design pattern for your agentic AI system»</a>: cuándo explorar soluciones no agénticas.</li>
+    <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener">Gartner, nota de prensa del 25 de junio de 2025</a>: cuándo usar agentes y pronóstico de cancelaciones.</li>
+    <li><a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc" rel="noopener">Digital Colliers, «How to run an AI audit»</a>: filtro de aptitud para IA (página de una agencia).</li>
+    <li><a href="https://arxiv.org/abs/2506.12469" rel="noopener">Feng, McDonald y Zhang, niveles de autonomía de agentes (arXiv 2506.12469)</a>: referencia para la escala de autonomía (por resumen).</li>
+    <li><a href="https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot" rel="noopener">mccarthy.ca, análisis de <em>Moffatt v. Air Canada</em></a>: responsabilidad por lo que dice un chatbot (fuente secundaria).</li>
+    <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener">OWASP, LLM01:2025 Prompt Injection</a>: riesgo y mitigaciones.</li>
+    <li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">OWASP, LLM06:2025 Excessive Agency</a>: permisos, funcionalidad y autonomía.</li>
+    <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener">Simon Willison, «The lethal trifecta» (2025)</a>: la combinación que no debe darse en un agente.</li>
+    <li><a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" rel="noopener">Klarna, comunicado de 2024</a> y <a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service" rel="noopener">Bloomberg (2025)</a>: anuncio del asistente y regreso a la atención humana (el segundo, por extracto).</li>
+    <li><a href="https://gdpr-info.eu/art-22-gdpr/" rel="noopener">RGPD, artículo 22</a>: decisiones basadas únicamente en tratamiento automatizado.</li>
+    <li><a href="https://somosidle.com/blog-automatizacion-pymes-latinoamerica-casos-reales/" rel="noopener">Idle, casos de automatización en pymes de Latinoamérica</a>: el error de elegir la herramienta primero (página de una agencia; casos no verificables).</li>
+  </ul>
+</section>
+    </div>
+    <nav class="en-pagina" aria-label="En esta página"><h2>En esta página</h2><ol><li><a href="#dos-preguntas-distintas-se-puede-y-vale-la-pena">Dos preguntas distintas: ¿se puede? y ¿vale la pena?</a></li><li><a href="#la-escalera-de-soluciones">La escalera de soluciones</a></li><li><a href="#workflow-frente-a-agente">Workflow frente a agente</a></li><li><a href="#cuando-si-y-cuando-no-usar-ia-generativa">Cuándo sí y cuándo no usar IA generativa</a></li><li><a href="#autonomia-persona-en-el-circuito-y-riesgos">Autonomía, persona en el circuito y riesgos</a></li><li><a href="#la-escalera-aplicada-areas-funcionales-y-circuito">La escalera aplicada: áreas funcionales y Circuito</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#comprueba-lo-aprendido">Comprueba lo aprendido</a></li><li><a href="#fuentes-de-este-modulo">Fuentes de este módulo</a></li></ol></nav>
+  </div>
+  <footer class="cierre">
+    <button class="boton" type="button" id="marcar-hecho" aria-pressed="false">Marcar el módulo como completado</button>
+    <nav class="vecinos" aria-label="Módulo anterior y siguiente">
+      <a class="ant" href="modulo-06-cuestionar.html"><small>Anterior</small>Cuestionar: simplificar antes de automatizar</a>
+      <a class="sig" href="modulo-08-priorizar.html"><small>Siguiente</small>Priorizar: matriz, caso de negocio y hoja de ruta</a>
+    </nav>
+  </footer>
+</article>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/diagramas.js" defer></script>
+</body>
+</html>

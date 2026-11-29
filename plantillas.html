@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantillas y prompts | Del mapa al piloto</title>
+<meta name="description" content="Los documentos del método en Markdown y CSV, y los prompts para acelerar el diagnóstico con un modelo de lenguaje sin que invente lo que falta.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="con-indice">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html" aria-current="page">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<article class="hoja">
+  <header class="cabecera">
+    <h1>Plantillas y prompts</h1>
+    <p class="resumen">Los documentos del método en Markdown y CSV, y los prompts para acelerar el diagnóstico con un modelo de lenguaje sin que invente lo que falta.</p>
+  </header>
+  <div class="herramienta">
+<h2 id="plantillas">Plantillas</h2>
+<p>Una por entregable del método, en el orden en que se usan. Son texto plano: cópialas a un repositorio y versiona el diagnóstico junto al código. Los CSV se abren en cualquier hoja de cálculo; su segunda fila es una guía de qué va en cada columna y se borra al empezar. También están en la carpeta <a href="https://github.com/ferbbo/curso-mapeo-procesos/tree/main/plantillas" rel="noopener">plantillas</a> del repositorio.</p>
+<ul class="lista-llana">
+<li><a href="plantillas/01-acta-de-alcance.md" download><span class="num">01</span><span class="titulo">Acta de alcance<small>01-acta-de-alcance.md</small></span><span class="extra">Descargar .md</span></a></li><li><a href="plantillas/02-inventario-de-procesos.csv" download><span class="num">02</span><span class="titulo">Inventario de procesos<small>02-inventario-de-procesos.csv</small></span><span class="extra">Descargar .csv</span></a></li><li><a href="plantillas/03-inventario-de-sistemas.csv" download><span class="num">03</span><span class="titulo">Inventario de sistemas<small>03-inventario-de-sistemas.csv</small></span><span class="extra">Descargar .csv</span></a></li><li><a href="plantillas/04-guion-de-entrevista.md" download><span class="num">04</span><span class="titulo">Guion de entrevista de descubrimiento<small>04-guion-de-entrevista.md</small></span><span class="extra">Descargar .md</span></a></li><li><a href="plantillas/05-agenda-taller-90-min.md" download><span class="num">05</span><span class="titulo">Agenda de taller de 90 minutos<small>05-agenda-taller-90-min.md</small></span><span class="extra">Descargar .md</span></a></li><li><a href="plantillas/06-ficha-de-proceso.md" download><span class="num">06</span><span class="titulo">Ficha de proceso<small>06-ficha-de-proceso.md</small></span><span class="extra">Descargar .md</span></a></li><li><a href="plantillas/07-linea-base.csv" download><span class="num">07</span><span class="titulo">Línea base<small>07-linea-base.csv</small></span><span class="extra">Descargar .csv</span></a></li><li><a href="plantillas/08-matriz-de-oportunidades.csv" download><span class="num">08</span><span class="titulo">Matriz de oportunidades<small>08-matriz-de-oportunidades.csv</small></span><span class="extra">Descargar .csv</span></a></li><li><a href="plantillas/09-ficha-de-automatizacion.md" download><span class="num">09</span><span class="titulo">Ficha de automatización<small>09-ficha-de-automatizacion.md</small></span><span class="extra">Descargar .md</span></a></li><li><a href="plantillas/10-plan-de-piloto.md" download><span class="num">10</span><span class="titulo">Plan de piloto<small>10-plan-de-piloto.md</small></span><span class="extra">Descargar .md</span></a></li><li><a href="plantillas/11-caso-de-negocio.md" download><span class="num">11</span><span class="titulo">Caso de negocio de una página<small>11-caso-de-negocio.md</small></span><span class="extra">Descargar .md</span></a></li><li><a href="plantillas/12-guia-de-operacion.md" download><span class="num">12</span><span class="titulo">Guía de operación<small>12-guia-de-operacion.md</small></span><span class="extra">Descargar .md</span></a></li>
+</ul>
+
+<h2 id="prompts-para-acelerar-el-diagnostico">Prompts para acelerar el diagnóstico</h2>
+<p>Un modelo de lenguaje sirve para el primer borrador a partir de una transcripción o un procedimiento, y para revisar la forma de un mapa. No estuvo en la sala ni vio el trabajo: lo que produce es una hipótesis que validas con quien ejecuta el proceso. Por eso todos los prompts le piden listar supuestos y vacíos en lugar de rellenarlos.</p>
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">Antes de pegar una transcripción</p>
+  <p>Una entrevista contiene nombres, datos de clientes y a veces cifras del negocio. Graba con consentimiento, quita lo que no haga falta y usa un proveedor cuyas condiciones de retención conozcas. En Colombia aplica la Ley 1581 de 2012.</p>
+</aside>
+<article class="prompt">
+  <h3>De la transcripción a la tabla de pasos</h3>
+  <p><strong>Paso 3: Descubrir.</strong> Úsalo el mismo día de la entrevista, con la transcripción y sus marcas de tiempo, para sacar el primer borrador de los pasos.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres analista de procesos. Tu trabajo es documentar el proceso tal como ocurre hoy (estado actual, AS-IS), no mejorarlo.
+
+Contexto:
+- Proceso: {{NOMBRE_DEL_PROCESO}}
+- Empieza cuando: {{DISPARADOR}}
+- Termina cuando: {{RESULTADO}}
+- Persona entrevistada y rol: {{ROL_DEL_ENTREVISTADO}}
+- La transcripción tiene marcas de tiempo. No estuviste en la sala y no viste el trabajo.
+
+Tarea: extrae de la transcripción los pasos del proceso en el orden en que ocurren.
+
+Formato de salida:
+1. Tabla «Lo que la persona hace», con estas columnas: n.º | paso (verbo + objeto) | rol que lo ejecuta | sistema o herramienta | entrada | salida | cita textual | minuto.
+2. Tabla «Lo que la persona opina», con: tema | opinión o idea de mejora | cita textual | minuto. Aquí van los juicios, las quejas y las propuestas; no las mezcles con los pasos.
+3. Tabla «Decisiones y excepciones», con: condición | qué se hace | frecuencia mencionada | cita textual | minuto.
+4. Tabla «Cifras mencionadas», con: dato | valor | cómo lo sabe la persona (lo midió, lo vio en un sistema o lo dijo de memoria) | minuto.
+
+Reglas específicas:
+- Una fila por paso. Si la persona describe dos formas de hacer lo mismo, escribe dos filas y márcalas como variantes.
+- Cada fila lleva una cita literal y su minuto. Una fila sin cita no entra a la tabla: va a la lista de vacíos.
+- Usa el rol, no «nosotros» ni el nombre propio.
+- No ordenes ni completes la secuencia con lo que «sería lógico».
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+Transcripción:
+{{TRANSCRIPCION}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> que cada fila tenga cita y minuto reales, y que la secuencia coincida con lo que viste hacer; lo que no tenga cita se pregunta, no se asume.</p>
+</article>
+<article class="prompt">
+  <h3>De la tabla de pasos al procedimiento (SOP)</h3>
+  <p><strong>Paso 3: Descubrir.</strong> Úsalo cuando la tabla de pasos ya está revisada y necesitas un procedimiento que el dueño del proceso pueda leer y corregir.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres redactor técnico de procedimientos operativos. Escribes para la persona que hará el trabajo mañana.
+
+Contexto:
+- Proceso: {{NOMBRE_DEL_PROCESO}}
+- Dueño del proceso: {{DUENO}}
+- Empieza cuando: {{DISPARADOR}}
+- Termina cuando: {{RESULTADO}}
+- La tabla de pasos describe el estado actual y cada fila trae la cita y el minuto de la entrevista de donde salió.
+
+Tarea: redacta el procedimiento operativo estándar (SOP) del proceso tal como se ejecuta hoy.
+
+Formato de salida, en Markdown y con estas secciones:
+1. Nombre, dueño, disparador y resultado.
+2. Alcance: qué incluye y qué excluye.
+3. Roles que participan.
+4. Pasos numerados, en imperativo, con el rol al inicio («Operaciones: copia el pedido…») y el sistema entre paréntesis. Al final de cada paso, la referencia a la fila de la tabla y al minuto.
+5. Reglas de decisión, cada una como «si… entonces…». Convierte cada «a menos que» en una regla.
+6. Excepciones: cuál, con qué frecuencia y quién la resuelve.
+7. Herramientas y documentos.
+
+Reglas específicas:
+- Donde las fuentes se contradigan o no haya acuerdo, escribe `[decisión abierta]` en el punto exacto y explica en una línea qué versiones existen. No elijas una.
+- No agregues pasos de control, validaciones ni buenas prácticas que no estén en la tabla.
+- No mejores el proceso: las ideas de mejora van en una lista aparte, al final, sin mezclarlas con los pasos.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+Tabla de pasos:
+{{TABLA_DE_PASOS}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> cada `[decisión abierta]` con el dueño del proceso, y el SOP completo recorriendo con él un caso real reciente.</p>
+</article>
+<article class="prompt">
+  <h3>Del SOP al diagrama de carriles en Mermaid</h3>
+  <p><strong>Paso 3: Descubrir.</strong> Úsalo para obtener el primer borrador del mapa AS-IS en texto, listo para versionar y para pegar en la ficha de proceso.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres modelador de procesos. Dibujas exactamente lo que dice el procedimiento, sin interpretarlo.
+
+Contexto: el procedimiento (SOP) describe el estado actual de {{NOMBRE_DEL_PROCESO}}. El diagrama se usará para validar el proceso con quienes lo ejecutan.
+
+Tarea: genera un diagrama de carriles en Mermaid a partir del SOP.
+
+Formato de salida:
+1. Un bloque de código Mermaid que cumpla estas reglas:
+   - Primera línea: `flowchart TD`.
+   - Un `subgraph` por rol, con la forma `subgraph id[&quot;Nombre del rol&quot;]` y su `end`.
+   - Un nodo rectangular por paso, con la etiqueta en verbo + objeto: `a1[&quot;Copiar pedido a la hoja&quot;]`.
+   - Un rombo por decisión, con la pregunta: `d1{&quot;¿Pago pendiente?&quot;}`, y una etiqueta en cada salida: `d1 --&gt;|&quot;sí&quot;| a2`.
+   - Un nodo de inicio con el disparador y un nodo de fin con el resultado, fuera de los subgrafos.
+   - Identificadores alfanuméricos sin espacios. Toda etiqueta entre comillas dobles y de menos de 40 caracteres. Sin los símbolos &lt;, &gt; ni &amp;, sin comillas dentro de la etiqueta y sin saltos de línea.
+   - Sin estilos ni colores.
+   - Máximo 14 nodos. Si el proceso tiene más, entrega dos diagramas y di dónde cortaste.
+2. Una tabla de correspondencia: nodo | paso del SOP del que sale.
+3. La lista de traspasos: cada flecha que cambia de carril, con el rol que entrega y el que recibe.
+
+Reglas específicas:
+- No agregues pasos, decisiones ni roles que no estén en el SOP.
+- Cada `[decisión abierta]` del SOP se dibuja como una decisión con sus variantes y se lista al final; no la resuelvas.
+- Si un paso no tiene rol en el SOP, no lo ubiques en un carril por intuición: déjalo fuera de los subgrafos y repórtalo.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+SOP:
+{{SOP}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> que el diagrama se dibuje sin errores, que cada paso esté en el carril de quien de verdad lo hace y que no falte ni sobre ningún paso frente al SOP.</p>
+</article>
+<article class="prompt">
+  <h3>Del SOP al SIPOC</h3>
+  <p><strong>Paso 3: Descubrir.</strong> Úsalo para fijar el alcance del proceso en una sola tabla antes de entrar al detalle, o para revisar si el SOP dejó clientes o entradas por fuera.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres analista de procesos y vas a fijar el alcance de un proceso antes de detallarlo.
+
+Contexto: el procedimiento (SOP) describe el estado actual de {{NOMBRE_DEL_PROCESO}}, que empieza cuando {{DISPARADOR}} y termina cuando {{RESULTADO}}.
+
+Tarea: construye el SIPOC del proceso a partir del SOP.
+
+Formato de salida:
+1. Una tabla con cinco filas y tres columnas (elemento | contenido | de qué parte del SOP sale):
+   - Proveedores: quién entrega lo que el proceso necesita para empezar (personas, áreas o sistemas).
+   - Entradas: qué dato o documento llega y en qué formato.
+   - Proceso: entre 4 y 7 pasos de alto nivel, cada uno en verbo + objeto. Agrupa los pasos del SOP; no los copies todos.
+   - Salidas: qué queda producido al terminar.
+   - Clientes: quién usa cada salida, incluidos los clientes internos.
+2. Una frase con el límite del proceso: «empieza cuando… y termina cuando…».
+3. La lista de lo que el SOP menciona y queda fuera de este proceso, con el proceso al que parece pertenecer.
+
+Reglas específicas:
+- No incluyas proveedores, entradas ni clientes que el SOP no mencione. Si crees que falta alguno, ponlo en la lista de vacíos como pregunta.
+- El SIPOC no lleva excepciones ni tiempos: no los agregues.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+SOP:
+{{SOP}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> que estén los clientes internos de cada salida y que los 4 a 7 pasos cubran de verdad desde el disparador hasta el resultado.</p>
+</article>
+<article class="prompt">
+  <h3>Preguntas de seguimiento para la siguiente entrevista</h3>
+  <p><strong>Paso 3: Descubrir.</strong> Úsalo después de cada entrevista para preparar la siguiente con las preguntas que cierran vacíos y contradicciones.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres entrevistador de levantamiento de procesos y estás preparando la siguiente conversación.
+
+Contexto:
+- Proceso: {{NOMBRE_DEL_PROCESO}}
+- Lo que ya se sabe: la tabla de pasos y la lista de vacíos de las entrevistas anteriores.
+- Próxima persona a entrevistar y rol: {{ROL_DEL_PROXIMO_ENTREVISTADO}}
+- Duración de la entrevista: {{MINUTOS}} minutos.
+
+Tarea: propone las preguntas de seguimiento para esa persona.
+
+Formato de salida: una tabla con máximo 12 preguntas, ordenadas de mayor a menor prioridad, con estas columnas: n.º | pregunta literal, de «tú» | qué vacío o contradicción cierra (con la fila o la cita de donde sale) | qué evidencia pedir (que lo muestre en pantalla, un formato, un conteo, un caso reciente).
+
+Reglas específicas:
+- Preguntas abiertas y neutrales, que no sugieran la respuesta. Prefiere «muéstrame cómo…» a «¿cómo funciona…?».
+- Incluye al menos: una pregunta sobre excepciones («¿qué pasa cuando sale mal?»), una sobre volumen o tiempo, una sobre trabajo por fuera del sistema oficial y la pregunta de cierre «¿con quién más debo hablar?».
+- Solo preguntas que esa persona pueda responder desde su rol. Las que correspondan a otra persona van en una lista aparte, con el rol indicado.
+- No propongas soluciones ni preguntes por herramientas nuevas: todavía se está documentando el estado actual.
+- No inventes vacíos: cada pregunta debe rastrearse a algo que falta o se contradice en el material.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+Tabla de pasos:
+{{TABLA_DE_PASOS}}
+
+Vacíos y preguntas abiertas hasta ahora:
+{{VACIOS}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> que cada pregunta responda a un vacío real y que ninguna induzca la respuesta; quita las que la persona no puede contestar desde su puesto.</p>
+</article>
+<article class="prompt">
+  <h3>Revisión crítica de un mapa</h3>
+  <p><strong>Paso 3: Descubrir.</strong> Úsalo antes de enviar el mapa a validación, para encontrar contradicciones, pasos sin dueño y decisiones mal cerradas.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres revisor de mapas de proceso. Buscas errores; no reescribes el mapa.
+
+Contexto: te entrego el mapa AS-IS de {{NOMBRE_DEL_PROCESO}} (diagrama Mermaid o tabla de pasos) y la ficha del proceso. El mapa aún no se ha validado con quienes ejecutan el trabajo.
+
+Tarea: revisa el mapa contra la ficha y contra las reglas de un buen mapa, y entrega los hallazgos.
+
+Revisa, como mínimo:
+- Contradicciones entre el mapa y la ficha: orden de los pasos, rol, sistema, cifras.
+- Pasos sin dueño, o asignados a «el equipo» o a un área en lugar de a un rol.
+- Decisiones sin condición explícita, con una sola salida, o con salidas que no cubren todos los casos.
+- Caminos que no llegan al fin, y pasos a los que no llega ninguna flecha.
+- Falta de un inicio con el disparador o de un fin que nombre el resultado.
+- Etiquetas vagas («gestionar», «procesar», «revisar») en lugar de verbo + objeto.
+- Traspasos donde no queda claro qué información viaja ni cómo confirma quien recibe.
+- Excepciones que la ficha menciona y el mapa no dibuja, y al revés.
+- Datos que se copian a mano entre sistemas y no aparecen como paso.
+
+Formato de salida:
+1. Tabla de hallazgos: n.º | tipo de hallazgo | dónde (nodo o fila) | evidencia textual del material | pregunta para quien ejecuta el proceso | gravedad (alta: cambia el flujo; media: cambia un paso; baja: redacción).
+2. Lista de lo que no pudiste revisar por falta de información.
+
+Reglas específicas:
+- No corrijas el mapa ni propongas el estado futuro.
+- No des por error algo que solo es inusual: si no hay contradicción con el material, formúlalo como pregunta.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+Mapa:
+{{MAPA}}
+
+Ficha de proceso:
+{{FICHA_DE_PROCESO}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> cada hallazgo de gravedad alta con la persona que ejecuta el paso; el modelo detecta problemas de forma, no sabe si el mapa dice lo que el proceso es.</p>
+</article>
+<article class="prompt">
+  <h3>Olores y clasificación en la escalera de soluciones</h3>
+  <p><strong>Paso 6: Clasificar.</strong> Úsalo cuando el proceso ya está medido y simplificado, para obtener una primera lista de olores y el peldaño candidato de cada paso.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres analista de automatización. Tu criterio es elegir la solución más simple que resuelva el problema.
+
+Contexto:
+- Proceso: {{NOMBRE_DEL_PROCESO}}
+- Tienes la tabla de pasos con sus métricas (tiempo de proceso, espera, % completo y correcto, volumen) y el inventario de sistemas con su vía de acceso (API, webhooks, exportación o solo pantalla).
+- La escalera de soluciones tiene ocho peldaños y se sube uno solo cuando el anterior no alcanza:
+1. Eliminar o simplificar el paso
+2. Funcionalidad nativa del software que ya se tiene
+3. Comprar un SaaS (función estándar, no diferencial)
+4. Integración por API o workflow determinista
+5. RPA o automatización de pantalla (solo si no hay API)
+6. IA como paso dentro de un workflow (clasificar, extraer, resumir, redactar)
+7. Agente de IA con herramientas, acotado por un workflow
+8. Software a medida
+
+Tarea, en dos partes:
+A. Detecta los olores de proceso: copiar y pegar entre sistemas (silla giratoria), doble digitación, hoja de cálculo como pegamento, correo o mensajería como cola de trabajo, reportes manuales periódicos, aprobaciones por correo, conciliaciones, seguimiento manual, persona que es cuello de botella y clasificación de texto libre.
+B. Clasifica cada paso en un peldaño de la escalera.
+
+Formato de salida:
+1. Tabla de olores: olor | paso donde aparece | evidencia (cifra o cita de la tabla) | hipótesis de solución.
+2. Tabla de clasificación: paso | ¿debe existir? (sí, no o no se sabe, con la razón) | peldaño (número y nombre exactos de la lista) | por qué no alcanza el peldaño anterior | qué hay que verificar antes de decidir (plan que habilita la API, conector existente, calidad del dato).
+3. Para cada paso en los peldaños 6 o 7: qué hace exactamente el modelo, qué queda en código determinista y qué decide una persona.
+
+Reglas específicas:
+- Empieza siempre por el peldaño 1: pregunta primero si el paso debe existir.
+- No propongas el peldaño 5 si el inventario dice que el sistema tiene API, ni el peldaño 7 si los pasos son fijos.
+- No afirmes que un sistema tiene API, webhooks o conector si el inventario no lo dice: escríbelo como algo por verificar.
+- No nombres productos ni proveedores: clasifica el tipo de solución.
+- Un olor es una hipótesis, no una orden de trabajo.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+Tabla de pasos con métricas:
+{{TABLA_DE_PASOS_CON_METRICAS}}
+
+Inventario de sistemas:
+{{INVENTARIO_DE_SISTEMAS}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> la vía de acceso real de cada sistema y el plan que la habilita, y que ningún paso haya subido de peldaño sin que el anterior de verdad no alcance.</p>
+</article>
+<article class="prompt">
+  <h3>Borrador de ficha de automatización</h3>
+  <p><strong>Paso 8: Diseñar y pilotar.</strong> Úsalo cuando una oportunidad ya fue priorizada y necesitas el primer borrador de su diseño para discutirlo con el dueño del proceso.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres arquitecto de automatización. Diseñas para que la solución se pueda operar, apagar y auditar.
+
+Contexto:
+- Oportunidad: {{OPORTUNIDAD}}
+- Tipo de solución ya decidido (peldaño de la escalera): {{PELDANO}}
+- Tienes la ficha del proceso con su línea base y el inventario de sistemas.
+
+Tarea: redacta el borrador de la ficha de automatización.
+
+Formato de salida, en Markdown y con estas secciones:
+1. Problema y dueño.
+2. Diseño TO-BE, con los ocho elementos:
+   1) Disparador. 2) Entradas (datos, formato, origen y validaciones). 3) Reglas (qué decide el código, qué decide la IA y qué decide una persona). 4) Salidas (qué se escribe, dónde y quién lo recibe). 5) Excepciones de negocio y técnicas, cada una con su tratamiento: reintento o cola de revisión. 6) Intervención humana (en qué punto, con qué información y en qué plazo). 7) Registro y observabilidad. 8) Métricas de éxito, con línea base y meta.
+3. Sistemas e integración: sistema | qué lee | qué escribe | vía de acceso | qué falta verificar.
+4. Rol y límites: qué hace y qué no puede hacer nunca; cómo evita ejecutar dos veces el mismo caso (idempotencia); cómo se apaga.
+5. Solo si usa IA: tarea del modelo, nivel de autonomía (0 manual; 1 la IA propone y la persona ejecuta; 2 la IA ejecuta tras aprobación; 3 la IA ejecuta y la persona revisa por muestreo o excepción; 4 autónoma dentro de límites), fuentes de conocimiento, formato de salida, conjunto de evaluación, guardrails y datos que saldrían a terceros.
+6. Riesgo y datos: datos personales, reversibilidad, qué exige aprobación humana.
+7. Preguntas para el dueño del proceso antes de construir.
+
+Reglas específicas:
+- Usa solo las cifras de la ficha del proceso. No estimes costos, días de construcción ni porcentaje automatizable: deja esos campos como «por definir» y di qué dato hace falta.
+- No afirmes capacidades de un sistema (API, webhooks, límites) que el inventario no registre.
+- No subas de peldaño: si crees que el tipo de solución decidido no alcanza, dilo en las preguntas, no lo cambies.
+- Si la solución no usa IA, omite la sección 5.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+Ficha de proceso y línea base:
+{{FICHA_DE_PROCESO}}
+
+Inventario de sistemas:
+{{INVENTARIO_DE_SISTEMAS}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> las excepciones y los límites con quien hace hoy el trabajo, y cada vía de acceso con el proveedor; el borrador no reemplaza esa conversación.</p>
+</article>
+<article class="prompt">
+  <h3>Borrador de casos de evaluación (evals) para un paso de IA</h3>
+  <p><strong>Paso 8: Diseñar y pilotar.</strong> Úsalo antes de poner en piloto un paso que usa un modelo, para armar el primer conjunto de casos con el que se probará cada cambio.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres responsable de calidad de un paso de IA dentro de un flujo de trabajo. Tu objetivo es que los fallos aparezcan en las pruebas y no frente al cliente.
+
+Contexto:
+- Paso de IA: {{DESCRIPCION_DEL_PASO}}
+- Qué recibe y qué debe devolver (esquema de salida): {{ESQUEMA_DE_SALIDA}}
+- Reglas o política que debe aplicar: {{POLITICA}}
+- Nivel de autonomía previsto: {{NIVEL_DE_AUTONOMIA}}
+- Tienes ejemplos reales y anonimizados de entradas, algunos con el resultado correcto anotado por una persona.
+
+Tarea: propone un conjunto inicial de entre 20 y 50 casos de evaluación.
+
+Formato de salida:
+1. Tabla de casos: id | tipo (frecuente, límite, fuera de alcance, adversario) | entrada (texto literal de un ejemplo real, o «falta ejemplo real» si no hay) | resultado esperado | cómo se califica (código: coincidencia exacta o validación de esquema; modelo: con qué rúbrica; persona: quién) | de qué ejemplo o regla sale.
+2. Distribución del conjunto: cuántos casos de cada tipo y qué categorías de la política quedan sin cubrir.
+3. Criterios de calificación en una línea cada uno, de modo que dos personas distintas califiquen igual.
+4. Casos que deben terminar en relevo a una persona, con la razón.
+
+Reglas específicas:
+- Las entradas salen de los ejemplos reales. No redactes ejemplos inventados para rellenar: si falta un tipo de caso, escribe «falta ejemplo real» y pídelo en la lista de vacíos.
+- El resultado esperado sale de la política o de la anotación humana. Si la política no lo define, escribe «no definido por la política» y no decidas tú.
+- Incluye casos donde lo correcto es no responder, y casos con instrucciones incrustadas en el texto del cliente que el paso debe ignorar.
+- No incluyas datos personales: si un ejemplo los trae, sustitúyelos por marcadores.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+Ejemplos reales anonimizados:
+{{EJEMPLOS}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> cada resultado esperado con quien conoce la política, y que los casos vengan de fallos y ejemplos reales, no de lo que el modelo imagina que podría pasar.</p>
+</article>
+<article class="prompt">
+  <h3>Resumen para el patrocinador</h3>
+  <p><strong>Paso 7: Priorizar.</strong> Úsalo al cerrar la priorización, para convertir la matriz y los casos de negocio en una página que el patrocinador pueda leer y decidir.</p>
+  <div class="bloque-codigo"><pre><code>Rol: eres consultor y escribes para la persona que decide el presupuesto. Tiene diez minutos y no leerá la matriz.
+
+Contexto:
+- Empresa y patrocinador: {{EMPRESA_Y_PATROCINADOR}}
+- Objetivo del negocio según el acta de alcance: {{OBJETIVO}}
+- Tienes la línea base, la matriz de oportunidades con sus puntajes, los casos de negocio de las prioridades, la lista de «no hacer» y la hoja de ruta.
+
+Tarea: redacta el resumen ejecutivo del diagnóstico.
+
+Formato de salida: una página en Markdown, en lenguaje llano y de «tú», con estas secciones:
+1. Lo que encontramos: tres frases, cada una con una cifra de la línea base.
+2. Las prioridades (entre tres y cinco): una tabla con oportunidad | qué cambia para el equipo | beneficio mensual | costo de construcción y de operación | payback | qué supuesto la sostiene.
+3. Lo que no recomendamos hacer por ahora: cada entrada con su razón y con lo que tendría que cambiar para reconsiderarla.
+4. Qué pasa en los próximos 30, 60 y 90 días.
+5. Lo que necesitamos de ti: decisiones, accesos, dueño de cada automatización y a qué se destinará el tiempo liberado.
+6. Supuestos y confianza de los datos: qué se midió y qué se estimó.
+
+Reglas específicas:
+- Cada cifra debe aparecer en el material y llevar al lado su fuente (línea base, supuesto o cotización). No redondees hacia arriba ni sumes beneficios que el material no suma.
+- Presenta los ahorros como horas liberadas y di que solo se vuelven dinero si se decide a qué se destinan.
+- Sin promesas ni adjetivos de venta. Sin recomendar herramientas o proveedores que el material no mencione.
+- Si la matriz y los casos de negocio se contradicen, no elijas: repórtalo en la lista de vacíos.
+
+Reglas que no se negocian:
+- Trabaja solo con el material que te entrego. No uses conocimiento general para completar lo que falta.
+- Si un dato no está, escribe «no consta» en su celda. No lo deduzcas ni lo inventes.
+- Termina con dos listas: «Supuestos que hice» (cada uno con la razón) y «Vacíos y preguntas abiertas» (qué falta y a quién preguntárselo). Si no hiciste supuestos, dilo.
+
+Línea base:
+{{LINEA_BASE}}
+
+Matriz de oportunidades y casos de negocio:
+{{MATRIZ_Y_CASOS}}
+
+Lista de «no hacer» y hoja de ruta:
+{{NO_HACER_Y_HOJA_DE_RUTA}}</code></pre></div>
+  <p><strong>Valida a mano:</strong> cada cifra contra la línea base y la matriz, una por una; el resumen es lo único que el patrocinador va a leer y un número mal copiado tumba el resto.</p>
+</article>
+  </div>
+</article>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

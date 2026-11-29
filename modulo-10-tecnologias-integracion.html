@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecnologías I: integración, workflows y pantalla | Del mapa al piloto</title>
+<meta name="description" content="Qué herramientas cubren los peldaños 2 a 5 y 8 de la escalera, por qué unidad cobra cada una y cómo decidir entre conector, workflow, código propio y pantalla.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="con-indice modulo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html" aria-current="page"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<article class="hoja" data-modulo="10">
+  <header class="cabecera">
+    
+    <h1>Tecnologías I: integración, workflows y pantalla</h1>
+    <p class="resumen">Qué herramientas cubren los peldaños 2 a 5 y 8 de la escalera, por qué unidad cobra cada una y cómo decidir entre conector, workflow, código propio y pantalla.</p>
+    <p class="datos">Módulo 10 de 13, 80 min de lectura y práctica</p>
+    <div class="objetivos"><h2>Al terminar podrás</h2><ul><li>Ubicar cada categoría de tecnología en la escalera de soluciones y nombrar su unidad de cobro</li><li>Diseñar una integración por webhook que verifique la firma, responda rápido y no duplique al reintentar</li><li>Evaluar con ocho preguntas si un sistema se deja integrar y registrar lo que falta confirmar con el proveedor</li><li>Elegir entre workflow visual, nodo de código y código propio según lógica, volumen y quién lo va a mantener</li><li>Aplicar la regla de la pantalla como último recurso antes de proponer RPA o un agente de navegador</li></ul></div>
+  </header>
+  <div class="columnas">
+    <div class="prosa">
+<p class="entrada">Ya clasificaste cada paso en un peldaño de la escalera. Ahora toca elegir con qué se construye, y el mercado no ayuda: cambia de nombres y de precios cada pocos meses. Este módulo recorre lo que no es IA (integración por API, plataformas de workflow, orquestación, pantalla y software a medida) con dos preguntas fijas: ¿qué problema resuelve? y ¿por qué unidad cobra?</p>
+
+<h2 id="el-mapa-doce-categorias-y-su-unidad-de-cobro">El mapa: doce categorías y su unidad de cobro</h2>
+
+<p>Una herramienta se entiende por el problema que resuelve y por la unidad que factura; el nombre comercial dice poco. La tabla ordena las doce categorías que aparecen al mapear y el peldaño de la escalera donde suele usarse cada una (la asignación de peldaños es criterio del curso).</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Categoría</th><th>Problema que resuelve</th><th>Unidad típica de cobro</th><th>Peldaño</th><th>Dónde se ve</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Workflow / iPaaS</td><td>Conectar aplicaciones con API: «cuando pase X, haz Y»</td><td>Ejecución, tarea u operación</td><td>4</td><td>Este módulo</td></tr>
+    <tr><td>RPA y agentes de navegador</td><td>Sistemas sin API: hay que usar la pantalla</td><td>Bot, unidad de plataforma, token u hora de navegador</td><td>5</td><td>Este módulo</td></tr>
+    <tr><td>IA generativa por API</td><td>Pasos con lenguaje: clasificar, extraer, resumir, redactar</td><td>Token</td><td>6</td><td><a href="modulo-11-tecnologias-ia.html">Módulo 11</a></td></tr>
+    <tr><td>Agentes y frameworks</td><td>Tareas de varios pasos donde el modelo decide la ruta</td><td>Token más ejecución, crédito o acción</td><td>7</td><td><a href="modulo-11-tecnologias-ia.html">Módulo 11</a></td></tr>
+    <tr><td>Conocimiento y datos</td><td>Dar memoria y contexto; guardar el estado</td><td>Almacenamiento, lectura, asiento</td><td>4, 6 y 7</td><td>Ambos</td></tr>
+    <tr><td>Procesamiento de documentos</td><td>PDF, facturas y fotos convertidos en datos estructurados</td><td>Página</td><td>6</td><td><a href="modulo-11-tecnologias-ia.html">Módulo 11</a></td></tr>
+    <tr><td>Canales conversacionales y voz</td><td>Atender por WhatsApp, chat o teléfono</td><td>Mensaje, minuto, resolución</td><td>3, 4 y 6</td><td><a href="modulo-11-tecnologias-ia.html">Módulo 11</a></td></tr>
+    <tr><td>Orquestación, BPM y apps internas</td><td>Procesos largos, con esperas y aprobaciones</td><td>Acción, ejecución, asiento</td><td>4 y 8</td><td>Este módulo</td></tr>
+    <tr><td>Process y task mining</td><td>Descubrir el proceso real a partir de datos</td><td>Licencia empresarial</td><td>Antes de la escalera</td><td><a href="modulo-03-descubrir-entrevistas.html">Módulo 03</a></td></tr>
+    <tr><td>Integración de datos</td><td>Mover datos entre sistemas y bodegas</td><td>Fila, crédito, conexión</td><td>4</td><td>Este módulo</td></tr>
+    <tr><td>Observabilidad y seguridad</td><td>Saber qué hizo la automatización y evitar daños</td><td>Traza, asiento</td><td>Todos</td><td><a href="modulo-11-tecnologias-ia.html">Módulo 11</a></td></tr>
+    <tr><td>Software local (Colombia y Latinoamérica)</td><td>Lo que aparece en el inventario de sistemas</td><td>No aplica</td><td>2 y 3</td><td>Este módulo</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">Los precios de este módulo caducan</p>
+  <p>Todas las cifras están tomadas al 29 de noviembre de 2026. Solo en 2026 cambiaron sus precios Make, Zapier, Composio, Airbyte y Cursor. Aprende la unidad de cobro, que dura más que la cifra, y abre la página de precios antes de poner un número en un caso de negocio. Cada tabla dice qué se leyó en la página oficial, qué viene de una fuente secundaria (orden de magnitud) y qué quedó sin verificar.</p>
+</aside>
+
+<h3>Antes de integrar: peldaños 2 y 3</h3>
+
+<p>La primera búsqueda es dentro del software que ya pagas. En Circuito, el aviso de despacho (oportunidad O4) se resuelve con el correo que Shopify ya envía, y la hoja «Pedidos del día» (O2) desaparece al darle a la bodega acceso a los pedidos. Ninguna necesita un workflow. Revisa también la tienda de aplicaciones de tu plataforma: según fuentes secundarias, agregadores como Mipaquete y Skydropx ofrecen aplicación para Shopify, y con eso «integrar con la transportadora» pasa a ser instalar y configurar.</p>
+
+<p>El peldaño 3, comprar un SaaS, aplica cuando la función es estándar y no te diferencia: facturación electrónica, pasarela, mesa de ayuda. Al comprar, evalúa si ese SaaS se deja integrar después; de eso depende el peldaño 4.</p>
+
+<h2 id="lo-minimo-de-integracion-para-disenar-bien">Lo mínimo de integración para diseñar bien</h2>
+
+<p>Siete conceptos deciden si una integración aguanta un mes en producción. Ya los conoces; lo útil es saber qué decisión de diseño fuerza cada uno.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Concepto</th><th>Qué es</th><th>Qué decide en el diseño</th><th>En el caso Circuito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>API REST</td><td>Pedir y enviar datos por HTTP</td><td>Qué sistema es la fuente de verdad de cada dato y quién escribe en quién</td><td>Shopify es la fuente de los pedidos; Siigo, de las facturas</td></tr>
+    <tr><td>Webhook</td><td>El sistema avisa cuando algo pasa</td><td>Reaccionar al evento en vez de consultar cada cierto tiempo</td><td>«Pedido pagado» dispara la factura sin esperar a que Andrés revise el correo</td></tr>
+    <tr><td>OAuth 2.0 frente a llave</td><td>OAuth: permiso delegado, con alcances y tokens que vencen. Llave: secreto fijo de una cuenta</td><td>A nombre de quién actúa la integración, qué puede hacer y cómo se revoca</td><td>La integración usa su propia credencial, no el usuario de Sofía</td></tr>
+    <tr><td>Límites de tasa</td><td>Tope de peticiones por ventana de tiempo</td><td>Tamaño de los lotes, pausas y qué hacer ante un 429</td><td>Una carga inicial de pedidos históricos no puede ir en ráfaga</td></tr>
+    <tr><td>Paginación</td><td>Las listas llegan por páginas o cursores</td><td>Recorrer hasta el final y poder retomar donde quedó</td><td>La conciliación semanal lee todas las transacciones, no las primeras cincuenta</td></tr>
+    <tr><td>Idempotencia</td><td>Repetir la operación no duplica el efecto</td><td>Una clave única por operación de negocio</td><td>Una factura por pedido, aunque el evento llegue tres veces</td></tr>
+    <tr><td>Colas y reintentos</td><td>El trabajo se guarda y se reintenta con pausas crecientes</td><td>Qué pasa cuando el destino está caído y adónde van los casos que no pasan</td><td>Si Siigo no responde, el pedido no se pierde: espera y, si falla del todo, llega a Sofía</td></tr>
+  </tbody>
+</table></div>
+
+<p>La regla que une los siete: supón que cada mensaje puede llegar tarde, repetido o fuera de orden. Lo habitual es que quien emite un webhook lo reenvíe si no recibe una respuesta 2xx a tiempo; el plazo y la política exactos están en la documentación de cada proveedor. Por eso el receptor hace tres cosas y nada más: verifica, encola y responde.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  shop["Tienda: pedido pagado"] -->|"webhook firmado"| rec["Receptor: verifica la firma"]
+  rec -->|"responde 200 y encola"| cola["Cola de trabajos"]
+  cola --> con["Consumidor"]
+  con --> reg{"¿Clave ya procesada?"}
+  reg -->|"sí"| fin["Termina sin duplicar"]
+  reg -->|"no"| api["API contable: crear factura"]
+  api -->|"error transitorio"| esp["Espera creciente y reintenta"]
+  esp --> api
+  api -->|"creada"| ok["Guarda factura y estado"]
+  api -->|"error definitivo"| rev["Bandeja de revisión manual"]
+  </pre>
+  <figcaption>Oportunidad O1 del caso Circuito: del pedido pagado a la factura. Mira las dos salidas que casi nunca se dibujan: «termina sin duplicar» y «bandeja de revisión manual».</figcaption>
+</figure>
+
+<h3>Un receptor que verifica la firma sobre el cuerpo crudo</h3>
+
+<p>Un webhook es una URL pública: cualquiera puede enviarle un POST. La firma HMAC prueba que el mensaje viene de quien comparte el secreto contigo y que nadie lo alteró. Se calcula sobre los bytes exactos que llegaron; si interpretas el JSON y lo vuelves a serializar, cambia un espacio o el orden de una clave y la firma deja de coincidir.</p>
+
+<div class="bloque-codigo"><pre><code class="lang-js">import http from "node:http";
+import crypto from "node:crypto";
+
+const SECRETO = process.env.WEBHOOK_SECRET; // viene del entorno, nunca del código
+
+http.createServer(async (req, res) =&gt; {
+  if (req.method !== "POST" || req.url !== "/webhooks/pedido-pagado") {
+    res.writeHead(404).end();
+    return;
+  }
+  const trozos = [];
+  for await (const trozo of req) trozos.push(trozo);
+  const crudo = Buffer.concat(trozos); // los bytes tal como llegaron
+
+  // Nombres de cabecera genéricos: cada proveedor usa los suyos.
+  const recibida = Buffer.from(req.headers["x-firma-hmac"] ?? "", "hex");
+  const esperada = crypto.createHmac("sha256", SECRETO).update(crudo).digest();
+  if (recibida.length !== esperada.length || !crypto.timingSafeEqual(recibida, esperada)) {
+    res.writeHead(401).end(); // firma inválida: no se procesa ni se encola
+    return;
+  }
+
+  const evento = JSON.parse(crudo); // solo después de verificar
+  await encolar("facturar", { pedidoId: evento.id, eventoId: req.headers["x-evento-id"] });
+  res.writeHead(200).end(); // responde ya; el trabajo lento lo hace el consumidor
+}).listen(3000);</code></pre></div>
+
+<p>Tres detalles. Las cabeceras <code>x-firma-hmac</code> y <code>x-evento-id</code> son nombres genéricos: cada proveedor define los suyos, codifica la firma en hexadecimal o en base64 y algunos firman además una marca de tiempo. Copia el formato de su documentación, no de aquí. La comparación usa <code>timingSafeEqual</code>, que tarda lo mismo acierte o no, para no filtrar la firma por diferencias de tiempo. Y <code>encolar</code> es la cola que tengas: una tabla en Postgres, la de tu nube o el propio workflow. El receptor no llama a Siigo: si lo hiciera y Siigo tardara, el emisor daría el envío por fallido y lo repetiría.</p>
+
+<p>El receptor encola solo el identificador. El consumidor vuelve a pedir el pedido a la tienda antes de facturar, porque el evento puede ser viejo. Algunos proveedores lo imponen: según la documentación de <a href="https://tiendanube.github.io/api-documentation/resources/webhook" rel="noopener">Tiendanube</a>, sus webhooks llevan firma HMAC y una carga mínima, y el detalle se consulta después por la API.</p>
+
+<h3>Un consumidor idempotente con reintentos</h3>
+
+<p>La clave de idempotencia se deriva del hecho de negocio, no del mensaje. «Factura del pedido 1042» es la misma operación llegue por el primer envío, por un reintento o por un relanzamiento de la cola. Con una restricción única, el segundo intento no encuentra nada que hacer.</p>
+
+<div class="bloque-codigo"><pre><code class="lang-js">const TRANSITORIOS = new Set([429, 500, 502, 503, 504]);
+const dormir = (ms) =&gt; new Promise((ok) =&gt; setTimeout(ok, ms));
+
+export async function conReintentos(fn, intentos = 5) {
+  for (let i = 0; ; i++) {
+    try {
+      return await fn();
+    } catch (error) {
+      // Un 400 o un 422 no mejora por insistir: sale a revisión manual.
+      if (!TRANSITORIOS.has(error.status) || i === intentos - 1) throw error;
+      const tope = Math.min(60_000, 1_000 * 2 ** i); // 1 s, 2 s, 4 s, 8 s…
+      await dormir(tope / 2 + Math.random() * (tope / 2)); // con variación aleatoria
+    }
+  }
+}</code></pre></div>
+
+<div class="bloque-codigo"><pre><code class="lang-js">// Tabla: facturas(clave TEXT PRIMARY KEY, estado TEXT, factura_id TEXT, error TEXT)
+export async function facturar({ pedidoId }) {
+  const clave = `factura:${pedidoId}`; // la misma en cada reentrega del evento
+
+  // Reclamo atómico: solo un trabajador gana la fila; los demás salen.
+  const { rowCount } = await db.query(
+    `INSERT INTO facturas (clave, estado) VALUES ($1, 'en_proceso')
+     ON CONFLICT (clave) DO UPDATE SET estado = 'en_proceso'
+       WHERE facturas.estado = 'fallida'
+     RETURNING clave`,
+    [clave],
+  );
+  if (rowCount === 0) return; // emitida o en curso: repetir no duplica
+
+  try {
+    const pedido = await tienda.obtenerPedido(pedidoId); // fuente de verdad, no la carga del webhook
+    const factura = await conReintentos(async () =&gt;
+      (await contable.buscarFactura({ referencia: clave })) ??
+      (await contable.crearFactura(pedido, { referencia: clave })),
+    );
+    await db.query(
+      "UPDATE facturas SET estado = 'emitida', factura_id = $2 WHERE clave = $1",
+      [clave, factura.id],
+    );
+  } catch (error) {
+    await db.query(
+      "UPDATE facturas SET estado = 'fallida', error = $2 WHERE clave = $1",
+      [clave, String(error)],
+    );
+    throw error; // la cola lo reintenta más tarde o lo deja en revisión manual
+  }
+}</code></pre></div>
+
+<p><code>tienda</code>, <code>contable</code> y <code>db</code> son tus propios clientes; el fragmento no reproduce la API de ningún proveedor. Dentro de <code>conReintentos</code>, primero se busca la factura por su referencia y solo si no existe se crea. Esa consulta cubre el caso incómodo: la factura se creó y la respuesta se perdió por un corte. Si la API contable acepta una clave de idempotencia propia, envíala además; si no permite buscar por referencia, anótalo como riesgo en la ficha de automatización.</p>
+
+<p>Queda un hueco que el código no cierra: una fila en <code>en_proceso</code> cuyo trabajador murió a mitad de camino. No duplica, pero tampoco avanza. Una consulta programada que avise de filas con más de diez minutos en ese estado es parte de la integración. En Circuito esa alerta le llega a Sofía, que hoy corrige 36 facturas al mes por errores de digitación (caso Circuito): pasa de digitar a revisar excepciones.</p>
+
+<h2 id="se-deja-integrar-ocho-preguntas-y-el-software-de-la-region">¿Se deja integrar? Ocho preguntas y el software de la región</h2>
+
+<p>Que un proveedor diga «tenemos API» no significa que tu proceso se pueda integrar. Estas ocho preguntas se responden con la documentación pública y, donde no alcance, escribiendo a soporte. Guarda las respuestas en el inventario del paso 2.</p>
+
+<ul class="preguntas">
+  <li>«¿Tiene API pública documentada, sin pasar por ventas?» <span class="para-que">Un convenio previo suma semanas al plan.</span></li>
+  <li>«¿Qué plan la habilita?» <span class="para-que">Según su documentación, Odoo solo la ofrece en planes Custom, Kommo gestiona webhooks por API desde el plan Advanced y Siigo la habilita en ciertos planes de Siigo Nube.</span></li>
+  <li>«¿Emite webhooks de los eventos que me importan, con firma verificable?» <span class="para-que">Sin webhooks toca consultar cada cierto tiempo, y eso cambia el lead time que puedes prometer.</span></li>
+  <li>«¿Usa autenticación estándar (OAuth 2.0 o llave por usuario) y permisos por alcance?» <span class="para-que">Una sola llave con todos los permisos es un riesgo que hay que compensar.</span></li>
+  <li>«¿Publica los límites de tasa y tiene entorno de pruebas?» <span class="para-que">Sin entorno de pruebas, tu primer error ocurre con datos reales: una factura electrónica emitida no se borra.</span></li>
+  <li>«¿Tiene conector nativo en n8n, Make o Zapier? ¿Servidor MCP oficial?» <span class="para-que">El conector ahorra autenticación y paginación; el servidor MCP importa si después quieres agentes.</span></li>
+  <li>«¿Permite escribir, o solo leer? ¿Exporta e importa en bloque?» <span class="para-que">Muchas API leen todo y escriben poco. Para O1 necesitas crear facturas, no consultarlas.</span></li>
+  <li>«Si todo falla: ¿exporta CSV o Excel de forma programada, o envía correos que se puedan leer?» <span class="para-que">Es la salida antes de llegar a la pantalla.</span></li>
+</ul>
+
+<p>Como recomendación del curso, resume cada sistema en un semáforo. Verde: API documentada, que permite escribir y emite webhooks. Amarillo: hay API, pero depende del plan o de un convenio, o no cubre el evento que necesitas. Rojo: solo pantalla o exportación manual.</p>
+
+<h3>Software frecuente en Colombia y Latinoamérica</h3>
+
+<p>La tabla recoge lo que se pudo establecer al 29 de noviembre de 2026. Ninguna fila se confirmó de punta a punta con el proveedor: «fuente secundaria o extracto» es un dato tomado de documentación vista parcialmente o de terceros, y «sin verificar» es un dato que no debes dar por cierto. Úsala para saber qué preguntar.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Sistema</th><th>Tipo</th><th>Qué se sabe de su integración</th><th>Verificación</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://siigoapi.docs.apiary.io/" rel="noopener">Siigo Nube</a></td><td>Contabilidad</td><td>API con Partner-ID, usuario y llave de acceso; cubre ventas, clientes, productos y contabilidad (<a href="https://www.siigo.com/blog/siigo-api/" rel="noopener">blog de Siigo</a>). Webhooks: sin verificar</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://developer.alegra.com" rel="noopener">Alegra</a></td><td>Contabilidad</td><td>API REST con correo y token, suscripciones de webhooks y facturación electrónica</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://www.apideck.com/accounting-software/world-office" rel="noopener">World Office</a></td><td>Contabilidad</td><td>No se encontró documentación pública de API</td><td>Sin verificar: pregunta al proveedor</td></tr>
+    <tr><td><a href="https://helisa.com/descargas/Brochure.pdf" rel="noopener">Helisa</a></td><td>Contabilidad</td><td>Módulo «Conekta» de web services; sin portal público de desarrolladores</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://www.odoo.com/documentation/19.0/developer/reference/external_api.html" rel="noopener">Odoo</a></td><td>ERP</td><td>API externa JSON-2 con llave bearer desde la versión 19; solo en planes Custom; la API RPC anterior queda obsoleta</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://help.sap.com/doc/fc2f5477516c404c8bf9ad1315a17238/10.0/en-US/Working_with_SAP_Business_One_Service_Layer.pdf" rel="noopener">SAP Business One</a></td><td>ERP</td><td>Service Layer: REST con OData v3 y v4</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://www.shopify.dev/docs/agents" rel="noopener">Shopify</a></td><td>Comercio</td><td>API Admin GraphQL, webhooks y Flow; servidores MCP (Storefront, Catalog, Customer Accounts)</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://tiendanube.github.io/api-documentation/resources/webhook" rel="noopener">Tiendanube</a></td><td>Comercio</td><td>REST con OAuth 2; webhooks con firma HMAC y carga mínima</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://developers.mercadolibre.com.ar/es_ar/mcp-server" rel="noopener">Mercado Libre</a></td><td>Comercio</td><td>API y servidor MCP oficial con OAuth</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://www.mercadopago.com.co/developers/es/docs/online-payments" rel="noopener">Mercado Pago</a></td><td>Pagos</td><td>API, webhooks con clave secreta y servidor MCP oficial</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://docs.wompi.co/en/docs/colombia/eventos/" rel="noopener">Wompi</a></td><td>Pagos</td><td>API y eventos por webhook, incluidos los de dispersión Bre-B</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://developers-payu-latam.github.io/latam/en/docs/integrations/api-integration.html" rel="noopener">PayU Latam</a></td><td>Pagos</td><td>API de pagos por país</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://wordpress.org/plugins/bold-pagos-en-linea/" rel="noopener">Bold</a></td><td>Pagos</td><td>Se vieron botón y links de pago y plugins para Shopify, WooCommerce y Tiendanube; el portal de desarrolladores no se revisó</td><td>Sin verificar: pregunta al proveedor</td></tr>
+    <tr><td><a href="https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available" rel="noopener">HubSpot</a></td><td>CRM</td><td>API, webhooks y servidor MCP remoto en disponibilidad general desde el 13 de abril de 2026</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://developers.kommo.com/docs/webhooks-general" rel="noopener">Kommo</a></td><td>CRM</td><td>API v4, OAuth 2.0 y webhooks (gestionables por API desde el plan Advanced)</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://helpdesk.bitrix24.com/open/25846367/" rel="noopener">Bitrix24</a></td><td>CRM</td><td>REST y webhooks entrantes; servidor MCP propio en despliegue gradual</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td>DIAN (factura electrónica)</td><td>Fiscal</td><td>No se integra «con la DIAN» directamente: se integra con el software contable o con el proveedor tecnológico. Marco: Resolución 000165 de 2023, compilada en la Resolución Única 000227 de 2025, según <a href="https://siemprealdia.co/colombia/impuestos/sistema-de-facturacion-electronica-en-colombia/" rel="noopener">Siempre al Día</a></td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://developers.coordinadora.com/api/186" rel="noopener">Coordinadora</a></td><td>Transportadora</td><td>Portal de desarrolladores con OAuth; públicamente solo se vio la API de nacionalización. Guías nacionales: sin verificar</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td>Servientrega</td><td>Transportadora</td><td>No se encontró documentación pública. La vía que aparece es un agregador o un servicio de rastreo como <a href="https://www.aftership.com/carriers/servientrega/api" rel="noopener">AfterShip</a></td><td>Sin verificar: pregunta al proveedor</td></tr>
+    <tr><td>Envía (Colvanes, envia.co)</td><td>Transportadora</td><td>Sin datos. No la confundas con Envia.com, que es un agregador distinto</td><td>Sin verificar: pregunta al proveedor</td></tr>
+    <tr><td><a href="https://docs.envia.com/docs/supported-carriers" rel="noopener">Envia.com</a></td><td>Agregador de envíos</td><td>API pública para cotizar, generar guía, recoger y cancelar; incluye Coordinadora, Servientrega y TCC</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://packagist.org/packages/saulmoralespa/mipaquete-api-php" rel="noopener">Mipaquete</a></td><td>Agregador de envíos</td><td>API con sandbox (se vio un SDK de terceros) y aplicación para Shopify</td><td>Fuente secundaria o extracto</td></tr>
+    <tr><td><a href="https://apps.shopify.com/skydropx" rel="noopener">Skydropx</a></td><td>Agregador de envíos</td><td>API Pro con OAuth 2 para México y Colombia</td><td>Fuente secundaria o extracto</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">El cuello de botella está en contabilidad y logística</p>
+  <p>Comercio electrónico, pagos y CRM tienen buenas API. Los contables de escritorio y las transportadoras directas exigen convenio, agregador o, en el peor caso, automatización de pantalla. Al estimar un proyecto, confirma primero esos dos sistemas: son los que mueven el plazo.</p>
+</aside>
+
+<p>En el caso Circuito, Shopify y Wompi quedan en verde. Siigo, en amarillo: falta confirmar si el plan contratado habilita la API, y sin webhooks verificados la integración escribe en Siigo pero no se entera de lo que pasa dentro. El agregador de envíos tiene API y hoy se usa por pantalla: pasa a verde con trabajo, sin RPA. El portal del banco, en rojo, con la exportación de extractos como salida.</p>
+
+<h2 id="plataformas-de-workflow-la-unidad-de-cobro-manda">Plataformas de workflow: la unidad de cobro manda</h2>
+
+<p>Una plataforma de flujos de trabajo (workflow), también llamada iPaaS, es un editor visual con disparadores (webhook, horario, evento) y pasos que llaman a las API de otras aplicaciones. Es la primera opción del peldaño 4 cuando todos los sistemas del proceso tienen API o conector. Lo que más las separa en la factura es qué cuentan como una unidad.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Plataforma</th><th>Unidad de cobro</th><th>Qué cuenta</th><th>Precio de entrada al 29 de noviembre de 2026</th><th>Verificación</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://n8n.io/pricing/" rel="noopener">n8n</a></td><td>Ejecución</td><td>Una corrida completa del flujo, sin importar cuántos pasos tenga</td><td>Cloud Starter: 20 € al mes (pago anual) con 2.500 ejecuciones; Pro: 50 € al mes; Business: 667 € al mes (solo servidor propio); Community Edition gratis en servidor propio</td><td>Página oficial</td></tr>
+    <tr><td><a href="https://www.make.com/en/pricing" rel="noopener">Make</a></td><td>Crédito (desde el 27 de agosto de 2025)</td><td>Cada acción de un módulo, cerca de 1 crédito; las funciones de IA pueden gastar más; routers y manejadores de error no cuentan</td><td>Gratis: 1.000 créditos al mes (página oficial). Según <a href="https://latenode.com/blog/make-com-pricing" rel="noopener">fuentes secundarias</a>, Core ronda 9 USD, Pro 16 y Teams 29 al mes (pago anual) por 10.000 créditos</td><td>Oficial y secundaria</td></tr>
+    <tr><td><a href="https://zapier.com/pricing" rel="noopener">Zapier</a></td><td>Tarea</td><td>Cada acción exitosa; disparadores, filtros, rutas, Tables y Forms no cuentan; los pasos de IA pesan más según el modelo</td><td>Plan gratuito; Professional desde 19,99 USD al mes (pago anual); Team desde 69 USD al mes (25 usuarios); pago por tarea al pasar el tope</td><td>Página oficial</td></tr>
+    <tr><td><a href="https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing" rel="noopener">Power Automate</a></td><td>Usuario o bot</td><td>Flujos cloud ilimitados dentro de la licencia</td><td>Premium: 15 USD por usuario al mes (cloud y escritorio atendido); Process: 150 USD por bot al mes (desatendido); Hosted Process: 215 USD por bot al mes</td><td>Página oficial</td></tr>
+    <tr><td>Pipedream</td><td>Crédito de cómputo</td><td>Un crédito equivale a unos 30 segundos a 256 MB</td><td>Desde unos 29 USD al mes, según fuentes secundarias. <a href="https://newsroom.workday.com/2025-11-19-Workday-Signs-Definitive-Agreement-to-Acquire-Pipedream" rel="noopener">Workday firmó su compra</a> el 19 de noviembre de 2025; el cierre no se verificó</td><td>Fuente secundaria</td></tr>
+    <tr><td><a href="https://www.activepieces.com/blog/automation-pricing" rel="noopener">Activepieces</a></td><td>Flujo activo o créditos: las fuentes no coinciden</td><td>Sin dato firme</td><td>Núcleo con licencia MIT, gratis en servidor propio; el precio del servicio en la nube quedó sin verificar</td><td>Sin verificar (nube)</td></tr>
+    <tr><td><a href="https://www.pabbly.com/connect/" rel="noopener">Pabbly Connect</a></td><td>Tarea</td><td>Solo acciones; disparadores y pasos internos no cuentan</td><td>Entre 16 y 19 USD al mes por 10.000 tareas, según fuentes secundarias</td><td>Fuente secundaria</td></tr>
+    <tr><td>Workato y <a href="https://tray.ai/packages" rel="noopener">Tray.ai</a></td><td>Cotización</td><td>Plataforma más consumo; agentes y gateway MCP como complemento</td><td>Sin precio público, según fuentes secundarias</td><td>Fuente secundaria</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="aviso aviso-ejemplo">
+  <p class="aviso-titulo">El mismo flujo, tres facturas</p>
+  <p>Un flujo de 10 pasos que corre 1.000 veces al mes consume 1.000 ejecuciones en n8n, unas 10.000 operaciones en Make y hasta 9.000 o 10.000 tareas en Zapier. Con bucles sobre listas la diferencia se multiplica: un pedido con cinco ítems y tres pasos por ítem suma quince unidades donde se cobra por paso y una donde se cobra por ejecución. Antes de elegir, cuenta: corridas al mes × pasos que cobran × ítems por corrida.</p>
+</aside>
+
+<h3>Qué cambió en 2025 y 2026</h3>
+
+<p>n8n, Zapier y Make reorganizaron su producto alrededor de agentes, y eso afecta la unidad de cobro. En <a href="https://n8n.io/pricing/" rel="noopener">n8n</a>, todos los planes cloud incluyen agentes, MCP y nodos de IA, modelos sin llave propia, un asistente que construye flujos y evaluaciones; los datos del servicio cloud se alojan en Fráncfort. Según su <a href="https://docs.n8n.io/changelog/" rel="noopener">registro de cambios</a> y el <a href="https://blog.n8n.io/introducing-n8n-v3" rel="noopener">anuncio de la versión 3</a>, los agentes son un objeto propio desde la versión 2.40 (21 de septiembre de 2026), la 3.0 está en beta y el soporte de la versión 1 termina el 31 de diciembre de 2026. Si heredas flujos en la versión 1, la migración entra en el alcance.</p>
+
+<p><a href="https://zapier.com/pricing" rel="noopener">Zapier</a> incluye Tables, Forms, Canvas, MCP y SDK en el plan. Las llamadas por Zapier MCP consumen tareas, aunque son gratis hasta el 5 de enero de 2027, y Agents se cobra aparte por «actividades»: 400 gratis al mes y un plan Pro de 33,33 USD al mes (pago anual) con 1.500. Make, según su <a href="https://help.make.com/make-ai-agents-app" rel="noopener">centro de ayuda</a>, tiene agentes en beta que cobran un crédito por operación más créditos por tokens. La lección: un flujo que hoy cuesta una ejecución puede costar además créditos de IA o actividades de agente cuando le añadas un paso con modelo.</p>
+
+<h3>Cuándo elegir cuál</h3>
+
+<p>La elección depende menos de la lista de funciones que de quién va a operar el flujo. Esta guía es criterio del curso y vale como punto de partida.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Situación</th><th>Primera opción</th><th>Por qué</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Equipo con algo de técnica, datos sensibles o flujos largos con IA</td><td>n8n</td><td>Cobro por ejecución y opción de servidor propio</td></tr>
+    <tr><td>Lógica visual compleja con presupuesto ajustado</td><td>Make</td><td>Editor visual con ramas y plan de entrada económico</td></tr>
+    <tr><td>Usuarios de negocio, o la aplicación rara que nadie más conecta</td><td>Zapier</td><td>Más de 9.000 aplicaciones, según su página</td></tr>
+    <tr><td>Empresa que ya vive en Microsoft 365</td><td>Power Automate</td><td>Licencia por usuario y automatización de escritorio en el mismo producto</td></tr>
+    <tr><td>Gobierno corporativo y ERP grandes</td><td>Workato o Tray.ai</td><td>Venta por cotización, con plataforma y consumo</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Workflow visual frente a código propio</h3>
+
+<p>Puedes escribir la integración a mano; la pregunta es qué conviene mantener. Las plataformas ganan en rapidez, conectores listos, reintentos y registro de ejecuciones. Pierden con lógica muy ramificada, con volúmenes altos donde el cobro por paso castiga, con pruebas y control de versiones débiles y con la dependencia del proveedor. Estos cinco criterios, propuestos por el curso, ordenan la decisión.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Criterio</th><th>Favorece el workflow visual</th><th>Favorece el código propio</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Lógica ramificada</td><td>Secuencia con pocas ramas que caben en una pantalla</td><td>Reglas anidadas, cálculos, estados: la tabla de decisión tiene más de una decena de filas</td></tr>
+    <tr><td>Volumen</td><td>Cientos o pocos miles de corridas al mes</td><td>Decenas de miles, o bucles largos en plataformas que cobran por paso</td></tr>
+    <tr><td>Pruebas y control de versiones</td><td>Basta probar a mano con dos o tres casos</td><td>Un error cuesta dinero o tiene efecto fiscal: necesitas pruebas automáticas y revisión de cambios</td></tr>
+    <tr><td>Dependencia del proveedor</td><td>Piloto, o flujo que se rehace en una tarde</td><td>Proceso central del negocio que debe sobrevivir a un cambio de precios o a una adquisición</td></tr>
+    <tr><td>Quién lo va a mantener</td><td>Una persona de operaciones que no programa</td><td>Tú u otro programador con tiempo asignado</td></tr>
+  </tbody>
+</table></div>
+
+<p>El quinto criterio suele decidir. Si entregas a un cliente un servicio en Node.js y nadie allí programa, entregaste una dependencia de ti. El punto medio es el nodo de código dentro del workflow: la plataforma pone el disparador, las credenciales, los reintentos y el historial, y tú escribes solo el tramo que el editor visual vuelve ilegible. Para O1 en Circuito, eso es un flujo de cinco o seis pasos visibles para Andrés y un nodo de código que arma el cuerpo de la factura.</p>
+
+<h2 id="procesos-largos-estado-y-pantallas-de-revision">Procesos largos, estado y pantallas de revisión</h2>
+
+<p>Un workflow corriente supone que el proceso empieza y termina en segundos. Cuando dura días, espera a una persona o debe deshacer pasos ya ejecutados, hacen falta otras piezas: orquestación de procesos largos, una pantalla de revisión y un lugar donde viva el estado.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Tipo</th><th>Productos</th><th>Cobro al 29 de noviembre de 2026 (fuentes secundarias)</th><th>Cuándo hace falta</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>BPM con BPMN</td><td><a href="https://camunda.com/pricing/" rel="noopener">Camunda 8</a>; Pega y Appian, en la misma categoría</td><td>Camunda: versión gratuita y Enterprise por cotización</td><td>El proceso se gobierna desde el diagrama y lo cambian analistas, no solo programadores</td></tr>
+    <tr><td>Ejecución durable en código</td><td><a href="https://temporal.io/pricing" rel="noopener">Temporal Cloud</a>, Inngest, <a href="https://trigger.dev/pricing" rel="noopener">Trigger.dev</a></td><td>Temporal: 50 USD por millón de acciones, sin mínimo. Inngest: plan gratuito y Pro de 50 a 75 USD al mes. Trigger.dev: gratis, 10 y 50 USD al mes más uso</td><td>Funciones que deben sobrevivir a reinicios y esperar horas o días sin perder dónde iban</td></tr>
+    <tr><td>Apps internas low-code</td><td><a href="https://retool.com/pricing" rel="noopener">Retool</a>; Appsmith y Budibase (código abierto)</td><td>Retool: apps por asiento, workflows por ejecución, agentes por hora. Appsmith y Budibase: sin verificar</td><td>Una persona debe revisar, aprobar o corregir registros</td></tr>
+    <tr><td>Vibe coding</td><td>Lovable, Bolt.new, v0, Replit</td><td>Entre 20 y 25 USD al mes cada uno, según <a href="https://tech-insider.org/replit-vs-lovable-vs-bolt-new-2026/" rel="noopener">una comparación de terceros</a></td><td>Prototipo de una pantalla en horas, para validar con el usuario</td></tr>
+  </tbody>
+</table></div>
+
+<h3>BPM y ejecución durable</h3>
+
+<p>La señal para subir a esta categoría es un proceso de días con esperas, aprobaciones y compensaciones. Una garantía en Circuito (proceso P4) espera a que el cliente envíe el producto, a que alguien lo revise y a que se decida entre cambio, reparación o reembolso. La ejecución durable permite escribir eso como una función que espera el evento sin que tú guardes y recuperes el estado a mano.</p>
+
+<p>Con 45 casos al mes (caso Circuito), la alternativa simple alcanza: un workflow con esperas y una tabla de estado con una fila por caso. Sube a ejecución durable o a un motor BPM cuando los estados, los plazos o el volumen conviertan esa tabla en un programa escondido. A cualquier escala, evita la cadena de correos como sistema de seguimiento.</p>
+
+<h3>Apps internas y vibe coding para la revisión humana</h3>
+
+<p>Casi toda automatización deja una bandeja de excepciones, y esa bandeja necesita pantalla. La primera opción es una app interna o un formulario; la alternativa, una hoja compartida; lo que se evita es editar la base de datos directamente. Para las facturas fallidas de O1 basta una vista con tres columnas (pedido, error, estado) y dos botones: reintentar y marcar como resuelta a mano.</p>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">Un prototipo generado no es una herramienta de producción</p>
+  <p>Las herramientas de vibe coding arman una pantalla funcional a partir de una descripción. Aceleran prototipos; para producción exigen revisión de seguridad y de permisos sobre los datos. Antes de conectarla a datos reales, revisa quién puede abrirla, con qué credencial lee y escribe, y si cada usuario ve solo lo que le corresponde.</p>
+</aside>
+
+<h3>Dónde guardar el estado</h3>
+
+<p>Toda automatización recuerda algo: qué pedidos ya facturó, en qué paso va cada garantía. Empieza por lo más simple y cambia ante una señal concreta, no por anticipación.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Escalón</th><th>Opciones</th><th>Sirve mientras…</th><th>Cambia cuando…</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Hoja de cálculo</td><td>Google Sheets</td><td>Una sola automatización escribe y las personas solo leen</td><td>Dos procesos escriben a la vez o alguien ordena la hoja y rompe las referencias</td></tr>
+    <tr><td>Tabla nativa o base sin código</td><td>n8n data tables; Zapier Tables (2.500 registros gratis y 100.000 en Professional, según su <a href="https://zapier.com/pricing" rel="noopener">página de precios</a>); Airtable y Notion (cobro por asiento; precio sin verificar)</td><td>Pocas tablas, y el estado lo usa sobre todo el propio workflow</td><td>Necesitas relaciones entre tablas, o varios procesos escriben a la vez</td></tr>
+    <tr><td>Postgres</td><td>Supabase (plan Pro de 25 USD al mes más cómputo, según <a href="https://supabase.com/pricing" rel="noopener">fuentes secundarias</a>); Baserow y NocoDB en servidor propio</td><td>Hay concurrencia, relaciones o más de unas decenas de miles de filas</td><td>No aplica: es el último escalón</td></tr>
+  </tbody>
+</table></div>
+
+<p>Eliminar la hoja «Pedidos del día» (O2) no contradice esta tabla. Aquella hoja copia datos cuya fuente de verdad es Shopify; por eso se elimina. La tabla de facturas del consumidor guarda algo que ningún otro sistema sabe (qué intentó la integración y cómo le fue) y necesita una restricción única que una hoja no ofrece.</p>
+
+<h3>Integración de datos: ETL, reverse ETL y API unificadas</h3>
+
+<p>Mover datos para analizarlos es otro problema, distinto de reaccionar a eventos. El ETL (o ELT) lleva datos de las aplicaciones a una bodega: Airbyte es de código abierto y su nube arranca cerca de 20 USD al mes, y Fivetran cobra por filas activas con 500.000 gratis, según <a href="https://skyvia.com/blog/airbyte-pricing/" rel="noopener">fuentes secundarias</a>. El reverse ETL hace el camino inverso; Hightouch cobra por sincronización activa. Las API unificadas (Merge, <a href="https://nango.dev/pricing" rel="noopener">Nango</a>, <a href="https://composio.dev/pricing" rel="noopener">Composio</a>) dan una sola interfaz para muchas aplicaciones del mismo tipo y sirven cuando construyes integraciones dentro de un producto tuyo o herramientas para agentes.</p>
+
+<p>Para Circuito, el reporte semanal (O8) no justifica una bodega: basta un reporte nativo o una hoja alimentada por un workflow programado. La bodega entra cuando hay varios sistemas que cruzar y alguien que hace preguntas nuevas cada semana.</p>
+
+<h2 id="la-pantalla-como-ultimo-recurso">La pantalla como último recurso</h2>
+
+<p>Automatizar la pantalla es usar la interfaz como lo haría una persona: abrir el portal, escribir, hacer clic, leer. Sirve cuando no hay API, como en portales de bancos, entidades públicas o sistemas de escritorio antiguos. Es el peldaño 5 y va después de la integración porque se rompe cuando cambia la aplicación. De ahí sale la «regla de los cinco» que <a href="https://www.techtarget.com/searchcio/blog/TotalCIO/In-a-hot-RPA-market-the-rule-of-five-keeps-CIOs-focused-on-use-cases" rel="noopener">TechTarget atribuye a Forrester</a>: un buen candidato a RPA tiene menos de cinco decisiones, cinco aplicaciones y quinientos clics.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart TD
+  a{"¿Hay API o webhook?"} -->|"sí"| b["Integración o workflow"]
+  a -->|"no"| c{"¿Exporta archivos o envía correos?"}
+  c -->|"sí"| d["Exportación programada"]
+  c -->|"no"| e{"¿Estable y de alto volumen?"}
+  e -->|"sí"| f["RPA clásico"]
+  e -->|"no"| g["Agente de navegador con aprobación"]
+  </pre>
+  <figcaption>Regla de decisión para sistemas sin API. La pantalla aparece solo en las dos últimas salidas, y la del agente lleva aprobación humana en los pasos irreversibles.</figcaption>
+</figure>
+
+<h3>RPA clásico</h3>
+
+<p>El RPA clásico ejecuta una secuencia fija de acciones sobre la interfaz. Los proveedores históricos se reposicionaron hacia agentes, y sus precios son casi todos por cotización.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Producto</th><th>Estado en 2026</th><th>Cobro al 29 de noviembre de 2026</th><th>Verificación</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://docs.uipath.com/overview/other/latest/overview/commercial-licensing-plans" rel="noopener">UiPath</a></td><td>Robots, agentes y Maestro (orquestación). Dos esquemas de licencia: Unified (Platform Units) y Flex (Robot, AI y Agent Units). Edición Community gratuita</td><td>Niveles Basic, Standard y Enterprise; cifras sin verificar</td><td>Fuente secundaria</td></tr>
+    <tr><td><a href="https://www.g2.com/products/automation-anywhere/pricing" rel="noopener">Automation Anywhere</a></td><td>Se presenta como «Agentic Process Automation»</td><td>Sin lista pública</td><td>Fuente secundaria</td></tr>
+    <tr><td><a href="https://www.businesswire.com/news/home/20260429512507/en/" rel="noopener">SS&amp;C Blue Prism</a></td><td>Lanzó WorkHQ (agentes, RPA y BPM) el 29 de abril de 2026</td><td>Cotización</td><td>Fuente secundaria</td></tr>
+    <tr><td><a href="https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing" rel="noopener">Power Automate Desktop</a></td><td>RPA de Microsoft: atendido en el plan Premium, desatendido en Process</td><td>15, 150 y 215 USD al mes, según el plan</td><td>Página oficial</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Agentes de uso de computador y de navegador</h3>
+
+<p>La nueva generación no sigue una secuencia grabada: el modelo ve capturas de pantalla y decide clics y teclas. Tolera cambios de interfaz que rompen a un robot clásico, pero es más lento, más caro por paso y no determinista. La frontera entre RPA y agente se está borrando: la <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener">guía de agentes de OpenAI</a> señala que, en sistemas heredados sin API, un agente puede operar la interfaz con modelos de uso de computador.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Opción</th><th>Dato clave al 29 de noviembre de 2026</th><th>Verificación</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic: uso de computador y de navegador</a></td><td>Disponibilidad general desde el 19 de agosto de 2026 (<code>computer_toolset_20260801</code> y <code>browser_toolset_20260801</code>). Sin recargo: se pagan tokens (la definición añade unos 4.500 y 6.600 tokens de entrada) más las capturas como imagen</td><td>Página oficial</td></tr>
+    <tr><td><a href="https://openai.com/index/introducing-the-agents-api/" rel="noopener">OpenAI: Agents API</a></td><td>Beta pública desde el 10 de septiembre de 2026. Según <a href="https://mixed-news.com/en/openai-agents-api-computer-use-origin-approval/" rel="noopener">prensa especializada</a>, sumó uso de computador con navegador alojado el 29 de septiembre</td><td>Oficial (la API) y secundaria (uso de computador)</td></tr>
+    <tr><td><a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/computer-using-agents-now-deliver-more-secure-ui-automation-at-scale" rel="noopener">Microsoft Copilot Studio</a></td><td>Agentes de uso de computador en disponibilidad general desde mayo de 2026; usan las mismas máquinas que los flujos de escritorio</td><td>Fuente secundaria</td></tr>
+    <tr><td>Browser Use, Skyvern, Stagehand y <a href="https://www.browserbase.com/pricing" rel="noopener">Browserbase</a></td><td>Librerías de código abierto y nubes de navegadores. Browserbase: gratis, 20 y 99 USD al mes; Skyvern: gratis, 29 y 149 USD al mes, según <a href="https://www.skyvern.com/blog/browser-use-alternatives/" rel="noopener">fuentes secundarias</a></td><td>Fuente secundaria</td></tr>
+    <tr><td>Playwright con un modelo de lenguaje</td><td>Script determinista; el modelo interviene solo en los pasos frágiles</td><td>Práctica común, no un producto</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Playwright con modelo solo para los pasos frágiles</h3>
+
+<p>Para alguien que programa, la última fila suele equilibrar mejor costo y robustez. El inicio de sesión, la navegación y la descarga se escriben como script, con selectores estables. El modelo entra donde el script suele romperse: localizar un botón que cambió de texto o leer una tabla cuyo formato varía. Así pagas tokens en dos pasos y no en cuarenta, y el tramo determinista es repetible. Registra cada intervención del modelo: es la señal de que la pantalla cambió y el script necesita mantenimiento.</p>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">Regla de decisión</p>
+  <p>Primero pregunta si existe API, exportación o webhook. Si no hay: proceso estable y de alto volumen, RPA clásico; proceso variable o de bajo volumen, agente de navegador con aprobación humana en los pasos irreversibles. Nunca un agente sin supervisión que paga, envía o borra.</p>
+</aside>
+
+<p>En Circuito, el portal del banco solo ofrece pantalla y exportación. La conciliación (O7) no empieza con un robot: empieza con el extracto exportado y código determinista que lo cruza con Wompi y Siigo. Automatizar la descarga solo valdría la pena si fuera el cuello de botella de las tres horas semanales de Sofía (caso Circuito).</p>
+
+<h2 id="software-a-medida-con-asistentes-de-codigo-agenticos">Software a medida con asistentes de código agénticos</h2>
+
+<p>El peldaño 8 se abarató. Claude Code, Codex y Cursor son asistentes de código agénticos: reciben una descripción y entregan un script, un servicio pequeño o un flujo de n8n completo, y lo hacen también para alguien con poca programación. En la <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">encuesta de McKinsey de 2026</a>, el 32 % dice que su organización renunció a comprar algún software porque podía construirlo con programación agéntica.</p>
+
+<p>Se cobran, por lo general, como suscripción mensual por usuario; confirma el precio en la página de cada proveedor. La estabilidad no está garantizada: según <a href="https://techcrunch.com/2026/08/15/spacex-officially-closes-its-cursor-acquisition/" rel="noopener">TechCrunch</a>, SpaceX cerró la compra de Cursor el 14 de agosto de 2026, sus planes están cambiando y OpenAI anunció que le retira el acceso a sus modelos. El código que generes debe poder mantenerse con otra herramienta.</p>
+
+<p>Lo que cambia es el costo de escribir. El consumidor idempotente de este módulo son treinta líneas que un asistente produce en minutos si recibe la ficha del proceso, la tabla de decisión y las excepciones. Por eso mapear bien vale más que antes: el mapa es la especificación. Lo que no cambia es lo que viene después de escribir.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Lo que no cambia</th><th>Qué exigir antes de producción</th><th>En el caso Circuito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dueño</td><td>Una persona con nombre que responde cuando falla y decide los cambios</td><td>Andrés es dueño del proceso; alguien técnico, con nombre, lo es del servicio</td></tr>
+    <tr><td>Pruebas</td><td>Casos reales, incluidas las excepciones del mapa, que corren en cada cambio</td><td>Pedido con pago pendiente, pedido repetido, cliente sin identificación</td></tr>
+    <tr><td>Secretos</td><td>Credenciales en una bóveda o en variables del entorno, nunca en el código ni en la conversación con el asistente</td><td>La llave de Siigo no aparece en el repositorio</td></tr>
+    <tr><td>Monitoreo</td><td>Alerta cuando algo falla o se queda a medias, y un lugar donde verlo</td><td>Aviso de filas «en proceso» por más de diez minutos</td></tr>
+  </tbody>
+</table></div>
+
+<p>La regla de la escalera sigue en pie. Si ninguna plataforma cubre la lógica, la primera opción es código a medida con un asistente agéntico y la alternativa, un nodo de código dentro del workflow. Evita el extremo contrario: encadenar cuarenta módulos visuales para no escribir veinte líneas.</p>
+
+<h2 id="del-problema-a-la-tecnologia">Del problema a la tecnología</h2>
+
+<p>Esta tabla resume el módulo tal como llega el trabajo: como un problema detectado al mapear. Las filas con IA están en el <a href="modulo-11-tecnologias-ia.html">módulo 11</a>.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Problema detectado al mapear</th><th>Primera opción</th><th>Alternativa</th><th>Evitar</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Copiar datos entre dos SaaS con API</td><td>Workflow (n8n, Make, Zapier)</td><td>Integración nativa</td><td>RPA</td></tr>
+    <tr><td>Avisar o actualizar cuando ocurre un evento</td><td>Webhook que dispara un workflow</td><td>Consulta periódica</td><td>Revisión manual</td></tr>
+    <tr><td>Sistema sin API (portal, escritorio)</td><td>Exportación programada; si no existe, RPA</td><td>Agente de navegador con aprobación</td><td>Agente sin supervisión en pasos irreversibles</td></tr>
+    <tr><td>Proceso de días con aprobaciones</td><td>BPM o ejecución durable (Camunda, Temporal, Inngest)</td><td>Workflow con esperas y tabla de estado</td><td>Cadena de correos</td></tr>
+    <tr><td>Revisión o corrección humana</td><td>App interna (Retool, Appsmith) o formulario</td><td>Hoja de cálculo compartida</td><td>Editar la base directamente</td></tr>
+    <tr><td>Reportes que cruzan sistemas</td><td>ETL a una bodega (Airbyte, Fivetran) y herramienta de BI</td><td>Hoja alimentada por un workflow</td><td>Copiar y pegar cada mes</td></tr>
+    <tr><td>No sabemos cómo es el proceso real</td><td>Entrevista y grabación de la tarea</td><td>Process mining, si hay ERP y volumen</td><td>Automatizar sin mapear</td></tr>
+    <tr><td>Lógica muy propia que ninguna plataforma cubre</td><td>Código a medida con asistente agéntico</td><td>Nodo de código dentro del workflow</td><td>Encadenar 40 módulos visuales</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Guía de selección por criterios</h3>
+
+<p>Cuando dos opciones resuelven el problema, estos ocho criterios desempatan. Puntúa cada uno como bajo o alto para tu caso y lee la columna correspondiente.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Criterio</th><th>Si es bajo</th><th>Si es alto</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Volumen (corridas al mes)</td><td>Cualquier plataforma; prioriza la facilidad</td><td>Cobro por ejecución, servidor propio o código; cuidado con el cobro por paso</td></tr>
+    <tr><td>Complejidad de la lógica</td><td>Zapier, Make</td><td>n8n con código, ejecución durable o BPM</td></tr>
+    <tr><td>Variabilidad de la entrada</td><td>Reglas</td><td>Modelo de lenguaje; agente solo si la ruta también varía</td></tr>
+    <tr><td>Presupuesto</td><td>n8n Community, Activepieces, Pabbly, modelos económicos, lotes</td><td>Plataformas empresariales (Workato, UiPath, Celonis)</td></tr>
+    <tr><td>Capacidad técnica del equipo</td><td>Zapier, Power Automate, agentes sin código</td><td>n8n en servidor propio, SDK de agentes, Temporal</td></tr>
+    <tr><td>Datos sensibles</td><td>SaaS en la nube</td><td>Servidor propio, residencia de datos, retención mínima, enmascarar antes del modelo</td></tr>
+    <tr><td>Riesgo de dependencia</td><td>Aceptable en pilotos</td><td>Formatos abiertos (BPMN, SQL, MCP), exportar los flujos, separar la lógica de negocio de la plataforma</td></tr>
+    <tr><td>Costo del error</td><td>Automatiza de punta a punta</td><td>Aprobación humana, límites de monto, registro de auditoría</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Errores frecuentes</h3>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Error</th><th>Cómo evitarlo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Elegir la plataforma por el precio de entrada</td><td>Calcula corridas × pasos que cobran × ítems por corrida con tu volumen real</td></tr>
+    <tr><td>Procesar el webhook dentro de la petición</td><td>Verifica, encola y responde; el trabajo lo hace un consumidor</td></tr>
+    <tr><td>Confiar en que el evento llega una sola vez</td><td>Clave de idempotencia por operación de negocio y restricción única</td></tr>
+    <tr><td>Reintentar todo error</td><td>Reintenta los transitorios (429, 5xx) con pausa creciente; los demás, a revisión manual</td></tr>
+    <tr><td>Dar por hecho que «tiene API»</td><td>Responde las ocho preguntas, sobre todo plan, escritura y webhooks</td></tr>
+    <tr><td>Proponer RPA porque «no hay integración»</td><td>Busca antes exportación programada, correo legible o agregador</td></tr>
+  </tbody>
+</table></div>
+
+<section class="ejercicio">
+  <h3>Aplícalo: evalúa la integrabilidad de tres sistemas tuyos</h3>
+  <ol>
+    <li>Toma del inventario del paso 2 los tres sistemas que más aparecen en el proceso que quieres automatizar; incluye el contable y el de envíos.</li>
+    <li>Para cada uno responde las ocho preguntas con la documentación pública abierta. Anota la URL donde encontraste cada respuesta y la fecha.</li>
+    <li>Marca cada respuesta como confirmada, vista en una fuente secundaria o sin verificar. Lo que quede sin verificar se convierte en un correo a soporte con la pregunta literal.</li>
+    <li>Asigna el semáforo (verde, amarillo, rojo) y, para los amarillos y rojos, escribe la salida: plan superior, agregador, exportación programada o pantalla.</li>
+    <li>Estima la factura mensual del flujo principal en dos plataformas con distinta unidad de cobro.</li>
+  </ol>
+  <p>Registra el resultado en el inventario de sistemas de tus <a href="plantillas.html">plantillas</a> y úsalo al clasificar cada paso con el <a href="herramienta-escalera.html">asistente de la escalera</a>.</p>
+  <details>
+    <summary>Ver una respuesta posible (caso Circuito)</summary>
+    <p><strong>Siigo Nube: amarillo.</strong> Su documentación pública describe una API que cubre ventas y clientes. Falta confirmar con soporte si el plan contratado la habilita y si emite webhooks. Salida: confirmar el plan antes de estimar O1.</p>
+    <p><strong>Agregador de envíos: amarillo que pasa a verde.</strong> Tiene API y hoy se usa la pantalla. Falta revisar entorno de pruebas y límites de tasa. Salida: O3 va por API, sin RPA.</p>
+    <p><strong>Portal del banco: rojo.</strong> Solo pantalla y exportación. Salida: exportar el extracto y cruzarlo con código (O7).</p>
+    <p><strong>Costo del flujo O1 (ejemplo ilustrativo):</strong> 1.200 pedidos al mes y seis pasos que cobran. Por ejecución son 1.200 unidades, dentro de las 2.500 del plan de entrada de n8n. Por paso son unas 7.200, por encima de los 1.000 créditos del plan gratuito de Make.</p>
+  </details>
+</section>
+
+<section class="quiz">
+  <h2 id="comprueba-lo-aprendido">Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Un flujo procesa 1.200 pedidos al mes. Por cada pedido recorre sus ítems (cuatro en promedio) y ejecuta tres acciones por ítem, más dos acciones generales. ¿Qué dato necesitas antes de comparar plataformas?</p>
+    <ul>
+      <li data-op="a">El precio mensual del plan de entrada de cada una</li>
+      <li data-op="b">La unidad de cobro de cada una, para multiplicar: unas 1.200 ejecuciones en una, cerca de 16.800 acciones en otra</li>
+      <li data-op="c">El número de conectores disponibles en cada plataforma</li>
+    </ul>
+    <p class="q-porque">El mismo flujo consume 1.200 unidades donde se cobra por ejecución y alrededor de 1.200 × (4 × 3 + 2) = 16.800 donde se cobra por acción. El precio de entrada no dice nada sin ese cálculo, y el número de conectores solo importa si falta el tuyo.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">En producción, el receptor de webhooks rechaza eventos legítimos por firma inválida. El secreto es correcto. El código interpreta el JSON con el framework y calcula el HMAC sobre <code>JSON.stringify(req.body)</code>. ¿Cuál es la causa más probable?</p>
+    <ul>
+      <li data-op="a">El proveedor está reintentando y los reintentos llevan otra firma</li>
+      <li data-op="b">Falta responder 200 antes de verificar</li>
+      <li data-op="c">La firma se calculó sobre un cuerpo vuelto a serializar, no sobre los bytes que llegaron</li>
+    </ul>
+    <p class="q-porque">La firma cubre los bytes exactos del cuerpo. Al interpretar y volver a serializar cambian espacios, orden de claves o escapes, y el HMAC ya no coincide. Responder antes de verificar aceptaría mensajes falsos, y un reintento del mismo cuerpo lleva la misma firma.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">El evento «pedido pagado» del pedido 1042 llega dos veces con un minuto de diferencia porque el primer envío tardó en responderse. ¿Qué diseño evita la doble factura?</p>
+    <ul>
+      <li data-op="a">Una clave derivada del pedido con restricción única, y consultar por referencia antes de crear</li>
+      <li data-op="b">Descartar todo evento que llegue menos de cinco minutos después de otro</li>
+      <li data-op="c">Pedir al proveedor que desactive los reintentos</li>
+    </ul>
+    <p class="q-porque">La idempotencia se ancla al hecho de negocio: una factura por pedido. Filtrar por tiempo descarta pedidos distintos que llegan seguidos, y sin reintentos perderías los eventos que de verdad fallaron.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Un cliente concilia cada semana contra un portal bancario que no tiene API, pero permite descargar el extracto en CSV. Alguien propone un agente de navegador que entre al portal y lea los movimientos. ¿Qué recomiendas primero?</p>
+    <ul>
+      <li data-op="a">El agente de navegador, porque tolera cambios de interfaz</li>
+      <li data-op="b">Usar la exportación y cruzar los datos con código determinista; la pantalla queda como último recurso</li>
+      <li data-op="c">RPA clásico, porque el proceso es estable</li>
+    </ul>
+    <p class="q-porque">La regla empieza por preguntar si hay API, exportación o webhook. Hay exportación, así que ni el robot ni el agente hacen falta para leer los datos, y la conciliación es un cruce de registros: trabajo de reglas, no de pantalla.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">Con un asistente de código generaste en una tarde el servicio que crea facturas desde los pedidos. Funciona en tus pruebas manuales. ¿Qué falta para considerarlo listo para producción?</p>
+    <ul>
+      <li data-op="a">Nada: si el asistente lo generó y funciona, el riesgo es bajo</li>
+      <li data-op="b">Reescribirlo a mano para entenderlo por completo</li>
+      <li data-op="c">Un dueño con nombre, pruebas con las excepciones del mapa, secretos fuera del código y una alerta cuando falle</li>
+    </ul>
+    <p class="q-porque">El asistente abarata escribir, no operar. El código generado necesita lo mismo que cualquier otro: dueño, pruebas, secretos bien guardados y monitoreo. Reescribirlo no añade ninguna de esas cuatro cosas.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2 id="fuentes-de-este-modulo">Fuentes de este módulo</h2>
+  <p>Precios y datos de producto consultados el 29 de noviembre de 2026. Donde el texto dice «según fuentes secundarias», la cifra es un orden de magnitud que debes confirmar en la página oficial.</p>
+  <ul>
+    <li><a href="https://n8n.io/pricing/" rel="noopener">n8n, «Pricing»</a>: unidad de cobro por ejecución, planes, funciones incluidas y alojamiento en Fráncfort.</li>
+    <li><a href="https://docs.n8n.io/changelog/" rel="noopener">n8n, registro de cambios</a> y <a href="https://blog.n8n.io/introducing-n8n-v3" rel="noopener">«Introducing n8n v3»</a>: agentes como objeto propio, planificador durable y fin de soporte de la versión 1.</li>
+    <li><a href="https://www.make.com/en/pricing" rel="noopener">Make, «Pricing»</a> y <a href="https://latenode.com/blog/make-com-pricing" rel="noopener">Latenode, análisis de precios de Make</a>: cobro por créditos y precios aproximados por plan.</li>
+    <li><a href="https://help.make.com/make-ai-agents-app" rel="noopener">Make, centro de ayuda, «Make AI Agents»</a>: cobro de los agentes en beta.</li>
+    <li><a href="https://zapier.com/pricing" rel="noopener">Zapier, «Pricing»</a>: cobro por tarea, Tables, MCP y Agents.</li>
+    <li><a href="https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing" rel="noopener">Microsoft, «Power Automate pricing»</a>: licencias por usuario y por bot.</li>
+    <li><a href="https://newsroom.workday.com/2025-11-19-Workday-Signs-Definitive-Agreement-to-Acquire-Pipedream" rel="noopener">Workday, comunicado del 19 de noviembre de 2025</a>: acuerdo de compra de Pipedream.</li>
+    <li><a href="https://www.activepieces.com/blog/automation-pricing" rel="noopener">Activepieces, blog</a>, <a href="https://www.pabbly.com/connect/" rel="noopener">Pabbly Connect</a> y <a href="https://tray.ai/packages" rel="noopener">Tray.ai, «Packages»</a>: modelos de cobro de las alternativas.</li>
+    <li><a href="https://docs.uipath.com/overview/other/latest/overview/commercial-licensing-plans" rel="noopener">UiPath, planes de licenciamiento</a>, <a href="https://www.g2.com/products/automation-anywhere/pricing" rel="noopener">G2, precios de Automation Anywhere</a> y <a href="https://www.businesswire.com/news/home/20260429512507/en/" rel="noopener">Business Wire, lanzamiento de WorkHQ</a>: estado del RPA clásico.</li>
+    <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">Anthropic, «Pricing»</a>: disponibilidad y cobro del uso de computador y de navegador.</li>
+    <li><a href="https://openai.com/index/introducing-the-agents-api/" rel="noopener">OpenAI, «Introducing the Agents API»</a> y <a href="https://mixed-news.com/en/openai-agents-api-computer-use-origin-approval/" rel="noopener">Mixed News</a>: Agents API y uso de computador.</li>
+    <li><a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/computer-using-agents-now-deliver-more-secure-ui-automation-at-scale" rel="noopener">Microsoft, blog de Copilot Studio</a>: agentes de uso de computador en disponibilidad general.</li>
+    <li><a href="https://www.browserbase.com/pricing" rel="noopener">Browserbase, «Pricing»</a> y <a href="https://www.skyvern.com/blog/browser-use-alternatives/" rel="noopener">Skyvern, blog</a>: nubes de navegadores y librerías abiertas.</li>
+    <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener">OpenAI, «A practical guide to building agents»</a>: uso de computador para sistemas heredados sin API.</li>
+    <li><a href="https://www.techtarget.com/searchcio/blog/TotalCIO/In-a-hot-RPA-market-the-rule-of-five-keeps-CIOs-focused-on-use-cases" rel="noopener">TechTarget, «the rule of five»</a>: criterio de Forrester para candidatos a RPA.</li>
+    <li><a href="https://camunda.com/pricing/" rel="noopener">Camunda</a>, <a href="https://temporal.io/pricing" rel="noopener">Temporal</a>, <a href="https://trigger.dev/pricing" rel="noopener">Trigger.dev</a> y <a href="https://retool.com/pricing" rel="noopener">Retool</a>, páginas de precios: orquestación, ejecución durable y apps internas.</li>
+    <li><a href="https://tech-insider.org/replit-vs-lovable-vs-bolt-new-2026/" rel="noopener">Tech Insider, comparación de Replit, Lovable y Bolt.new (2026)</a>: precios de herramientas de vibe coding.</li>
+    <li><a href="https://supabase.com/pricing" rel="noopener">Supabase, «Pricing»</a>: Postgres administrado.</li>
+    <li><a href="https://skyvia.com/blog/airbyte-pricing/" rel="noopener">Skyvia, análisis de precios de Airbyte</a>, <a href="https://nango.dev/pricing" rel="noopener">Nango</a> y <a href="https://composio.dev/pricing" rel="noopener">Composio</a>: integración de datos y API unificadas.</li>
+    <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener">McKinsey, «The state of AI» (2026)</a>: organizaciones que renunciaron a comprar software por poder construirlo.</li>
+    <li><a href="https://techcrunch.com/2026/08/15/spacex-officially-closes-its-cursor-acquisition/" rel="noopener">TechCrunch, 15 de agosto de 2026</a>: compra de Cursor por SpaceX.</li>
+    <li>Documentación de integración por sistema, enlazada en la tabla de software de la región: <a href="https://siigoapi.docs.apiary.io/" rel="noopener">Siigo</a>, <a href="https://developer.alegra.com" rel="noopener">Alegra</a>, <a href="https://www.odoo.com/documentation/19.0/developer/reference/external_api.html" rel="noopener">Odoo</a>, <a href="https://www.shopify.dev/docs/agents" rel="noopener">Shopify</a>, <a href="https://tiendanube.github.io/api-documentation/resources/webhook" rel="noopener">Tiendanube</a>, <a href="https://developers.mercadolibre.com.ar/es_ar/mcp-server" rel="noopener">Mercado Libre</a>, <a href="https://www.mercadopago.com.co/developers/es/docs/online-payments" rel="noopener">Mercado Pago</a>, <a href="https://docs.wompi.co/en/docs/colombia/eventos/" rel="noopener">Wompi</a>, <a href="https://developers-payu-latam.github.io/latam/en/docs/integrations/api-integration.html" rel="noopener">PayU Latam</a>, <a href="https://developers.hubspot.com/changelog/remote-hubspot-mcp-server-is-now-generally-available" rel="noopener">HubSpot</a>, <a href="https://developers.kommo.com/docs/webhooks-general" rel="noopener">Kommo</a>, <a href="https://helpdesk.bitrix24.com/open/25846367/" rel="noopener">Bitrix24</a>, <a href="https://developers.coordinadora.com/api/186" rel="noopener">Coordinadora</a>, <a href="https://docs.envia.com/docs/supported-carriers" rel="noopener">Envia.com</a> y <a href="https://apps.shopify.com/skydropx" rel="noopener">Skydropx</a>.</li>
+    <li><a href="https://siemprealdia.co/colombia/impuestos/sistema-de-facturacion-electronica-en-colombia/" rel="noopener">Siempre al Día, «Sistema de facturación electrónica en Colombia»</a>: marco normativo de la factura electrónica.</li>
+  </ul>
+</section>
+    </div>
+    <nav class="en-pagina" aria-label="En esta página"><h2>En esta página</h2><ol><li><a href="#el-mapa-doce-categorias-y-su-unidad-de-cobro">El mapa: doce categorías y su unidad de cobro</a></li><li><a href="#lo-minimo-de-integracion-para-disenar-bien">Lo mínimo de integración para diseñar bien</a></li><li><a href="#se-deja-integrar-ocho-preguntas-y-el-software-de-la-region">¿Se deja integrar? Ocho preguntas y el software de la región</a></li><li><a href="#plataformas-de-workflow-la-unidad-de-cobro-manda">Plataformas de workflow: la unidad de cobro manda</a></li><li><a href="#procesos-largos-estado-y-pantallas-de-revision">Procesos largos, estado y pantallas de revisión</a></li><li><a href="#la-pantalla-como-ultimo-recurso">La pantalla como último recurso</a></li><li><a href="#software-a-medida-con-asistentes-de-codigo-agenticos">Software a medida con asistentes de código agénticos</a></li><li><a href="#del-problema-a-la-tecnologia">Del problema a la tecnología</a></li><li><a href="#comprueba-lo-aprendido">Comprueba lo aprendido</a></li><li><a href="#fuentes-de-este-modulo">Fuentes de este módulo</a></li></ol></nav>
+  </div>
+  <footer class="cierre">
+    <button class="boton" type="button" id="marcar-hecho" aria-pressed="false">Marcar el módulo como completado</button>
+    <nav class="vecinos" aria-label="Módulo anterior y siguiente">
+      <a class="ant" href="modulo-09-disenar-pilotar.html"><small>Anterior</small>Diseñar, pilotar y operar</a>
+      <a class="sig" href="modulo-11-tecnologias-ia.html"><small>Siguiente</small>Tecnologías II: modelos, agentes y sus protocolos</a>
+    </nav>
+  </footer>
+</article>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/diagramas.js" defer></script>
+</body>
+</html>

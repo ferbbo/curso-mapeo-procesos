@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión | Del mapa al piloto</title>
+<meta name="description" content="Qué notación responde cada pregunta, cuánto detalle pide cada propósito y cómo pasar de las notas de entrevista a un mapa AS-IS que los actores reconozcan como suyo.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="con-indice modulo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html" aria-current="page"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<article class="hoja" data-modulo="04">
+  <header class="cabecera">
+    <p class="paso">Paso 3: Descubrir</p>
+    <h1>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</h1>
+    <p class="resumen">Qué notación responde cada pregunta, cuánto detalle pide cada propósito y cómo pasar de las notas de entrevista a un mapa AS-IS que los actores reconozcan como suyo.</p>
+    <p class="datos">Módulo 4 de 13, 65 min de lectura y práctica</p>
+    <div class="objetivos"><h2>Al terminar podrás</h2><ul><li>Elegir la notación y el nivel de detalle según la pregunta y el propósito del mapa</li><li>Construir un SIPOC y un diagrama de carriles a partir de las notas de entrevista</li><li>Leer y corregir un diagrama BPMN con el subconjunto mínimo de símbolos</li><li>Sacar la lógica de una decisión compleja a una tabla de decisión</li><li>Validar el mapa AS-IS con los actores y versionarlo como texto</li></ul></div>
+  </header>
+  <div class="columnas">
+    <div class="prosa">
+<p class="entrada">Al salir de las entrevistas tienes pasos sueltos, citas y números, no un proceso. Dibujarlo obliga a decidir dónde empieza, quién hace cada cosa y con qué regla se decide, y deja a la vista lo que faltó preguntar. Este módulo te dice qué notación usar para cada pregunta, cuánto detalle basta y cómo saber que el mapa es correcto.</p>
+
+<h2 id="que-notacion-para-que-pregunta">Qué notación para qué pregunta</h2>
+
+<p>Cada notación responde una pregunta y calla las demás. Se elige por la pregunta que tienes, no por la herramienta que conoces. La tabla resume las diez que aparecen en un diagnóstico.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Notación</th><th>Pregunta que responde</th><th>Úsala cuando</th><th>No la uses para</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>SIPOC</td><td>¿Dónde empieza y termina, quién entrega y quién recibe?</td><td>Hay que fijar el alcance antes del detalle</td><td>Ver excepciones o tiempos</td></tr>
+    <tr><td>Diagrama de flujo simple</td><td>¿Qué pasos y decisiones hay?</td><td>Hay un solo rol y pocas ramas</td><td>Procesos con muchos traspasos</td></tr>
+    <tr><td>Carriles (swimlanes)</td><td>¿Quién hace qué y dónde se traspasa?</td><td>La responsabilidad cambia a lo largo del flujo</td><td>Medir tiempos</td></tr>
+    <tr><td>BPMN 2.0</td><td>¿Cuál es la lógica exacta: eventos, excepciones, mensajes?</td><td>El mapa alimenta una automatización o un motor de flujo</td><td>Talleres con gente que no conoce la notación</td></tr>
+    <tr><td>Mapa con métricas (VSM)</td><td>¿Dónde se van el tiempo y la calidad?</td><td>Hay que priorizar mejoras con números</td><td>Documentar reglas de decisión</td></tr>
+    <tr><td>Customer journey</td><td>¿Qué vive el cliente?</td><td>Conviene arrancar desde la experiencia</td><td>Ver la trastienda</td></tr>
+    <tr><td>Service blueprint</td><td>¿Qué pasa detrás de cada punto de contacto?</td><td>El servicio es omnicanal o cruza varias áreas</td><td>Flujos puramente internos</td></tr>
+    <tr><td>Tabla de decisión (DMN)</td><td>¿Con qué reglas se decide?</td><td>Una decisión acumula muchas condiciones</td><td>Secuencia de pasos</td></tr>
+    <tr><td>RACI</td><td>¿Quién ejecuta, quién responde, quién opina y quién se entera?</td><td>Hay pasos «del equipo» sin dueño</td><td>Mostrar el flujo</td></tr>
+    <tr><td>Matriz de sistemas y datos</td><td>¿Qué sistema es la fuente de verdad de cada dato y dónde se copia a mano?</td><td>Antes de cualquier integración</td><td>—</td></tr>
+  </tbody>
+</table></div>
+
+<p>Para el paso 3 necesitas tres: SIPOC para el alcance, carriles para el mapa AS-IS y la matriz de sistemas y datos. El mapa con métricas se arma en el <a href="modulo-05-medir.html">módulo 05</a> sobre los mismos carriles. BPMN y las tablas de decisión entran solo en los pasos que vas a automatizar.</p>
+
+<h3>El nivel de detalle depende del propósito</h3>
+
+<p>Elegida la notación, falta decidir cuánto detalle dibujar. La regla de <a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/" rel="noopener">SAP Signavio</a> sirve de filtro: cada paso del mapa debe explicar el proceso o apoyar una decisión; lo que no cumple va a la documentación de soporte. La tabla siguiente es una síntesis del curso apoyada en esa regla.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Propósito del mapa</th><th>Notación y nivel</th><th>Qué debe tener</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Fijar el alcance</td><td>SIPOC</td><td>Disparador, resultado y entre 4 y 7 pasos de alto nivel</td></tr>
+    <tr><td>Alinear áreas</td><td>Carriles a nivel de actividad</td><td>Roles, traspasos y decisiones principales</td></tr>
+    <tr><td>Mejorar</td><td>Carriles con métricas</td><td>Tiempo de proceso, lead time y % completo y correcto por paso</td></tr>
+    <tr><td>Automatizar</td><td>BPMN</td><td>Excepciones, reglas en tablas de decisión y datos por paso</td></tr>
+    <tr><td>Capacitar</td><td>Pasos con capturas</td><td>Instrucciones de pantalla, una por clic</td></tr>
+  </tbody>
+</table></div>
+
+<p>Tampoco hay una numeración estándar de niveles. Según <a href="https://www.signavio.com/wiki/process-discovery/business-process-mapping-levels/" rel="noopener">SAP Signavio</a>, su esquema va del nivel 0 (cadena de valor) al nivel 3 (mapa detallado), y otros usan cinco niveles hasta la instrucción de trabajo. Acuerda con el cliente qué significa «detallado» antes de dibujar.</p>
+
+<h2 id="sipoc-el-alcance-en-una-tabla">SIPOC: el alcance en una tabla</h2>
+
+<p>El SIPOC obliga a decir dónde empieza y dónde termina el proceso antes de discutir un solo paso. Sus cinco columnas son proveedores, entradas, proceso, salidas y clientes; el proceso se describe en 4 a 7 pasos de alto nivel, según <a href="https://asq.org/quality-resources/sipoc" rel="noopener">ASQ</a>. Es también uno de los campos de la ficha de proceso.</p>
+
+<p>El orden de llenado que propone el curso evita el vicio de empezar por los proveedores y nunca llegar al cliente:</p>
+
+<ol>
+  <li>Nombra el proceso con verbo y objeto, y escribe «empieza cuando… termina cuando…», la fórmula de <a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n" rel="noopener">Crismo</a>.</li>
+  <li>Escribe los pasos de alto nivel, de 4 a 7. Si salen más, estás bajando al detalle.</li>
+  <li>Lista las salidas: qué queda producido cuando el proceso termina.</li>
+  <li>Lista los clientes de cada salida, internos y externos.</li>
+  <li>Lista las entradas que cada paso necesita para empezar.</li>
+  <li>Lista quién entrega cada entrada.</li>
+  <li>Revisa que toda entrada tenga proveedor y toda salida tenga cliente. Una salida sin cliente es candidata a desaparecer en el paso 5.</li>
+</ol>
+
+<p>Así queda el proceso P1 del caso Circuito, «Despachar un pedido», que empieza cuando el pedido queda pagado en Shopify y termina cuando el cliente recibe el número de guía.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Elemento</th><th>En P1 de Circuito</th><th>Pregunta que lo llena</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Proveedores</td><td>Cliente final; Shopify; Wompi; agregador de envíos</td><td>¿Quién entrega lo que necesitas para empezar?</td></tr>
+    <tr><td>Entradas</td><td>Pedido pagado con productos, dirección y datos de facturación; estado del pago; guía del agregador</td><td>¿Qué dato o documento llega y en qué formato?</td></tr>
+    <tr><td>Proceso</td><td>1. Registrar el pedido y verificar el pago · 2. Facturar · 3. Alistar y empacar · 4. Generar la guía y marcar el envío · 5. Avisar al cliente</td><td>¿Cuáles son los grandes pasos entre el disparador y el resultado?</td></tr>
+    <tr><td>Salidas</td><td>Factura electrónica; paquete empacado con guía; pedido marcado como enviado en Shopify; mensaje con el número de guía</td><td>¿Qué queda producido cuando termina?</td></tr>
+    <tr><td>Clientes</td><td>Cliente final; Camila, que necesita la guía para responder «¿dónde está mi pedido?»; Sofía, que necesita la factura registrada para conciliar</td><td>¿Quién usa cada salida y qué la hace aceptable?</td></tr>
+  </tbody>
+</table></div>
+
+<p>El SIPOC ya deja ver algo que la lista de pasos escondía: el proceso tiene clientes internos. La guía que Andrés genera es la entrada con la que atención al cliente responde las 400 consultas al mes de P3. Lo que el SIPOC no muestra son las excepciones ni los tiempos; para eso sigue el diagrama de carriles.</p>
+
+<h2 id="carriles-quien-hace-que-y-donde-se-traspasa">Carriles: quién hace qué y dónde se traspasa</h2>
+
+<p>Un diagrama de carriles pone cada paso en la franja del rol que lo ejecuta, y cada flecha que cruza de una franja a otra es un traspaso. Ahí es donde hay que mirar: cuando el lead time es mucho mayor que el tiempo de proceso hay colas, casi siempre en los traspasos, explica <a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm" rel="noopener">Red Hat</a>. Los carriles también dejan ver un dueño que falta o un aprobador saturado, señala <a href="https://creately.com/guides/questions-to-ask-when-creating-a-new-process/" rel="noopener">Creately</a>.</p>
+
+<h3>Cómo construirlos</h3>
+
+<ol>
+  <li><strong>Un carril por rol que ejecuta algo.</strong> No por persona ni por sistema. Un carril vacío se borra.</li>
+  <li><strong>Inicio y fin con nombre.</strong> Al comienzo, el disparador; al final, el resultado de negocio.</li>
+  <li><strong>Primero el camino feliz,</strong> en una sola dirección: de izquierda a derecha en una pizarra; aquí, de arriba abajo para que quepa en una pantalla. Las alternativas se agregan después.</li>
+  <li><strong>Pasos con verbo y objeto:</strong> «Digitar factura», no «Facturación».</li>
+  <li><strong>Decisiones con la condición escrita</strong> en cada salida del rombo.</li>
+  <li><strong>Variantes con criterio.</strong> Entran las que afectan desempeño, calidad o riesgo; las raras van en notas.</li>
+  <li><strong>Sistema por paso.</strong> Anótalo en la ficha, junto al rol; el diagrama se mantiene legible.</li>
+</ol>
+
+<p>Las reglas 1 a 4 vienen de las guías de <a href="https://help.bizagi.com/platform/en/best_practices_in_modeling.htm" rel="noopener">Bizagi</a> y <a href="https://docs.camunda.io/docs/components/best-practices/modeling/creating-readable-process-models/" rel="noopener">Camunda</a>; las reglas 5 y 6, de SAP Signavio, y la 7 es del curso. Este es el AS-IS de P1 con esas reglas.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart TD
+  subgraph ops["Operaciones: Andrés"]
+    p1["Copiar pedido a la hoja"] --> d1{"¿Pago pendiente?"}
+    d1 -->|"sí, 20 %"| p2["Verificar pago en Wompi"]
+    d2{"¿Dirección completa?"} -->|"sí"| p5["Generar guía en el agregador"]
+    d2 -->|"no, 6 %"| p5b["Completar dirección con cliente"]
+    p5b --> p5
+    p5 --> p6["Marcar enviado en Shopify"]
+  end
+  subgraph conta["Contabilidad: Sofía"]
+    p3["Digitar factura en Siigo"]
+  end
+  subgraph bodega["Bodega: Kevin o Daniela"]
+    p4["Alistar y empacar"]
+  end
+  subgraph sac["Atención al cliente: Camila"]
+    p7["Avisar la guía por WhatsApp"]
+  end
+  ini["Pedido pagado en Shopify"] --> p1
+  d1 -->|"no"| p3
+  p2 --> p3
+  p3 --> p4
+  p4 --> d2
+  p6 --> p7
+  p7 --> fin["Cliente recibe la guía"]
+  </pre>
+  <figcaption>AS-IS de P1, caso Circuito, con un recuadro por rol. Cuenta las flechas que cambian de recuadro: son cuatro traspasos, y el trabajo vuelve a Andrés después de bodega. Los dos rombos son las únicas variantes que entran al mapa, porque afectan tiempo y calidad.</figcaption>
+</figure>
+
+<p>La lectura sale de contar. Hay cuatro traspasos: de Andrés a Sofía, de Sofía a bodega, de bodega a Andrés y de Andrés a Camila. En las cifras del caso, cada uno trae su espera: cuatro horas antes de facturar, una hora antes de empacar, treinta minutos antes de la guía y una hora antes del aviso. Y Andrés ejecuta cuatro de los siete pasos del proceso: si él falta, más de la mitad del despacho se queda sin quien lo haga. Nada de eso se veía en la lista numerada de pasos.</p>
+
+<aside class="aviso aviso-nota">
+  <p class="aviso-titulo">El paso sin dueño claro</p>
+  <p>En el diagrama, completar la dirección con el cliente quedó en el carril de Andrés porque el retrabajo aparece en su paso. Si en la validación resulta que a veces lo hace Camila por WhatsApp, eso no se corrige en silencio: se dibujan las dos rutas y se anota como hallazgo.</p>
+</aside>
+
+<h2 id="bpmn-2-0-el-subconjunto-minimo">BPMN 2.0: el subconjunto mínimo</h2>
+
+<p>BPMN se justifica cuando el mapa va a alimentar una automatización, porque obliga a declarar lo que los carriles dejan pasar: cómo se dispara el proceso, en qué estados termina y qué viaja entre participantes. No lo uses en un taller con gente que no conoce la notación. La especificación la publica <a href="https://www.omg.org/spec/BPMN/2.0.2/" rel="noopener">OMG</a>; el curso no la revisó directamente y se apoya en las guías de modelado de Camunda y Bizagi y en las siete guías de modelado de procesos, conocidas como <a href="https://www.vdaalst.com/publications/p574.pdf" rel="noopener">7PMG</a>.</p>
+
+<p>Mermaid no dibuja BPMN: los diagramas de este curso son diagramas de flujo con carriles. Para BPMN de verdad usa bpmn.io o draw.io. Con cinco familias de símbolos cubres lo que un diagnóstico necesita.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Elemento</th><th>Cómo se dibuja</th><th>Qué significa</th><th>En P1 de Circuito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Evento de inicio</td><td>Círculo de borde delgado</td><td>Cómo se dispara el proceso</td><td>«Pedido pagado en Shopify»</td></tr>
+    <tr><td>Evento de fin</td><td>Círculo de borde grueso</td><td>El resultado de negocio con que termina; puede haber varios</td><td>«Guía enviada al cliente»</td></tr>
+    <tr><td>Evento intermedio o de borde</td><td>Círculo de doble borde, en medio del flujo o pegado al borde de una tarea</td><td>Excepciones y temporizadores</td><td>Un temporizador mientras el cliente completa la dirección (ejemplo ilustrativo)</td></tr>
+    <tr><td>Tarea</td><td>Rectángulo de esquinas redondeadas</td><td>Trabajo que hace un rol; se nombra con verbo y objeto</td><td>«Digitar factura en Siigo»</td></tr>
+    <tr><td>Compuerta exclusiva (XOR)</td><td>Rombo con una X</td><td>Se toma una sola de las rutas</td><td>«¿Pago pendiente?»</td></tr>
+    <tr><td>Compuerta paralela (AND)</td><td>Rombo con un signo +</td><td>Se toman todas las rutas a la vez</td><td>Hoy no hay ninguna: los pasos van en fila</td></tr>
+    <tr><td>Pool</td><td>Rectángulo que contiene todo el proceso de un participante</td><td>Un participante independiente</td><td>Circuito; aparte, el cliente y el agregador de envíos</td></tr>
+    <tr><td>Lane</td><td>Franja dentro del pool</td><td>Un rol interno del participante</td><td>Operaciones, contabilidad, bodega, atención al cliente</td></tr>
+    <tr><td>Flujo de secuencia</td><td>Flecha de línea continua</td><td>El orden de los pasos dentro de un pool</td><td>De «Alistar y empacar» a «Generar guía»</td></tr>
+    <tr><td>Flujo de mensaje</td><td>Flecha de línea punteada</td><td>Lo que se comunica entre dos pools</td><td>El mensaje de WhatsApp con la guía, de Circuito al cliente</td></tr>
+  </tbody>
+</table></div>
+
+<p>Las compuertas tienen dos reglas propias. Una división se cierra con una unión del mismo tipo, y una misma compuerta no une y divide a la vez. El esquema muestra el patrón con la verificación de pago de P1; es un diagrama de flujo que imita la lógica, no BPMN.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  a["Copiar pedido a la hoja"] --> x1{"X"}
+  x1 -->|"pago pendiente"| b["Verificar pago en Wompi"]
+  x1 -->|"pago confirmado"| x2{"X"}
+  b --> x2
+  x2 --> c["Digitar factura en Siigo"]
+  </pre>
+  <figcaption>Patrón de división y unión exclusiva. La primera X abre dos rutas con su condición escrita; la segunda las cierra antes de seguir. Con una compuerta AND el dibujo es igual, pero las dos rutas se recorren siempre.</figcaption>
+</figure>
+
+<h3>Errores típicos y la regla que los evita</h3>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Error</th><th>Regla</th><th>Fuente</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Sin evento de inicio o de fin, o con un fin genérico</td><td>Mostrarlos siempre y nombrar el estado: «Factura pagada», «Factura rechazada»</td><td><a href="https://docs.camunda.io/docs/components/best-practices/modeling/creating-readable-process-models/" rel="noopener">Camunda</a></td></tr>
+    <tr><td>Flujo de secuencia que cruza de un pool a otro</td><td>Entre pools, solo mensajes</td><td><a href="https://help.bizagi.com/platform/en/best_practices_in_modeling.htm" rel="noopener">Bizagi</a></td></tr>
+    <tr><td>Ramificar desde una tarea</td><td>Siempre con compuerta, con la X visible</td><td>Camunda; Bizagi</td></tr>
+    <tr><td>Una compuerta que une y divide a la vez</td><td>Separarlas; cerrar cada división con una unión del mismo tipo</td><td>Bizagi; 7PMG, guía 4</td></tr>
+    <tr><td>Abusar de la compuerta inclusiva (OR)</td><td>Preferir XOR y AND: producen menos errores</td><td><a href="https://www.vdaalst.com/publications/p574.pdf" rel="noopener">7PMG</a>, guía 5</td></tr>
+    <tr><td>Diagrama gigante</td><td>Descomponer si pasa de 50 elementos; por encima, la probabilidad de error tiende a superar el 50 %</td><td>7PMG, guía 7</td></tr>
+    <tr><td>Etiquetas vagas</td><td>Verbo y objeto</td><td>7PMG, guía 6; Bizagi</td></tr>
+    <tr><td>Lanes vacías o creadas para tareas automáticas</td><td>Una lane solo si alguien ejecuta algo en ella</td><td>Bizagi; Camunda</td></tr>
+    <tr><td>El camino feliz no se distingue</td><td>Dibujarlo primero, de izquierda a derecha, y después las alternativas</td><td>Bizagi; Camunda</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="reglas-datos-y-responsables-lo-que-el-flujo-no-muestra">Reglas, datos y responsables: lo que el flujo no muestra</h2>
+
+<p>Un diagrama de flujo dice en qué orden pasan las cosas. No dice con qué reglas se decide, dónde vive cada dato ni quién responde. Para eso hay tres piezas pequeñas que se guardan junto al mapa.</p>
+
+<h3>Tablas de decisión (DMN)</h3>
+
+<p>Cuando un rombo necesita más de dos o tres condiciones, el curso recomienda sacar la lógica a una tabla. En el diagrama queda una sola tarea, «Decidir el caso de garantía», y la tabla vive aparte: se cambia sin redibujar el proceso. Una tabla de decisión son reglas en filas, con las condiciones a la izquierda y el resultado a la derecha.</p>
+
+<p>El ejemplo usa el proceso P4 de Circuito, garantías y devoluciones. <strong>Las reglas son ilustrativas</strong>: los plazos y las condiciones están inventados para enseñar la técnica y no describen la política real de ninguna tienda ni la norma de protección al consumidor.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Regla</th><th>Motivo</th><th>Días desde la entrega</th><th>Estado del producto</th><th>Resultado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Devolución sin falla</td><td>Hasta 10</td><td>Sin uso y con empaque</td><td>Reembolso</td></tr>
+    <tr><td>2</td><td>Devolución sin falla</td><td>Hasta 10</td><td>Usado o con daño</td><td>Rechazo</td></tr>
+    <tr><td>3</td><td>Devolución sin falla</td><td>Más de 10</td><td>Cualquiera</td><td>Rechazo</td></tr>
+    <tr><td>4</td><td>Falla</td><td>Hasta 30</td><td>Sin daño por mal uso</td><td>Cambio por producto nuevo</td></tr>
+    <tr><td>5</td><td>Falla</td><td>De 31 a 180</td><td>Sin daño por mal uso</td><td>Reparación con el proveedor</td></tr>
+    <tr><td>6</td><td>Falla</td><td>Hasta 180</td><td>Con daño por mal uso</td><td>Revisión de Julián</td></tr>
+    <tr><td>7</td><td>Falla</td><td>Más de 180</td><td>Cualquiera</td><td>Rechazo</td></tr>
+  </tbody>
+</table></div>
+
+<p>Dibujada con rombos, esta lógica serían cinco o seis decisiones anidadas que nadie revisaría. En la tabla, Julián puede leer fila por fila y decir «la 5 no es así». La política de aciertos (hit policy) define qué pasa cuando un caso coincide con más de una fila, y la <a href="https://docs.camunda.io/docs/components/best-practices/modeling/choosing-the-dmn-hit-policy/" rel="noopener">guía de Camunda</a> distingue tres que conviene conocer:</p>
+
+<ul>
+  <li><strong>Unique:</strong> las reglas no se solapan, así que cada caso cae en una sola fila. Es la de la tabla de arriba y la más fácil de probar.</li>
+  <li><strong>First:</strong> gana la primera fila que coincide. El orden de las filas pasa a ser parte de la lógica, y por eso es más difícil de razonar.</li>
+  <li><strong>Collect:</strong> devuelve todas las filas que coinciden. Sirve para armar listas, por ejemplo qué evidencias pedirle al cliente.</li>
+</ul>
+
+<p>Para quien programa, una tabla Unique es una lista de reglas con una verificación: si un caso coincide con cero filas, la tabla tiene un hueco; si coincide con dos, las reglas se solapan. En ambos casos el sistema no decide y pasa el caso a una persona.</p>
+
+<div class="bloque-codigo"><pre><code class="lang-js">// Reglas ilustrativas (caso Circuito). Política Unique.
+const reglas = [
+  { id: 1, resultado: "reembolso",
+    si: (c) =&gt; c.motivo === "devolucion" &amp;&amp; c.dias &lt;= 10 &amp;&amp; c.estado === "sin_uso" },
+  { id: 4, resultado: "cambio",
+    si: (c) =&gt; c.motivo === "falla" &amp;&amp; c.dias &lt;= 30 &amp;&amp; c.estado !== "mal_uso" },
+  // ...las otras cinco filas de la tabla
+];
+
+function decidir(caso) {
+  const aplican = reglas.filter((r) =&gt; r.si(caso));
+  if (aplican.length !== 1) {
+    // 0 filas: hueco en la tabla. 2 o más: reglas solapadas.
+    return { resultado: "revisar_persona", reglas: aplican.map((r) =&gt; r.id) };
+  }
+  return { resultado: aplican[0].resultado, reglas: [aplican[0].id] };
+}</code></pre></div>
+
+<h3>Matriz de sistemas y datos</h3>
+
+<p>Antes de cualquier integración hay que saber qué sistema es la fuente de verdad de cada dato y dónde se copia a mano. La matriz, que recomienda <a href="https://creately.com/guides/questions-to-ask-when-creating-a-new-process/" rel="noopener">Creately</a>, se llena con el mapa al lado: una fila por dato que viaja.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Dato</th><th>Fuente de verdad</th><th>Dónde se copia a mano</th><th>Quién lo copia</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Pedido (productos y cliente)</td><td>Shopify</td><td>Hoja «Pedidos del día»; factura en Siigo</td><td>Andrés; Sofía</td></tr>
+    <tr><td>Estado del pago</td><td>Wompi</td><td>Se consulta en pantalla para los pagos pendientes</td><td>Andrés</td></tr>
+    <tr><td>Dirección de envío</td><td>Shopify</td><td>Web del agregador de envíos</td><td>Andrés</td></tr>
+    <tr><td>Número de guía</td><td>Agregador de envíos</td><td>Shopify; mensaje de WhatsApp</td><td>Andrés; Camila</td></tr>
+    <tr><td>Factura</td><td>Siigo</td><td>—</td><td>—</td></tr>
+  </tbody>
+</table></div>
+
+<p>Caso Circuito: el pedido se copia dos veces y la guía otras dos. Cada celda de la tercera columna es un punto donde una persona hace de puente entre dos sistemas, que es justo la pista que <a href="https://zapier.com/blog/how-to-automate-your-business/" rel="noopener">Zapier</a> propone para encontrar candidatos a automatizar. Esta matriz es la materia prima del paso 6.</p>
+
+<h3>RACI en una línea</h3>
+
+<p>Cuando un paso es «del equipo» y nadie responde por él, escribe junto al paso quién lo ejecuta, quién responde por el resultado, a quién se consulta y a quién se informa. Eso es un RACI, y para un proceso de siete pasos cabe en una línea por paso dentro de la ficha. Es una convención extendida para la que el curso no tiene una fuente verificada: úsala como herramienta de trabajo, no como norma.</p>
+
+<h3>Cuándo sumar customer journey o service blueprint</h3>
+
+<p>Suma estas dos vistas cuando el problema se nota del lado del cliente y no sabes qué paso interno lo causa. El customer journey cuenta lo que vive el cliente, según <a href="https://www.nngroup.com/articles/journey-mapping-101/" rel="noopener">Nielsen Norman Group</a>. El <a href="https://www.nngroup.com/articles/service-blueprints-definition/" rel="noopener">service blueprint</a> es su segunda parte: pone debajo de cada acción del cliente las acciones visibles del negocio, las que ocurren tras bambalinas, los procesos de soporte y la evidencia, separadas por las líneas de interacción, de visibilidad y de interacción interna. Sirve para hallar el eslabón débil que causa una mala experiencia.</p>
+
+<p>En Circuito, P3 («¿dónde está mi pedido?») es buen candidato, porque empieza en el cliente y cruza WhatsApp, Shopify y el agregador. P5, la conciliación de pagos, no lo necesita: es un flujo interno.</p>
+
+<h2 id="diagramas-como-codigo-y-herramientas">Diagramas como código y herramientas</h2>
+
+<p>Si programas, guarda el mapa como texto junto al SOP y versiónalo en Git. Un diagrama en Mermaid es un archivo de veinte líneas: se revisa con un diff, se comenta en un pull request y conserva la historia de cómo cambió el proceso. La convención que propone el curso es una carpeta por proceso con la ficha, el diagrama AS-IS y las tablas de decisión, y un commit por cada versión validada, con la fecha y los nombres de quienes la validaron.</p>
+
+<p>Mermaid tiene dos límites que debes conocer. No produce BPMN, y sus carriles nativos son experimentales (<code>swimlane-beta</code>), según su <a href="https://mermaid.js.org/syntax/swimlanes.html" rel="noopener">documentación</a>; por eso el curso usa un subgrafo por rol. Cuando un paso necesite BPMN, pasa a bpmn.io o a draw.io, que también importa Mermaid.</p>
+
+<p>La tabla recoge qué usar para qué. Las funciones de IA son las que anuncia cada proveedor al 29 de noviembre de 2026 y vienen de resúmenes de búsqueda: confírmalas en el enlace antes de recomendar una herramienta a un cliente.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Herramienta</th><th>Úsala para</th><th>IA o texto a diagrama, según el proveedor</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Miro</td><td>Taller en vivo con notas adhesivas</td><td><a href="https://miro.com/ai/flowchart-ai/" rel="noopener">Genera diagramas de flujo desde un texto</a></td></tr>
+    <tr><td>Lucidchart</td><td>Carriles y diagramas formales</td><td><a href="https://lucid.co/lucidchart/use-cases/diagram-with-AI" rel="noopener">Genera diagramas desde una descripción o una imagen</a>; acepta Mermaid</td></tr>
+    <tr><td>draw.io (diagrams.net)</td><td>Opción gratuita; BPMN e importación de Mermaid</td><td><a href="https://www.drawio.com/docs/manual/generate/drawio-mcp-server/" rel="noopener">Servidor MCP oficial</a>: un asistente genera diagramas editables en XML, Mermaid, PlantUML o CSV</td></tr>
+    <tr><td>bpmn.io y Camunda Modeler</td><td>BPMN completo</td><td><a href="https://docs.camunda.io/docs/components/early-access/alpha/bpmn-copilot/" rel="noopener">BPMN Copilot</a> (Camunda 8 SaaS) genera BPMN desde texto, pero no admite pools, lanes ni colaboraciones</td></tr>
+    <tr><td>Bizagi Modeler</td><td>BPMN con documentación y simulación</td><td>Su asistente «Ada» es de analítica conversacional, no de texto a proceso</td></tr>
+    <tr><td>Mermaid</td><td>Diagramas como texto, versionables</td><td>No produce BPMN; sus carriles nativos son experimentales</td></tr>
+    <tr><td>Whimsical</td><td>Diagramas rápidos</td><td><a href="https://whimsical.com/ai/ai-text-to-flowchart" rel="noopener">Texto a diagrama de flujo editable</a></td></tr>
+    <tr><td>SAP Signavio e IBM Blueworks Live</td><td>Suites de gestión de procesos (BPM)</td><td><a href="https://www.ibm.com/docs/en/SS2MKC/com.ibm.bwl.doc/Help/topics/iq_create_processdiagram.html" rel="noopener">Texto a BPMN nativo</a></td></tr>
+  </tbody>
+</table></div>
+
+<h3>Qué dice la investigación sobre texto a BPMN con IA</h3>
+
+<p>Los modelos de lenguaje aciertan más en la forma que en el sentido. Un estudio publicado en <em>Information Systems</em> en 2026 (<a href="https://arxiv.org/abs/2601.21787" rel="noopener">arXiv 2601.21787</a>) encontró que destacan en calidad sintáctica y pragmática, mientras que los expertos humanos los superan, por diferencias modestas, en la semántica: que el modelo diga lo que el proceso es. Otro trabajo (<a href="https://arxiv.org/abs/2605.24546" rel="noopener">arXiv 2605.24546</a>) halló que casi todos los métodos se concentran en el flujo de control y descuidan quién hace qué, y que pedir XML crudo da peores resultados que usar un lenguaje intermedio.</p>
+
+<p>De ahí salen tres decisiones prácticas, que son criterio del curso. Usa la IA para el primer borrador desde una transcripción o un SOP y para revisar la sintaxis. Pídele Mermaid con un subgrafo por rol, que es un lenguaje intermedio, en lugar de XML de BPMN. Y revisa a mano justo lo que la investigación dice que falla: los roles y el sentido. El prompt de diagrama está en <a href="plantillas.html">plantillas y prompts</a>; su instrucción central es no agregar pasos que no estén en el SOP y listar supuestos y vacíos en lugar de rellenarlos.</p>
+
+<h2 id="errores-comunes-y-validacion-del-mapa">Errores comunes y validación del mapa</h2>
+
+<p>De los <a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/" rel="noopener">nueve errores</a> que enumera SAP Signavio, solo uno es de dibujo; los demás son decisiones de método que se toman antes o después de diagramar. Úsalos como lista de chequeo antes de enviar un mapa.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr><th>Error</th><th>Cómo evitarlo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Empezar sin propósito</td><td>Definir audiencia y uso: capacitar, analizar, automatizar o cumplir piden profundidades distintas</td></tr>
+    <tr><td>Alcance muy amplio o muy estrecho</td><td>Fijar inicio, fin y exclusiones; probar si el mapa explica el problema</td></tr>
+    <tr><td>Personas equivocadas en la sala</td><td>Incluir a quien ejecuta, no solo a quien gobierna</td></tr>
+    <tr><td>Mapear lo ideal</td><td>Primero el estado actual; las ideas, aparte</td></tr>
+    <tr><td>Nivel de detalle equivocado</td><td>Cada paso explica el proceso o apoya una decisión; lo demás va a documentación de soporte. Mapas por capas</td></tr>
+    <tr><td>Solo el camino feliz</td><td>Incluir las variantes que afectan desempeño, calidad o riesgo; las raras, en notas</td></tr>
+    <tr><td>Etiquetas y lógica vagas («gestionar solicitud»)</td><td>Verbo y objeto; condición explícita en cada decisión</td></tr>
+    <tr><td>Mapa que se archiva</td><td>Usarlo en talleres, inducción y revisiones</td></tr>
+    <tr><td>Mapa sin mantenimiento</td><td>Dueño y ciclo de revisión</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Cómo validar el mapa con los actores</h3>
+
+<p>Un mapa está validado cuando quienes ejecutan el proceso lo recorrieron con un caso real y no encontraron nada que faltara. Un «se ve bien» por correo no cuenta. Las prácticas vienen de Crismo, el <a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/" rel="noopener">BPMInstitute</a> y SAP Signavio:</p>
+
+<ul>
+  <li>Lee el mapa de vuelta al grupo y marca quién es dueño de cada paso.</li>
+  <li>Envía el diagrama limpio en 48 horas con dos preguntas: «¿es lo que hablamos?» y «¿qué faltó?».</li>
+  <li>Recorre el mapa con un caso real o con datos, no con opiniones.</li>
+  <li>Si no hay acuerdo, documenta las variantes como rutas separadas; no fuerces el consenso.</li>
+  <li>Vigila gestos y comentarios al margen, y cita aparte a quien calla.</li>
+  <li>Quien modela debe haber estado en la sala.</li>
+</ul>
+
+<p>Para P1 de Circuito, la prueba que propone el curso son tres pedidos de la semana anterior: uno sin novedad, uno con pago pendiente y uno con la dirección incompleta. Se recorre cada uno sobre el diagrama con Andrés, Sofía y Camila. Si alguno hizo algo que no está dibujado, el mapa está incompleto.</p>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">La validación de sentido no se delega</p>
+  <p>Una herramienta puede revisar que el diagrama esté bien formado. Que diga lo que el proceso es solo lo pueden confirmar las personas que lo ejecutan.</p>
+</aside>
+
+<aside class="adhesivo">
+  <p class="adhesivo-titulo">Entregable del paso 3</p>
+  <p>Dos documentos por proceso. La <strong>ficha de proceso</strong>: nombre, dueño, disparador y resultado, alcance, SIPOC, pasos (verbo, rol y sistema), decisiones, excepciones con su frecuencia, herramientas, volumen, dolores y atajos en palabras del operador, y confianza de cada dato. Y el <strong>mapa AS-IS validado</strong>: un diagrama de carriles con las variantes que importan, la fecha de validación y los nombres de quienes lo recorrieron con un caso real.</p>
+</aside>
+
+<section class="ejercicio">
+  <h3>Aplícalo: dibuja y valida el AS-IS de un proceso tuyo</h3>
+  <ol>
+    <li>Toma el proceso que levantaste en el módulo anterior y llena su SIPOC en el orden de este módulo: pasos, salidas, clientes, entradas, proveedores.</li>
+    <li>Dibuja los carriles: un rol por carril, camino feliz primero y como máximo dos variantes.</li>
+    <li>Cuenta los traspasos y marca en cuál crees que se espera más. Lo vas a medir en el paso 4.</li>
+    <li>Llena la matriz de sistemas y datos y subraya cada copia manual.</li>
+    <li>Si alguna decisión tiene más de tres condiciones, pásala a una tabla con política Unique y busca un caso que no caiga en ninguna fila.</li>
+    <li>Envía el mapa a quien ejecuta el proceso y recorran juntos un caso real de la semana pasada.</li>
+  </ol>
+  <p>Hazlo en la <a href="herramienta-ficha.html">ficha de proceso</a>, que guarda el SIPOC, los pasos y genera el diagrama.</p>
+  <details>
+    <summary>Ver cómo saber si quedó bien</summary>
+    <p>Alguien que no conoce el proceso puede decir, mirando solo el diagrama, dónde empieza, dónde termina, cuántas veces cambia de manos y qué pasa en cada decisión. Cada paso tiene un verbo, un rol y un sistema. Y la persona que lo ejecuta te corrigió al menos una cosa: si no corrigió nada, lo más probable es que no lo haya recorrido.</p>
+  </details>
+</section>
+
+<section class="quiz">
+  <h2 id="comprueba-lo-aprendido">Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Un cliente quiere que bodega, contabilidad y servicio al cliente se pongan de acuerdo sobre quién hace qué en el despacho. ¿Qué dibujas?</p>
+    <ul>
+      <li data-op="a">Un SIPOC, porque es lo más rápido.</li>
+      <li data-op="b">Un diagrama de carriles a nivel de actividad.</li>
+      <li data-op="c">Un BPMN completo con eventos, mensajes y tablas de decisión.</li>
+    </ul>
+    <p class="q-porque">El propósito es alinear áreas, y eso pide ver roles y traspasos. El SIPOC fija el alcance, pero no muestra quién hace cada paso. El BPMN completo es el detalle de automatizar y no sirve en una sala con gente que no conoce la notación.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">En un BPMN de Circuito, una flecha continua sale de «Enviar número de guía» y llega a «Recibir guía», que está en el pool del cliente. ¿Qué hay que corregir?</p>
+    <ul>
+      <li data-op="a">Nada: la flecha muestra el orden real.</li>
+      <li data-op="b">Hay que mover la tarea del cliente a una lane dentro del pool de Circuito.</li>
+      <li data-op="c">Entre pools no va flujo de secuencia: se dibuja un flujo de mensaje.</li>
+    </ul>
+    <p class="q-porque">El flujo de secuencia ordena pasos dentro de un pool. Entre participantes independientes solo viajan mensajes. El cliente no es un rol interno de Circuito, así que meterlo en una lane sería falsear quién controla qué.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Pruebas una tabla de decisión con política Unique y un caso coincide con dos filas. ¿Qué significa y qué haces?</p>
+    <ul>
+      <li data-op="a">Las reglas se solapan: corriges las condiciones para que cada caso caiga en una sola fila.</li>
+      <li data-op="b">Nada: se aplica la primera fila que coincide.</li>
+      <li data-op="c">Se devuelven los dos resultados y la persona elige.</li>
+    </ul>
+    <p class="q-porque">Unique exige que las reglas no se solapen; dos coincidencias son un defecto de la tabla. Tomar la primera es la política First y devolver varias es Collect: cambiar de política para tapar el solape vuelve la lógica más difícil de razonar.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Le pediste a un modelo un diagrama a partir del SOP y el resultado se ve ordenado y sin errores de sintaxis. ¿Qué revisas a mano primero?</p>
+    <ul>
+      <li data-op="a">La sintaxis otra vez, por si acaso.</li>
+      <li data-op="b">Que cada paso esté en el rol correcto y que el diagrama diga lo que el proceso es.</li>
+      <li data-op="c">Que tenga la mayor cantidad de detalle posible.</li>
+    </ul>
+    <p class="q-porque">La investigación citada muestra que los modelos aciertan en la forma y fallan más en la semántica y en quién hace qué. Más detalle no es mejor: cada paso debe explicar el proceso o apoyar una decisión.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">Enviaste el mapa de P1 y Andrés respondió en un minuto: «Se ve bien, gracias». ¿Está validado?</p>
+    <ul>
+      <li data-op="a">Sí: el dueño del proceso lo aprobó por escrito.</li>
+      <li data-op="b">Sí, siempre que hayan pasado menos de 48 horas desde la entrevista.</li>
+      <li data-op="c">No: falta recorrerlo con casos reales, incluidos uno con pago pendiente y uno con dirección incompleta.</li>
+    </ul>
+    <p class="q-porque">Validar es contrastar el mapa con casos o datos, no recoger una opinión. Las 48 horas son el plazo para enviarlo, no la prueba. Las variantes son justo lo que un vistazo rápido deja pasar.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2 id="fuentes-de-este-modulo">Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/" rel="noopener">SAP Signavio, «Process mapping mistakes»</a>: los nueve errores, el filtro de nivel de detalle y la validación con casos reales.</li>
+    <li><a href="https://www.signavio.com/wiki/process-discovery/business-process-mapping-levels/" rel="noopener">SAP Signavio, «Business process mapping levels»</a>: niveles de mapa (resumen de búsqueda).</li>
+    <li><a href="https://asq.org/quality-resources/sipoc" rel="noopener">ASQ, «SIPOC»</a>: definición y número de pasos de alto nivel (resumen de búsqueda).</li>
+    <li><a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n" rel="noopener">Crismo, «How to run a process discovery workshop»</a>: fórmula disparador y resultado, y validación en 48 horas.</li>
+    <li><a href="https://creately.com/guides/questions-to-ask-when-creating-a-new-process/" rel="noopener">Creately, «Questions to ask when creating a new process» (2026)</a>: para qué sirven los carriles y la matriz de sistemas y datos.</li>
+    <li><a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm" rel="noopener">Red Hat, «Metrics-based process mapping»</a>: las colas están en los traspasos.</li>
+    <li><a href="https://docs.camunda.io/docs/components/best-practices/modeling/creating-readable-process-models/" rel="noopener">Camunda, «Creating readable process models»</a>: reglas de legibilidad de BPMN.</li>
+    <li><a href="https://help.bizagi.com/platform/en/best_practices_in_modeling.htm" rel="noopener">Bizagi, «Best practices in modeling»</a>: errores típicos de BPMN.</li>
+    <li><a href="https://www.vdaalst.com/publications/p574.pdf" rel="noopener">Siete guías de modelado de procesos (7PMG)</a>: compuertas, etiquetas y tamaño del modelo.</li>
+    <li><a href="https://www.omg.org/spec/BPMN/2.0.2/" rel="noopener">OMG, especificación BPMN 2.0.2</a>: referencia del estándar, no verificada por el curso.</li>
+    <li><a href="https://docs.camunda.io/docs/components/best-practices/modeling/choosing-the-dmn-hit-policy/" rel="noopener">Camunda, «Choosing the DMN hit policy»</a>: políticas Unique, First y Collect.</li>
+    <li><a href="https://zapier.com/blog/how-to-automate-your-business/" rel="noopener">Zapier, «How to automate your business»</a>: la persona que hace de puente entre dos sistemas.</li>
+    <li><a href="https://www.nngroup.com/articles/journey-mapping-101/" rel="noopener">Nielsen Norman Group, «Journey mapping 101»</a> (resumen de búsqueda) y <a href="https://www.nngroup.com/articles/service-blueprints-definition/" rel="noopener">«Service blueprints: definition»</a>: customer journey y service blueprint.</li>
+    <li><a href="https://mermaid.js.org/syntax/swimlanes.html" rel="noopener">Mermaid, documentación de carriles</a>: carriles experimentales (resumen de búsqueda).</li>
+    <li><a href="https://www.drawio.com/docs/manual/generate/drawio-mcp-server/" rel="noopener">draw.io</a>, <a href="https://docs.camunda.io/docs/components/early-access/alpha/bpmn-copilot/" rel="noopener">Camunda BPMN Copilot</a>, <a href="https://miro.com/ai/flowchart-ai/" rel="noopener">Miro</a>, <a href="https://lucid.co/lucidchart/use-cases/diagram-with-AI" rel="noopener">Lucidchart</a>, <a href="https://whimsical.com/ai/ai-text-to-flowchart" rel="noopener">Whimsical</a> e <a href="https://www.ibm.com/docs/en/SS2MKC/com.ibm.bwl.doc/Help/topics/iq_create_processdiagram.html" rel="noopener">IBM Blueworks Live</a>: funciones de texto a diagrama según cada proveedor (resúmenes de búsqueda, al 29 de noviembre de 2026).</li>
+    <li><a href="https://arxiv.org/abs/2601.21787" rel="noopener">arXiv 2601.21787, <em>Information Systems</em> 142 (2026)</a> y <a href="https://arxiv.org/abs/2605.24546" rel="noopener">arXiv 2605.24546</a>: calidad de los modelos de proceso generados con IA.</li>
+    <li><a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/" rel="noopener">BPMInstitute, «Using interviews to document business processes»</a>: citar aparte a quien calla.</li>
+  </ul>
+</section>
+    </div>
+    <nav class="en-pagina" aria-label="En esta página"><h2>En esta página</h2><ol><li><a href="#que-notacion-para-que-pregunta">Qué notación para qué pregunta</a></li><li><a href="#sipoc-el-alcance-en-una-tabla">SIPOC: el alcance en una tabla</a></li><li><a href="#carriles-quien-hace-que-y-donde-se-traspasa">Carriles: quién hace qué y dónde se traspasa</a></li><li><a href="#bpmn-2-0-el-subconjunto-minimo">BPMN 2.0: el subconjunto mínimo</a></li><li><a href="#reglas-datos-y-responsables-lo-que-el-flujo-no-muestra">Reglas, datos y responsables: lo que el flujo no muestra</a></li><li><a href="#diagramas-como-codigo-y-herramientas">Diagramas como código y herramientas</a></li><li><a href="#errores-comunes-y-validacion-del-mapa">Errores comunes y validación del mapa</a></li><li><a href="#comprueba-lo-aprendido">Comprueba lo aprendido</a></li><li><a href="#fuentes-de-este-modulo">Fuentes de este módulo</a></li></ol></nav>
+  </div>
+  <footer class="cierre">
+    <button class="boton" type="button" id="marcar-hecho" aria-pressed="false">Marcar el módulo como completado</button>
+    <nav class="vecinos" aria-label="Módulo anterior y siguiente">
+      <a class="ant" href="modulo-03-descubrir-entrevistas.html"><small>Anterior</small>Descubrir el proceso real: entrevistas, talleres y observación</a>
+      <a class="sig" href="modulo-05-medir.html"><small>Siguiente</small>Medir: la línea base</a>
+    </nav>
+  </footer>
+</article>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/diagramas.js" defer></script>
+</body>
+</html>

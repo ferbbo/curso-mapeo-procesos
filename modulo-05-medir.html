@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medir: la línea base | Del mapa al piloto</title>
+<meta name="description" content="Aprende a poner cuatro números en cada paso del mapa y a armar la línea base contra la que se medirá cualquier automatización, incluso cuando la empresa no tiene datos.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('mp:tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+</head>
+<body class="con-indice modulo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <button class="boton-icono boton-menu" type="button" aria-controls="indice" aria-expanded="false" aria-label="Abrir el contenido del curso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marca" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="10" r="3"/><path d="M7 10h3"/><rect x="10" y="5" width="9" height="10" rx="1.5"/><path d="M19 10h3"/><path d="M27 4l6 6-6 6-6-6z"/></svg><span>Del mapa al piloto</span></a>
+  <span class="barra-progreso"><span id="progreso-texto"></span><progress id="progreso-barra" max="14" value="0" aria-label="Módulos completados"></progress></span>
+  <button class="boton-icono boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono-sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icono-luna" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</header>
+<button class="velo" type="button" tabindex="-1" aria-hidden="true"></button>
+<div class="marco">
+  <nav class="indice" id="indice" aria-label="Contenido del curso"><div class="indice-grupo"><ul><li><a href="index.html">Inicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Antes de empezar</p><ul class="indice-flujo"><li data-modulo="00"><a href="modulo-00-empieza-aqui.html"><span class="num">00</span>Empieza aquí: el método en una página</a></li><li data-modulo="01"><a href="modulo-01-fundamentos.html"><span class="num">01</span>Qué es un proceso y por qué fallan las automatizaciones</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 1: entender</p><ul class="indice-flujo"><li data-modulo="02"><a href="modulo-02-encuadrar-inventariar.html"><span class="num">02</span>Encuadrar el trabajo e inventariar procesos y sistemas</a></li><li data-modulo="03"><a href="modulo-03-descubrir-entrevistas.html"><span class="num">03</span>Descubrir el proceso real: entrevistas, talleres y observación</a></li><li data-modulo="04"><a href="modulo-04-mapear-notaciones.html"><span class="num">04</span>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a></li><li data-modulo="05"><a href="modulo-05-medir.html" aria-current="page"><span class="num">05</span>Medir: la línea base</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 2: decidir</p><ul class="indice-flujo"><li data-modulo="06"><a href="modulo-06-cuestionar.html"><span class="num">06</span>Cuestionar: simplificar antes de automatizar</a></li><li data-modulo="07"><a href="modulo-07-clasificar.html"><span class="num">07</span>Clasificar: qué tipo de solución necesita cada paso</a></li><li data-modulo="08"><a href="modulo-08-priorizar.html"><span class="num">08</span>Priorizar: matriz, caso de negocio y hoja de ruta</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Fase 3: construir</p><ul class="indice-flujo"><li data-modulo="09"><a href="modulo-09-disenar-pilotar.html"><span class="num">09</span>Diseñar, pilotar y operar</a></li><li data-modulo="10"><a href="modulo-10-tecnologias-integracion.html"><span class="num">10</span>Tecnologías I: integración, workflows y pantalla</a></li><li data-modulo="11"><a href="modulo-11-tecnologias-ia.html"><span class="num">11</span>Tecnologías II: modelos, agentes y sus protocolos</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Práctica</p><ul class="indice-flujo"><li data-modulo="12"><a href="modulo-12-caso-integrador.html"><span class="num">12</span>Caso integrador: Circuito de punta a punta</a></li><li data-modulo="13"><a href="modulo-13-diagnostico-clientes.html"><span class="num">13</span>Llevarlo a clientes: el diagnóstico como servicio</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Herramientas</p><ul><li><a href="herramienta-ficha.html">Ficha de proceso</a></li><li><a href="herramienta-escalera.html">Escalera de soluciones</a></li><li><a href="herramienta-matriz.html">Matriz de oportunidades</a></li><li><a href="banco-preguntas.html">Banco de preguntas</a></li><li><a href="plantillas.html">Plantillas y prompts</a></li></ul></div><div class="indice-grupo"><p class="indice-titulo">Referencia</p><ul><li><a href="glosario.html">Glosario</a></li><li><a href="fuentes.html">Fuentes e investigación</a></li></ul></div></nav>
+  <main id="contenido">
+<article class="hoja" data-modulo="05">
+  <header class="cabecera">
+    <p class="paso">Paso 4: Medir</p>
+    <h1>Medir: la línea base</h1>
+    <p class="resumen">Aprende a poner cuatro números en cada paso del mapa y a armar la línea base contra la que se medirá cualquier automatización, incluso cuando la empresa no tiene datos.</p>
+    <p class="datos">Módulo 5 de 13, 55 min de lectura y práctica</p>
+    <div class="objetivos"><h2>Al terminar podrás</h2><ul><li>Calcular tiempo de proceso, lead time, razón de actividad y % completo y correcto acumulado de un proceso</li><li>Armar la línea base de horas y costo sumando tiempo base, retrabajo y revisión</li><li>Obtener mediciones defendibles cuando no hay datos y declarar la confianza de cada una</li><li>Decidir cuándo vale la pena usar process mining o task mining y cuándo basta con las marcas de tiempo que ya existen</li><li>Asignar un semáforo de datos a cada oportunidad antes de priorizar</li></ul></div>
+  </header>
+  <div class="columnas">
+    <div class="prosa">
+<p class="entrada">El mapa AS-IS dice qué pasa; todavía no dice cuánto. Sin volumen, tiempos y errores medidos antes de tocar nada, no puedes decidir qué automatizar primero ni demostrar después que la automatización sirvió. Este módulo convierte el mapa en una línea base: pocos números, cada uno con su fuente y su nivel de confianza.</p>
+
+<h2 id="sin-linea-base-no-hay-caso-de-negocio">Sin línea base no hay caso de negocio</h2>
+
+<p>La línea base es la foto numérica del proceso antes de cambiarlo: cuántos casos entran, cuánto trabajo y cuánta espera lleva cada uno, cuántos salen mal y cuánto cuesta todo eso. Responde la pregunta del paso 4 del método: ¿cuántas veces, cuánto tarda, cuánto falla, cuánto cuesta? La vas a usar tres veces: para priorizar (<a href="modulo-08-priorizar.html">módulo 08</a>), para fijar el criterio de éxito del piloto y para comprobar después si la automatización cumplió (<a href="modulo-09-disenar-pilotar.html">módulo 09</a>).</p>
+
+<p>El ejemplo de lo que pasa sin ella es el Commonwealth Bank de Australia. En 2025 recortó 45 puestos al introducir un bot de voz; <a href="https://www.theregister.com/2025/08/22/commonwealth_ban_chatbot_fail_rehiring/" rel="noopener">según The Register</a>, el banco revirtió la decisión y pidió disculpas, mientras el sindicato sostenía que las llamadas estaban subiendo. La lección que este curso saca del caso: sin una línea base confiable no hay caso de negocio, solo dos versiones enfrentadas de lo que pasó.</p>
+
+<p>Medir también te protege cuando diagnosticas a un cliente. <a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/" rel="noopener">Thomson Reuters</a> recomienda fijar los criterios de éxito antes de construir y expresarlos contra la línea base: tiempo por tarea, volumen atendido. Si prometes «ahorrar tiempo» sin haber medido cuánto se gasta hoy, cualquier resultado se puede discutir.</p>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">Mide antes de tocar nada</p>
+  <p>El antídoto contra el antipatrón «sin línea base» es corto: volumen, tiempo y error, medidos antes del primer cambio. Y si el equipo no sabe cuántos casos atiende, anótalo: como dice la agencia <a href="https://ciela.ai/blogs/what-to-ask-on-discovery-call-for-ai-automation" rel="noopener">Ciela</a> en su guía de preguntas, que no sepan el volumen ya es un hallazgo.</p>
+</aside>
+
+<p>No midas todo. Como criterio del curso, empieza por el proceso que más horas concentra en el inventario del paso 2. En el caso Circuito es P1, «Despachar un pedido»: 220 de las 433 horas mapeadas al mes.</p>
+
+<h2 id="cuatro-numeros-por-paso">Cuatro números por paso</h2>
+
+<p>Un mapa con métricas necesita muy poco: tres números medidos en cada paso y dos que se calculan con ellos. Es la versión de oficina del mapa de flujo de valor que enseñan Karen Martin y Mike Osterling (según sus materiales publicados sobre <a href="https://www.slideshare.net/KarenMartinGroup/value-stream-mapping-in-nonmanufacturing-environments" rel="noopener">mapas de flujo de valor fuera de la fábrica</a> y <a href="https://www.slideshare.net/KarenMartinGroup/metricsbased-process-mapping-webinar-materials" rel="noopener">mapeo con métricas</a>), y cabe en una fila debajo de cada caja de tu diagrama de carriles.</p>
+
+<ul>
+  <li><strong>Tiempo de proceso (PT, «touch time»):</strong> lo que toma hacer el trabajo si se pudiera hacer sin interrupciones. En Circuito, digitar una factura en Siigo toma 3 minutos.</li>
+  <li><strong>Tiempo total (lead time, LT):</strong> el tiempo de proceso más las esperas y demoras, en horas hábiles. Esa misma factura espera 4 horas antes de que alguien la empiece, porque Sofía trabaja en la tarde.</li>
+  <li><strong>% completo y correcto (%C&amp;A):</strong> porcentaje de veces en que quien recibe el trabajo puede seguir sin corregir, completar ni aclarar nada. Lo responde quien recibe, no quien entrega.</li>
+  <li><strong>Derivados:</strong> razón de actividad = PT ÷ LT × 100, y %C&amp;A acumulado = producto de los %C&amp;A de todos los pasos.</li>
+</ul>
+
+<p>La lectura la resume <a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm" rel="noopener">Red Hat</a>, que usa este mismo mapa con equipos de software: si el LT es mucho mayor que el PT, hay colas, y casi siempre están en los traspasos. Si el %C&amp;A de un paso es bajo, la pregunta es por qué, y se hace en una retrospectiva sin culpas.</p>
+
+<p>Estos números separan dos problemas que la gente mezcla. «Nos demoramos mucho» puede ser mucho trabajo (PT alto) o mucha espera (LT alto con PT bajo), y cada uno pide algo distinto: el primero, hacer el trabajo más rápido o dejar de hacerlo; el segundo, quitar la cola. Acelerar un paso de 2 minutos no arregla una espera de 4 horas.</p>
+
+<h3>El resto de la línea base</h3>
+
+<p>Con los números por paso se arma lo demás. La tabla reúne las métricas que vas a necesitar para el caso de negocio, con la definición operativa que debes escribir en la ficha para que dos personas midan lo mismo.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Métrica</th>
+      <th>Definición operativa</th>
+      <th>Fórmula o cómo se obtiene</th>
+      <th>Fuente</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Volumen</td>
+      <td>Casos por día o por semana, más los picos</td>
+      <td>Conteo en el sistema que es fuente de verdad</td>
+      <td><a href="https://www.servicenow.com/community/workflow-data-fabric-blog/opportunity-analysis-of-right-rpa-candidate/ba-p/2917698" rel="noopener">ServiceNow</a></td>
+    </tr>
+    <tr>
+      <td>Tiempo de proceso (PT)</td>
+      <td>Trabajo efectivo, sin interrupciones</td>
+      <td>Minutos por caso en cada paso</td>
+      <td>Martin y Osterling (según sus materiales); <a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm" rel="noopener">Red Hat</a></td>
+    </tr>
+    <tr>
+      <td>Lead time (LT)</td>
+      <td>Desde que el caso entra hasta que sale, con esperas</td>
+      <td>PT + esperas, en horas hábiles</td>
+      <td><a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm" rel="noopener">Red Hat</a></td>
+    </tr>
+    <tr>
+      <td>Tiempo de ciclo</td>
+      <td>Cambia según el autor</td>
+      <td>Declara siempre el evento de inicio y el de fin</td>
+      <td><a href="https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cumulative-flow-cycle-lead-time-guidance" rel="noopener">Microsoft</a> (según el extracto consultado)</td>
+    </tr>
+    <tr>
+      <td>Eficiencia del ciclo (PCE)</td>
+      <td>Parte del lead time que agrega valor</td>
+      <td>Tiempo de valor agregado ÷ lead time</td>
+      <td><a href="https://www.isixsigma.com/dictionary/value-added/" rel="noopener">iSixSigma</a></td>
+    </tr>
+    <tr>
+      <td>Bien a la primera (FTY, %C&amp;A)</td>
+      <td>Proporción de casos que pasa un paso sin defectos al primer intento</td>
+      <td>Casos sin corrección ÷ casos recibidos</td>
+      <td><a href="https://isixsigma.com/dictionary/rolled-throughput-yield-rty" rel="noopener">iSixSigma</a> (según el extracto consultado)</td>
+    </tr>
+    <tr>
+      <td>Rendimiento acumulado (RTY)</td>
+      <td>Proporción que cruza todo el proceso sin tropiezos</td>
+      <td>Producto de los FTY: dos pasos al 90 % dan 81 %</td>
+      <td>Ídem</td>
+    </tr>
+    <tr>
+      <td>Tasa de excepción y de error</td>
+      <td>% de casos fuera del camino feliz; frecuencia de correcciones</td>
+      <td>Casos con excepción ÷ casos totales</td>
+      <td><a href="https://www.servicenow.com/community/workflow-data-fabric-blog/opportunity-analysis-of-right-rpa-candidate/ba-p/2917698" rel="noopener">ServiceNow</a></td>
+    </tr>
+    <tr>
+      <td>Equivalente de tiempo completo (FTE)</td>
+      <td>Personas de tiempo completo que el proceso consume</td>
+      <td>Horas del proceso ÷ horas de un FTE en el mismo periodo (200 h ÷ 40 h = 5)</td>
+      <td><a href="https://www.servicenow.com/community/workflow-data-fabric-blog/opportunity-analysis-of-right-rpa-candidate/ba-p/2917698" rel="noopener">ServiceNow</a></td>
+    </tr>
+    <tr>
+      <td>Horas anuales AS-IS</td>
+      <td>Todo el tiempo que hoy cuesta el proceso</td>
+      <td>Tiempo base + retrabajo por errores + revisión o auditoría</td>
+      <td><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm" rel="noopener">UiPath</a></td>
+    </tr>
+    <tr>
+      <td>Costo por transacción</td>
+      <td>Lo que cuesta atender un caso</td>
+      <td>Horas × costo cargado por hora ÷ volumen</td>
+      <td>Criterio del curso, derivado de las dos filas anteriores</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Tres advertencias. «Tiempo de ciclo» no significa lo mismo en todos los autores: si lo usas, escribe de qué evento a qué evento mides, o quédate con lead time. El rendimiento acumulado no cuenta como éxito lo que hubo que corregir y por eso, según iSixSigma, destapa la «fábrica oculta»: el trabajo de arreglar, que no aparece en ningún procedimiento. Y las horas AS-IS no son solo el tiempo base: la fórmula de UiPath suma el retrabajo por errores y el tiempo de revisión; si los omites, el proceso parece más barato de lo que es.</p>
+
+<h2 id="las-cuentas-del-p1-de-circuito">Las cuentas del P1 de Circuito</h2>
+
+<p>Caso Circuito (ejemplo ilustrativo). P1, «Despachar un pedido», empieza cuando el pedido queda pagado en Shopify y termina cuando el cliente recibe el número de guía. Supuestos fijos: 1.200 pedidos al mes y un costo cargado de 20.000 COP por hora de trabajo administrativo. Este es el mapa AS-IS con sus tres números por paso.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Paso</th>
+      <th>Rol</th>
+      <th>Tiempo de proceso (min)</th>
+      <th>Espera antes del paso</th>
+      <th>% completo y correcto</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Copiar el pedido del correo de Shopify a la hoja «Pedidos del día»</td>
+      <td>Andrés</td>
+      <td>2,0</td>
+      <td>40 min (revisa el correo por tandas)</td>
+      <td>97 %</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Verificar el pago en Wompi (solo el 20 % de los pedidos, los de pago pendiente)</td>
+      <td>Andrés</td>
+      <td>1,0 (0,2 en promedio por pedido)</td>
+      <td>30 min en esos casos (6 min en promedio)</td>
+      <td>99 %</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Digitar la factura electrónica en Siigo</td>
+      <td>Sofía</td>
+      <td>3,0</td>
+      <td>4 h (factura en la tarde)</td>
+      <td>97 %</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Alistar y empacar</td>
+      <td>Kevin o Daniela</td>
+      <td>4,0</td>
+      <td>1 h</td>
+      <td>98 %</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Generar la guía en la web del agregador, copiando la dirección</td>
+      <td>Andrés</td>
+      <td>2,5</td>
+      <td>30 min</td>
+      <td>94 % (6 % llega con la dirección incompleta)</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Pegar el número de guía en Shopify y marcar el pedido como enviado</td>
+      <td>Andrés</td>
+      <td>1,0</td>
+      <td>10 min</td>
+      <td>99 %</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Avisar al cliente por WhatsApp con el número de guía</td>
+      <td>Camila</td>
+      <td>1,5</td>
+      <td>1 h</td>
+      <td>98 %</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  P0["Pedido pagado"] -->|"espera 40 min"| P1["Copiar a la hoja (2,0 min)"]
+  P1 -->|"6 min"| P2["Verificar pago (0,2 min)"]
+  P2 -->|"240 min"| P3["Facturar en Siigo (3,0 min)"]
+  P3 -->|"60 min"| P4["Alistar y empacar (4,0 min)"]
+  P4 -->|"30 min"| P5["Generar guía (2,5 min)"]
+  P5 -->|"10 min"| P6["Marcar enviado (1,0 min)"]
+  P6 -->|"60 min"| P7["Avisar al cliente (1,5 min)"]
+  </pre>
+  <figcaption>P1 de Circuito con el tiempo de proceso dentro de cada caja y la espera sobre cada flecha (caso Circuito, promedios por pedido). Mira las flechas, no las cajas: ahí está casi todo el lead time.</figcaption>
+</figure>
+
+<h3>Tiempo base: 10,2 minutos por pedido, 204 horas al mes</h3>
+
+<p>Suma el tiempo de proceso de los pasos administrativos y deja aparte el paso 4, que es trabajo físico de bodega: 2,0 + 0,2 + 3,0 + 2,5 + 1,0 + 1,5 = 10,2 minutos por pedido. El 0,2 del paso 2 es un promedio ponderado: verificar el pago toma 1 minuto, pero solo ocurre en el 20 % de los pedidos. Al mes: 1.200 × 10,2 = 12.240 minutos = 204 horas.</p>
+
+<h3>Retrabajo: 16,2 horas que no están en el mapa</h3>
+
+<p>El 3 % de las facturas sale con error de digitación: 36 al mes × 15 minutos de corrección = 9 horas. El 6 % de los pedidos llega con la dirección incompleta: 72 al mes × 6 minutos de gestión = 7,2 horas. Esos 72 pedidos, además, esperan en promedio 5 horas más mientras el cliente responde.</p>
+
+<p>Horas AS-IS de P1: 204 + 9 + 7,2 = 220,2 horas al mes. A 20.000 COP por hora son 4.404.000 COP al mes, unos 3.670 COP por pedido despachado. El caso no registra tiempo de revisión; si en tu proceso alguien revisa el trabajo de otro, se suma aquí.</p>
+
+<h3>Lead time y razón de actividad</h3>
+
+<p>Ahora entra el paso físico, porque el cliente espera por todo el proceso. Tiempo de proceso total: 10,2 + 4,0 = 14,2 minutos. Esperas: 40 + 6 + 240 + 60 + 30 + 10 + 60 = 446 minutos; el 6 es el promedio de una espera de 30 minutos que solo sufre el 20 % de los pedidos. Lead time: 14,2 + 446 ≈ 460 minutos, unas 7,7 horas hábiles.</p>
+
+<p>Razón de actividad: 14,2 ÷ 460 ≈ 3 %. Durante el 97 % del tiempo que el pedido pasa dentro de Circuito, nadie lo está tocando.</p>
+
+<h3>% completo y correcto acumulado</h3>
+
+<p>Multiplica los siete porcentajes: 0,97 × 0,99 × 0,97 × 0,98 × 0,94 × 0,99 × 0,98 ≈ 83 %. Ningún paso baja de 94 % y, aun así, uno de cada seis pedidos sufre algún tropiezo antes de salir. Siete pasos «casi perfectos» encadenados no dan un proceso casi perfecto.</p>
+
+<h3>Qué sugiere mirar cada número</h3>
+
+<p>Cada número apunta a un lugar del mapa. Esta es la lectura que llevarás al paso 5.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Número (caso Circuito)</th>
+      <th>Qué dice</th>
+      <th>Qué sugiere mirar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>204 h de tiempo base</td>
+      <td>Se reparten así: factura 60 h, guía 50 h, copia a la hoja 40 h, aviso 30 h, marcar enviado 20 h, verificar pago 4 h</td>
+      <td>Los tres pasos que consisten en pasar datos de un sistema a otro (1, 3 y 5) suman 150 h</td>
+    </tr>
+    <tr>
+      <td>16,2 h de retrabajo</td>
+      <td>Pocas horas (cerca del 7 % del total), pero 72 clientes al mes esperan 5 horas más</td>
+      <td>La dirección incompleta nace antes del proceso, en el checkout; el paso 5 solo la descubre</td>
+    </tr>
+    <tr>
+      <td>Lead time ≈ 460 min; razón de actividad ≈ 3 %</td>
+      <td>El pedido espera casi todo el tiempo</td>
+      <td>Las colas: 240 de los 446 minutos de espera son de la factura</td>
+    </tr>
+    <tr>
+      <td>%C&amp;A acumulado ≈ 83 %</td>
+      <td>Uno de cada seis pedidos tropieza</td>
+      <td>El eslabón más débil es el paso 5 (94 %); después, los pasos 1 y 3 (97 %)</td>
+    </tr>
+    <tr>
+      <td>4.404.000 COP al mes</td>
+      <td>Es el techo: ninguna mejora de P1 puede ahorrar más horas que las que hoy cuesta</td>
+      <td>En el módulo 08 se multiplica por el % automatizable, nunca por 100 %</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Fíjate en lo que la medición ya cambió. Nadie en Circuito sabía cuántas direcciones llegan incompletas: el 6 % salió de contar una semana de la hoja «Pedidos del día». Y el número que más pesa en el lead time, la espera de 4 horas de la factura, no es un problema de digitación sino de horario.</p>
+
+<h2 id="como-medir-cuando-no-hay-datos">Cómo medir cuando no hay datos</h2>
+
+<p>Casi ninguna pyme tiene estos números listos. No hace falta montar un sistema de medición: hacen falta una estimación, una segunda fuente que la contraste y la honestidad de anotar qué tan confiable es cada dato. Estas son las técnicas disponibles.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Técnica</th>
+      <th>Cómo se hace</th>
+      <th>Cuidado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Estimar en el taller</td>
+      <td>Paso por paso, con quienes ejecutan: «¿cuánto toma si nadie te interrumpe?», «¿cuánto espera antes de que lo empieces?», «de cada diez que recibes, ¿cuántos llegan completos?». Así se construyen los mapas con métricas de Martin</td>
+      <td>Es una opinión: contrástala con otra fuente</td>
+    </tr>
+    <tr>
+      <td><a href="https://en.wikipedia.org/wiki/Work_sampling" rel="noopener">Muestreo de trabajo</a></td>
+      <td>Observaciones al azar para estimar en qué se va el tiempo</td>
+      <td>La gente cambia cuando se siente observada</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.isixsigma.com/business-process-management-bpm/preparing-measure-process-work-time-study/" rel="noopener">Estudio de tiempos</a></td>
+      <td>Cronometrar una muestra de casos reales</td>
+      <td>Explica antes que mides el proceso, no a la persona</td>
+    </tr>
+    <tr>
+      <td><a href="https://sheffield.pressbooks.pub/workarounds/chapter/discovery/" rel="noopener">Diario o autorregistro</a></td>
+      <td>Cada persona anota qué hizo y cuánto tardó durante unos días</td>
+      <td>Es autorreporte: menos fiable que la observación</td>
+    </tr>
+    <tr>
+      <td>Marcas de tiempo que ya existen</td>
+      <td>Correos, pedidos y tiquetes guardan cuándo pasó cada cosa</td>
+      <td>No ven lo que ocurre fuera del sistema</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Las tres técnicas del medio se describen según extractos de las fuentes enlazadas. La regla de oficio es triangular: una cifra dicha en una sala se confirma mirando o contando. El ejemplo de <a href="https://www.heflo.com/blog/elicitation-techniques" rel="noopener">Heflo</a>: el supervisor dice que la recepción de mercancía toma veinte minutos; al observar, eso solo se cumple cuando la remisión coincide con la orden de compra.</p>
+
+<h3>Las marcas de tiempo que ya existen</h3>
+
+<p>Si programas, aquí tienes ventaja. Casi todo sistema guarda cuándo ocurrió cada cosa: la tienda sabe cuándo se pagó y cuándo se marcó como enviado cada pedido; el correo, cuándo llegó un mensaje y cuándo se respondió; la mesa de ayuda, cuándo se abrió y se cerró un tiquete. Sacar esas marcas por la API o desde una exportación y restarlas es lo que este curso llama minería a mano: obtienes el lead time real de cientos de casos sin instalar nada.</p>
+
+<p>El fragmento calcula la mediana (P50) y el percentil 90 del tiempo entre dos eventos. Supone una tabla con tres columnas (caso, actividad y marca de tiempo), el mismo formato que pide el process mining. Es un ejemplo ilustrativo en PostgreSQL; cambia los nombres por los de tu exportación.</p>
+
+<div class="bloque-codigo"><pre><code class="lang-sql">-- eventos(pedido_id, actividad, ocurrio_en)
+WITH tramo AS (
+  SELECT pedido_id,
+         MIN(ocurrio_en) FILTER (WHERE actividad = 'pagado')  AS inicio,
+         MIN(ocurrio_en) FILTER (WHERE actividad = 'enviado') AS fin
+  FROM eventos
+  GROUP BY pedido_id
+),
+duracion AS (
+  SELECT EXTRACT(EPOCH FROM (fin - inicio)) / 60 AS minutos
+  FROM tramo
+  WHERE fin &gt;= inicio          -- descarta casos sin cierre o con datos cruzados
+)
+SELECT COUNT(*) AS casos,
+       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY minutos) AS p50_min,
+       PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY minutos) AS p90_min
+FROM duracion;</code></pre></div>
+
+<p>Tres cuidados al leer el resultado. La resta da tiempo de calendario, no horas hábiles: un pedido pagado el sábado en la noche infla el P90, así que filtra o convierte antes de comparar con tu mapa. Los casos sin evento final quedan fuera del cálculo: cuéntalos aparte, porque son los que no cierran. Y esto mide el tiempo entre dos eventos que el sistema registra; el tiempo de proceso y todo lo que pasa en WhatsApp o en una hoja no dejan marca, y hay que seguir estimándolos u observándolos.</p>
+
+<h3>Percentiles en vez de promedios</h3>
+
+<p>Con poco volumen, un solo caso raro mueve el promedio. Por eso conviene reportar percentiles (P50, P75, P90) y tratar la línea base como provisional hasta tener más casos, como recomienda <a href="https://oneuptime.com/blog/post/2026-08-12-baseline-before-changing-process/view" rel="noopener">OneUptime</a> en su guía sobre líneas base (según el extracto consultado). El P50 describe el caso típico; el P90, lo que vive uno de cada diez.</p>
+
+<h3>Declara la confianza de cada dato</h3>
+
+<p>Cada número de la línea base lleva dos anotaciones: de dónde salió y qué tan confiable es. La ficha de proceso del curso tiene un campo para eso («confianza del dato: alta o baja, y fuente»), siguiendo la práctica de la agencia <a href="https://www.lowcode.agency/blog/zapier-automation-audit" rel="noopener">LOW/CODE</a> de anotar un nivel de confianza por dato. En Circuito, el volumen de 1.200 pedidos sale de Shopify, que es la fuente de verdad de los pedidos: confianza alta. El 6 % de direcciones incompletas salió de contar una sola semana de la hoja: sirve para decidir dónde mirar, pero hay que volver a contarlo antes de prometer un ahorro.</p>
+
+
+<h2 id="process-mining-y-task-mining">Process mining y task mining</h2>
+
+<p>La minería de procesos (process mining) usa los registros de eventos de un sistema para mostrar el flujo real y sus variantes: una radiografía del proceso (<a href="https://learn.microsoft.com/en-us/power-automate/process-advisor-overview" rel="noopener">Microsoft</a>). La minería de tareas (task mining) registra lo que la gente hace en el escritorio entre un evento y otro: clics, copiar y pegar, tiempo en cada aplicación (<a href="https://www.celonis.com/insights/topics/what-is-task-mining" rel="noopener">Celonis</a>).</p>
+
+<p>El requisito mínimo es un registro con tres columnas: ID de caso, actividad y marca de tiempo. Según <a href="https://fluxicon.com/book/read/dataext/" rel="noopener">Fluxicon</a>, que desarrolla la herramienta de escritorio Disco, no hay un mínimo de datos, pero la muestra debe ser representativa. La elección del ID de caso define el alcance: no verás el mismo proceso si el caso es el pedido que si es el cliente.</p>
+
+<h3>Cuándo vale la pena</h3>
+
+<p>Como criterio del curso, deben cumplirse tres condiciones: el proceso vive en un sistema que deja registro (ERP, CRM, mesa de ayuda, tienda en línea), hay volumen suficiente para que las variantes importen y sospechas que el flujo real se desvía del que te contaron. En una pyme que opera por WhatsApp y Excel no hay registro que minar: primero entrevista y observación.</p>
+
+<p>Circuito está en un punto intermedio. Shopify registra cuándo se pagó y cuándo se marcó como enviado cada pedido, pero solo uno de los siete pasos de P1 se ejecuta en Shopify; los demás ocurren en el correo, una hoja, Wompi, Siigo, la web del agregador o un celular. La consulta de la sección anterior le alcanza para medir el tramo de pagado a enviado.</p>
+
+<p>El task mining tiene además dos costos propios: privacidad, porque graba lo que hace una persona en su pantalla, y mucho ruido en los datos. Como criterio del curso, úsalo con consentimiento y sobre una tarea acotada.</p>
+
+<h3>Entrada barata</h3>
+
+<p>Si quieres probar sin comprar una plataforma, hay dos caminos. Power Automate incluye minería de procesos y de tareas en la licencia Premium, con 50 MB de capacidad por licencia y una prueba de 90 días, <a href="https://learn.microsoft.com/en-us/power-automate/process-advisor-overview" rel="noopener">según la documentación de Microsoft</a> al 29 de noviembre de 2026; el precio por usuario no se verificó para este curso, así que confírmalo en el sitio oficial antes de recomendarlo. El otro es Disco, la opción de escritorio de Fluxicon, a la que le cargas un archivo con las tres columnas.</p>
+
+<h3>El mercado en 2026</h3>
+
+<p>La categoría cambió de nombre. Según el <a href="https://news.sap.com/2026/05/sap-signavio-gartner-magic-quadrant-process-intelligence-platforms/" rel="noopener">comunicado de SAP</a>, Gartner la llama desde mayo de 2026 «Process Intelligence Platforms» y reúne en ella minería de procesos y de tareas, modelado y descubrimiento de automatizaciones; en ese comunicado SAP Signavio se declara líder, y Celonis y Pega se presentan igual según los resúmenes consultados. Salesforce, por su parte, <a href="https://www.salesforce.com/news/stories/salesforce-signs-definitive-agreement-to-acquire-apromore/" rel="noopener">anunció la compra de Apromore</a>, cuyo cierre se reportó para noviembre de 2025.</p>
+
+<p>La lectura del curso: para tu tienda o para un cliente pequeño, la consulta de percentiles sobre una exportación cubre casi todo lo que pide el paso 4.</p>
+
+<h2 id="el-semaforo-de-datos">El semáforo de datos</h2>
+
+<p>Una automatización hereda la calidad de los datos que lee. Antes de priorizar, cada oportunidad recibe un color según el estado de los datos que necesitaría, con la escala de la agencia <a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc" rel="noopener">Digital Colliers</a>: verde, los datos están listos; amarillo, necesitan de 2 a 4 semanas de limpieza; rojo, faltan o no son confiables. La misma fuente da el ejemplo de por qué importa: un CRM con el 40 % de los contactos incompletos produce resultados en los que nadie puede confiar.</p>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Dato (caso Circuito)</th>
+      <th>Lo usaría</th>
+      <th>Color</th>
+      <th>Por qué</th>
+      <th>Qué sigue</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pedidos y su estado</td>
+      <td>Las oportunidades de P1</td>
+      <td>Verde</td>
+      <td>Shopify es la fuente de verdad y tiene API y webhooks</td>
+      <td>Se puede medir y construir sobre ellos</td>
+    </tr>
+    <tr>
+      <td>Existencias</td>
+      <td>La alerta de punto de reorden (P6)</td>
+      <td>Amarillo</td>
+      <td>El inventario de Shopify no coincide con la hoja «Inventario bodega»</td>
+      <td>Conciliar y decidir cuál de los dos manda antes de programar la alerta</td>
+    </tr>
+    <tr>
+      <td>Historial de conversaciones con clientes</td>
+      <td>Cualquier análisis de P2 y P3</td>
+      <td>Rojo</td>
+      <td>Las conversaciones viven en dos celulares y la app que usan no tiene API</td>
+      <td>No hay registro que leer; el volumen se estima contando a mano</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>El amarillo no descarta la oportunidad: le pone una tarea previa y un plazo. La alerta de reorden de Circuito es una regla sencilla, pero si se alimenta de un inventario que no coincide con la bodega avisará mal, y el equipo dejará de creerle. Por eso el piloto del paso 8 se elige entre las oportunidades con puntaje alto y datos en verde. La fila roja es una lectura de este módulo sobre el caso: confírmala con tu propio inventario de sistemas.</p>
+
+<h2 id="errores-frecuentes">Errores frecuentes</h2>
+
+<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla (desliza para ver más columnas)"><table>
+  <thead>
+    <tr>
+      <th>Error</th>
+      <th>Cómo evitarlo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Automatizar sin haber medido</td>
+      <td>Volumen, tiempo y error antes del primer cambio; la línea base va en la ficha de automatización</td>
+    </tr>
+    <tr>
+      <td>Contar solo el tiempo base</td>
+      <td>Horas AS-IS = tiempo base + retrabajo + revisión</td>
+    </tr>
+    <tr>
+      <td>Medir solo el trabajo y no la espera</td>
+      <td>Anota la espera antes de cada paso; si LT es mucho mayor que PT, el problema está en los traspasos</td>
+    </tr>
+    <tr>
+      <td>Decir «tiempo de ciclo» sin eventos</td>
+      <td>Escribe el evento de inicio y el de fin en la ficha</td>
+    </tr>
+    <tr>
+      <td>Creerle a una sola fuente</td>
+      <td>Triangula: lo que se dijo en el taller se contrasta con observación o con marcas de tiempo</td>
+    </tr>
+    <tr>
+      <td>Promediar pocos casos</td>
+      <td>Percentiles y línea base provisional</td>
+    </tr>
+    <tr>
+      <td>Presentar todos los números con la misma seguridad</td>
+      <td>Fuente y confianza al lado de cada dato</td>
+    </tr>
+    <tr>
+      <td>Priorizar sobre datos rotos</td>
+      <td>Semáforo de datos antes de la matriz</td>
+    </tr>
+    <tr>
+      <td>Usar la medición para evaluar personas</td>
+      <td>Di desde el inicio que se mide el proceso; si el equipo siente que lo cronometran, los números dejan de ser reales</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<aside class="adhesivo">
+  <p class="adhesivo-titulo">Entregable del paso 4</p>
+  <p>Una línea base por proceso y su semáforo de datos. La línea base trae la tabla de pasos con tiempo de proceso, espera y % completo y correcto; los totales (volumen, tiempo base, retrabajo, horas AS-IS, costo al mes y por caso, lead time, razón de actividad y %C&amp;A acumulado), y la fuente y la confianza de cada número. Está terminada cuando otra persona puede rehacer tus cuentas y llegar a los mismos resultados.</p>
+</aside>
+
+<section class="ejercicio">
+  <h3>Aplícalo: mide un proceso tuyo</h3>
+  <ol>
+    <li>Abre la ficha del proceso que mapeaste en el módulo 04 y anota el volumen mensual con su fuente (el sistema, no la memoria).</li>
+    <li>Por cada paso escribe tiempo de proceso, espera antes del paso y % completo y correcto. Estímalos con quien ejecuta el paso.</li>
+    <li>Calcula tiempo base al mes, retrabajo (casos con error × minutos de corrección), horas AS-IS, costo al mes y por caso, lead time, razón de actividad y %C&amp;A acumulado.</li>
+    <li>Contrasta al menos un número con una segunda fuente: una exportación con marcas de tiempo, el conteo de una semana o el cronometraje de una muestra de casos.</li>
+    <li>Anota la confianza de cada dato y el color del semáforo.</li>
+    <li>Escribe una frase por número: qué sugiere mirar.</li>
+  </ol>
+  <p>Hazlo en la <a href="herramienta-ficha.html">ficha de proceso</a>, que tiene los campos de métricas por paso.</p>
+  <details>
+    <summary>Comprueba tus fórmulas con Circuito</summary>
+    <p>Supón que el volumen de P1 sube a 1.500 pedidos al mes y lo demás no cambia (ejemplo ilustrativo). Tiempo base: 1.500 × 10,2 = 15.300 min = 255 h. Retrabajo: 45 facturas × 15 min = 11,25 h, más 90 direcciones × 6 min = 9 h. Horas AS-IS: 275,25 h, es decir, 5.505.000 COP al mes. El lead time, la razón de actividad y el %C&amp;A acumulado no cambian, porque son por pedido. Si tus fórmulas dan esos resultados, están bien armadas.</p>
+  </details>
+</section>
+
+<section class="quiz">
+  <h2 id="comprueba-lo-aprendido">Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Un proceso de devoluciones tiene 20 minutos de tiempo de proceso y un lead time de 2 días hábiles. El dueño pide «una herramienta para que el equipo trabaje más rápido». ¿Qué le respondes?</p>
+    <ul>
+      <li data-op="a">Que tiene razón: hay que bajar esos 20 minutos antes de mirar cualquier otra cosa.</li>
+      <li data-op="b">Que el trabajo es una parte mínima del tiempo: primero hay que buscar las colas en los traspasos.</li>
+      <li data-op="c">Que falta capacitar al equipo, porque 2 días indican que no dominan el proceso.</li>
+    </ul>
+    <p class="q-porque">Cuando el lead time es mucho mayor que el tiempo de proceso, el caso pasa casi todo el tiempo esperando, y las esperas suelen estar en los traspasos. Acelerar los 20 minutos apenas mueve los 2 días, y nada en los datos habla de falta de capacitación.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">Un proceso tiene tres pasos con 90 %, 90 % y 95 % de completo y correcto. ¿Qué proporción de casos lo cruza sin ningún tropiezo?</p>
+    <ul>
+      <li data-op="a">90 %, porque manda el peor paso.</li>
+      <li data-op="b">Cerca de 92 %, el promedio de los tres.</li>
+      <li data-op="c">Cerca de 77 %, el producto de los tres.</li>
+    </ul>
+    <p class="q-porque">El acumulado es el producto: 0,90 × 0,90 × 0,95 ≈ 0,77. Ni el peor paso ni el promedio describen lo que vive el caso, que tiene que pasar bien por los tres.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Vas a calcular cuánto cuesta hoy el P1 de Circuito para el caso de negocio. ¿Qué cifra de horas usas?</p>
+    <ul>
+      <li data-op="a">220,2 h al mes: tiempo base más retrabajo de facturas y de direcciones.</li>
+      <li data-op="b">204 h al mes: el tiempo de proceso por pedido multiplicado por el volumen.</li>
+      <li data-op="c">433 h al mes: el total del inventario de procesos.</li>
+    </ul>
+    <p class="q-porque">Las horas AS-IS suman tiempo base, retrabajo y revisión. Las 204 h dejan por fuera las 16,2 h de corregir facturas y gestionar direcciones; las 433 h son de los ocho procesos, no de P1.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Tienes las fechas de apertura y cierre de 40 casos de garantía. Uno tardó 9 días porque el proveedor no respondía. ¿Cómo reportas el tiempo?</p>
+    <ul>
+      <li data-op="a">Con el promedio de los 40, que es la cifra más fácil de explicar.</li>
+      <li data-op="b">Con P50 y P90, y marcando la línea base como provisional.</li>
+      <li data-op="c">Con el promedio de 39, después de borrar el caso de 9 días.</li>
+    </ul>
+    <p class="q-porque">Con poco volumen un caso raro distorsiona el promedio; los percentiles muestran el caso típico y la cola sin esconder nada. Borrar el caso largo elimina justo la excepción que hay que entender.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">Un cliente quiere una alerta automática de reabastecimiento. Al revisar, el inventario de la tienda en línea no coincide con la hoja que lleva la bodega. ¿Qué haces con la oportunidad?</p>
+    <ul>
+      <li data-op="a">La construyes con el inventario de la tienda, que es el sistema oficial.</li>
+      <li data-op="b">La descartas: sin datos perfectos no se automatiza.</li>
+      <li data-op="c">La marcas en amarillo, programas la limpieza y eliges para el piloto otra con datos en verde.</li>
+    </ul>
+    <p class="q-porque">Amarillo significa que los datos necesitan unas semanas de limpieza, no que la idea sea mala. Construir sobre un inventario que no coincide produce alertas falsas; descartar confunde amarillo con rojo.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2 id="fuentes-de-este-modulo">Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://www.theregister.com/2025/08/22/commonwealth_ban_chatbot_fail_rehiring/" rel="noopener">The Register, nota sobre el Commonwealth Bank y su bot de voz (2025)</a>: ejemplo de decisión sin línea base confiable (fuente de prensa).</li>
+    <li><a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/" rel="noopener">Thomson Reuters, hoja de ruta de implementación de IA en cinco fases</a>: criterios de éxito medidos contra la línea base.</li>
+    <li><a href="https://ciela.ai/blogs/what-to-ask-on-discovery-call-for-ai-automation" rel="noopener">Ciela, preguntas para una llamada de descubrimiento</a>: no conocer el volumen es un hallazgo.</li>
+    <li><a href="https://www.slideshare.net/KarenMartinGroup/value-stream-mapping-in-nonmanufacturing-environments" rel="noopener">Karen Martin Group, «Value stream mapping in non-manufacturing environments»</a> y <a href="https://www.slideshare.net/KarenMartinGroup/metricsbased-process-mapping-webinar-materials" rel="noopener">«Metrics-based process mapping»</a>: PT, LT, %C&amp;A y sus derivados (consultados por extracto).</li>
+    <li><a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm" rel="noopener">Red Hat, «Metrics-based process mapping»</a>: cómo leer la diferencia entre lead time y tiempo de proceso.</li>
+    <li><a href="https://www.servicenow.com/community/workflow-data-fabric-blog/opportunity-analysis-of-right-rpa-candidate/ba-p/2917698" rel="noopener">ServiceNow, análisis de oportunidad para candidatos a RPA</a>: volumen, tasa de excepción y cálculo de FTE.</li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cumulative-flow-cycle-lead-time-guidance" rel="noopener">Microsoft, guía de lead time y cycle time en Azure DevOps</a>: el tiempo de ciclo exige declarar inicio y fin (consultada por extracto).</li>
+    <li><a href="https://www.isixsigma.com/dictionary/value-added/" rel="noopener">iSixSigma, «Value added»</a>: eficiencia del ciclo.</li>
+    <li><a href="https://isixsigma.com/dictionary/rolled-throughput-yield-rty" rel="noopener">iSixSigma, «Rolled throughput yield»</a>: rendimiento acumulado y fábrica oculta (consultada por extracto).</li>
+    <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm" rel="noopener">UiPath Automation Hub, algoritmo de evaluación detallada</a>: horas AS-IS = tiempo base + retrabajo + revisión.</li>
+    <li><a href="https://en.wikipedia.org/wiki/Work_sampling" rel="noopener">Wikipedia, «Work sampling»</a>; <a href="https://www.isixsigma.com/business-process-management-bpm/preparing-measure-process-work-time-study/" rel="noopener">iSixSigma, estudio de tiempos</a>; <a href="https://sheffield.pressbooks.pub/workarounds/chapter/discovery/" rel="noopener">Universidad de Sheffield, descubrimiento de atajos</a>: técnicas de medición sin datos (consultadas por extracto).</li>
+    <li><a href="https://www.heflo.com/blog/elicitation-techniques" rel="noopener">Heflo, técnicas de levantamiento</a>: triangulación y ejemplo del supervisor.</li>
+    <li><a href="https://oneuptime.com/blog/post/2026-08-12-baseline-before-changing-process/view" rel="noopener">OneUptime, línea base antes de cambiar un proceso (2026)</a>: percentiles y línea base provisional (consultada por extracto).</li>
+    <li><a href="https://www.lowcode.agency/blog/zapier-automation-audit" rel="noopener">LOW/CODE Agency, auditoría de automatización</a>: nivel de confianza por dato.</li>
+    <li><a href="https://learn.microsoft.com/en-us/power-automate/process-advisor-overview" rel="noopener">Microsoft, minería de procesos y de tareas en Power Automate</a>: definición, licencia Premium y prueba.</li>
+    <li><a href="https://www.celonis.com/insights/topics/what-is-task-mining" rel="noopener">Celonis, «What is task mining»</a>: definición de minería de tareas.</li>
+    <li><a href="https://fluxicon.com/book/read/dataext/" rel="noopener">Fluxicon, guía de extracción de datos para Disco</a>: requisito mínimo del registro de eventos.</li>
+    <li><a href="https://news.sap.com/2026/05/sap-signavio-gartner-magic-quadrant-process-intelligence-platforms/" rel="noopener">SAP, comunicado sobre el cuadrante de Process Intelligence Platforms (2026)</a>: nombre de la categoría y posición declarada por el proveedor.</li>
+    <li><a href="https://www.salesforce.com/news/stories/salesforce-signs-definitive-agreement-to-acquire-apromore/" rel="noopener">Salesforce, acuerdo para adquirir Apromore</a>: movimiento del mercado.</li>
+    <li><a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc" rel="noopener">Digital Colliers, cómo hacer una auditoría de IA</a>: semáforo de datos y ejemplo del CRM incompleto.</li>
+  </ul>
+</section>
+    </div>
+    <nav class="en-pagina" aria-label="En esta página"><h2>En esta página</h2><ol><li><a href="#sin-linea-base-no-hay-caso-de-negocio">Sin línea base no hay caso de negocio</a></li><li><a href="#cuatro-numeros-por-paso">Cuatro números por paso</a></li><li><a href="#las-cuentas-del-p1-de-circuito">Las cuentas del P1 de Circuito</a></li><li><a href="#como-medir-cuando-no-hay-datos">Cómo medir cuando no hay datos</a></li><li><a href="#process-mining-y-task-mining">Process mining y task mining</a></li><li><a href="#el-semaforo-de-datos">El semáforo de datos</a></li><li><a href="#errores-frecuentes">Errores frecuentes</a></li><li><a href="#comprueba-lo-aprendido">Comprueba lo aprendido</a></li><li><a href="#fuentes-de-este-modulo">Fuentes de este módulo</a></li></ol></nav>
+  </div>
+  <footer class="cierre">
+    <button class="boton" type="button" id="marcar-hecho" aria-pressed="false">Marcar el módulo como completado</button>
+    <nav class="vecinos" aria-label="Módulo anterior y siguiente">
+      <a class="ant" href="modulo-04-mapear-notaciones.html"><small>Anterior</small>Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión</a>
+      <a class="sig" href="modulo-06-cuestionar.html"><small>Siguiente</small>Cuestionar: simplificar antes de automatizar</a>
+    </nav>
+  </footer>
+</article>
+  </main>
+</div>
+<footer class="pie"><p>Del mapa al piloto. Curso abierto: el contenido, las plantillas y la investigación están en <a href="https://github.com/ferbbo/curso-mapeo-procesos">el repositorio</a>. Precios y productos verificados al 29 de noviembre de 2026.</p></footer>
+<script type="application/json" id="datos-modulos">[{"num":"00","titulo":"Empieza aquí: el método en una página","href":"modulo-00-empieza-aqui.html"},{"num":"01","titulo":"Qué es un proceso y por qué fallan las automatizaciones","href":"modulo-01-fundamentos.html"},{"num":"02","titulo":"Encuadrar el trabajo e inventariar procesos y sistemas","href":"modulo-02-encuadrar-inventariar.html"},{"num":"03","titulo":"Descubrir el proceso real: entrevistas, talleres y observación","href":"modulo-03-descubrir-entrevistas.html"},{"num":"04","titulo":"Dibujar el proceso: SIPOC, carriles, BPMN y tablas de decisión","href":"modulo-04-mapear-notaciones.html"},{"num":"05","titulo":"Medir: la línea base","href":"modulo-05-medir.html"},{"num":"06","titulo":"Cuestionar: simplificar antes de automatizar","href":"modulo-06-cuestionar.html"},{"num":"07","titulo":"Clasificar: qué tipo de solución necesita cada paso","href":"modulo-07-clasificar.html"},{"num":"08","titulo":"Priorizar: matriz, caso de negocio y hoja de ruta","href":"modulo-08-priorizar.html"},{"num":"09","titulo":"Diseñar, pilotar y operar","href":"modulo-09-disenar-pilotar.html"},{"num":"10","titulo":"Tecnologías I: integración, workflows y pantalla","href":"modulo-10-tecnologias-integracion.html"},{"num":"11","titulo":"Tecnologías II: modelos, agentes y sus protocolos","href":"modulo-11-tecnologias-ia.html"},{"num":"12","titulo":"Caso integrador: Circuito de punta a punta","href":"modulo-12-caso-integrador.html"},{"num":"13","titulo":"Llevarlo a clientes: el diagnóstico como servicio","href":"modulo-13-diagnostico-clientes.html"}]</script>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/diagramas.js" defer></script>
+</body>
+</html>

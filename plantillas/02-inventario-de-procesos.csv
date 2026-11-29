@@ -1,0 +1,2 @@
+id,proceso,empieza_cuando,termina_cuando,dueno,cliente,volumen_mensual,sistemas,documentado,horas_mes,prioridad_mapeo
+(P1),(verbo + objeto),(evento que lo dispara),(resultado que significa terminado),(una persona con nombre),(quien recibe el resultado),(casos al mes),(sistemas que toca separados por punto y coma),(si o no),(volumen x minutos por caso / 60),(alta media o baja)
