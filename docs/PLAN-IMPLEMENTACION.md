@@ -92,7 +92,7 @@ Decisiones:
 | 4 | Herramientas interactivas | Hecho |
 | 5 | Plantillas, prompts, glosario y fuentes | Hecho |
 | 6 | Validación: generador en modo estricto y revisión en navegador | Hecho |
-| 7 | Publicación en GitHub Pages | Ver el README |
+| 7 | Publicación en GitHub Pages (rama `gh-pages`, flujo `publicar.yml`) | Hecho |
 
 ## 7. Verificación
 

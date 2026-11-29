@@ -60,7 +60,7 @@ Para escribir o corregir un módulo, lee primero [`docs/GUIA-DE-CONTENIDO.md`](d
 
 Cada push a `main` ejecuta [`.github/workflows/publicar.yml`](.github/workflows/publicar.yml), que genera el sitio y lo sube a la rama `gh-pages`.
 
-La primera vez hay que activar Pages una sola vez: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `gh-pages` / `(root)` → Save**.
+GitHub Pages sirve esa rama (**Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)`**). Si el sitio deja de actualizarse, revisa ahí que la fuente siga siendo esa rama.
 
 ## Vigencia
 
