@@ -14,14 +14,18 @@ Sirve para dejar por escrito qué resultado busca el negocio, qué queda fuera d
 
 (Una o dos frases con el resultado que se busca, en palabras del patrocinador. Un resultado, no una herramienta: «despachar el mismo día», no «instalar un bot».)
 
-## Definición de éxito
+## Éxito del diagnóstico
 
-| Métrica | Unidad | Línea base | Meta | Fecha |
+(Qué se entrega y cuándo: cuántas oportunidades priorizadas con caso de negocio, lista de «no hacer» y piloto propuesto.)
+
+## Éxito del negocio
+
+| Indicador | Unidad | Línea base | Meta | Fecha |
 |---|---|---|---|---|
 | (qué se va a medir) | (horas al mes, minutos, %) | (se completa al cerrar el paso 4) | (se completa al cerrar el paso 4) | (dd/mm/aaaa) |
 |  |  |  |  |  |
 
-<!-- El día 1 basta con la métrica y la unidad. La línea base y la meta se llenan cuando exista la medición. -->
+<!-- El día 1 basta con el indicador y la unidad. La línea base y la meta se llenan cuando exista la medición. -->
 
 ## Alcance
 
@@ -31,7 +35,7 @@ Sirve para dejar por escrito qué resultado busca el negocio, qué queda fuera d
 
 ## Exclusiones
 
-(Lo que explícitamente no se revisa. Incluye siempre: «no se evalúa el desempeño de las personas».)
+(Lo que explícitamente no se revisa: áreas, sedes, productos, sistemas. Agrega siempre: «el diagnóstico no compromete a construir todo lo que encuentre».)
 
 -
 -
@@ -45,7 +49,7 @@ Sirve para dejar por escrito qué resultado busca el negocio, qué queda fuera d
 - **Horarios y disponibilidad:** (temporadas o franjas en las que no se puede interrumpir la operación)
 - **Presupuesto o plazo:** (si existe un tope)
 
-## Punto de partida
+## Madurez y punto de partida
 
 - **Cómo se trabaja hoy:** (papel y memoria / hojas de cálculo y mensajería / aplicaciones en la nube sin conectar / sistemas integrados / muchas automatizaciones en marcha)
 - **Qué se intentó antes y qué pasó:** (herramientas compradas, automatizaciones abandonadas)
@@ -55,7 +59,14 @@ Sirve para dejar por escrito qué resultado busca el negocio, qué queda fuera d
 
 - **Quién lo comunica:** (el patrocinador, no el analista)
 - **Cuándo:** (antes de la primera entrevista)
-- **Texto acordado:** (para qué es el diagnóstico; que se evalúa el proceso y no a las personas; qué pasará con lo que cada quien cuente)
+- **Texto acordado:** (para qué es el diagnóstico y qué pasará con lo que cada quien cuente)
+
+## Compromisos con el equipo
+
+- [ ] Se evalúa el proceso, no a las personas
+- [ ] Cada entrevistado revisa su mapa antes que el patrocinador
+- [ ] El patrocinador comunica antes del piloto a qué se dedicará el tiempo liberado
+- (otros compromisos)
 
 ## Plan de entrevistas
 

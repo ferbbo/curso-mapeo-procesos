@@ -152,7 +152,7 @@ const plantillas = existsSync(join(RAIZ, 'plantillas')) ? readdirSync(join(RAIZ,
 datos.plantillas = plantillas.map((f) => {
   const texto = readFileSync(join(RAIZ, 'plantillas', f), 'utf8');
   const titulo = f.endsWith('.md') ? (texto.match(/^#\s+(.+)$/m) || [])[1] : null;
-  const nombre = f.replace(/^\d+-/, '').replace(/\.(md|csv)$/, '').replace(/-/g, ' ');
+  const nombre = f.replace(/^\d+-/, '').replace(/\.(md|csv)$/, '').replace(/-/g, ' ').replace(/\blinea\b/, 'línea');
   return { archivo: f, titulo: titulo || nombre.charAt(0).toUpperCase() + nombre.slice(1), tipo: f.split('.').pop() };
 });
 datos.modulos = modulos.map((m) => ({ num: m.num, titulo: m.meta.titulo, href: m.salida }));

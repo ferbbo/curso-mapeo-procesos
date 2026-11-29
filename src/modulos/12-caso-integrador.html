@@ -45,7 +45,7 @@
   </tbody>
 </table>
 
-<p>El éxito del negocio se escribe en dos momentos. El día 1 nadie sabe cuántas horas consume cada proceso, así que el acta fija los indicadores y sus unidades; las metas reciben cifra cuando existe la línea base. Las de Circuito son metas, no pronósticos: se comprueban volviendo a medir.</p>
+<p>El éxito del negocio se escribe en dos momentos. El día 1 nadie sabe cuántas horas consume cada proceso, así que el acta fija los indicadores y sus unidades; las metas reciben cifra cuando existe la línea base.</p>
 
 <p>Las restricciones de datos se escriben antes de pedir accesos, no después. Circuito guarda datos personales de sus clientes, y la <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981">Ley 1581 de 2012</a> fija principios de finalidad, seguridad y confidencialidad y regula la transferencia de datos a otros países. Para los pasos que usen IA, la <a href="https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf">Circular Externa 002 de 2024 de la SIC</a> pide privacidad desde el diseño.</p>
 
@@ -214,9 +214,11 @@ flowchart TD
   <li><strong>% completo y correcto acumulado:</strong> 0,97 × 0,99 × 0,97 × 0,98 × 0,94 × 0,99 × 0,98 ≈ 83 %. Uno de cada seis pedidos sufre algún tropiezo.</li>
 </ul>
 
-<p>La tabla se lee con dos preguntas. La primera es dónde se va el tiempo del cliente: 240 de los 446 minutos de espera, el 54 %, están antes de la factura, porque Sofía trabaja en la tarde y los pedidos de la mañana hacen cola. Cuando el lead time es mucho mayor que el tiempo de proceso hay colas, casi siempre en los traspasos, y así lo lee la <a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm">guía de Red Hat sobre mapas con métricas</a>. La segunda pregunta es dónde se pierde la calidad: el paso 5 tiene el peor porcentaje (94 %) por la dirección incompleta; sin ese paso, el acumulado sería del 89 % y no del 83 %.</p>
+<p>La tabla se lee con tres preguntas. La primera es dónde se va el tiempo del cliente: 240 de los 446 minutos de espera, el 54 %, están antes de la factura, porque Sofía trabaja en la tarde y los pedidos de la mañana hacen cola. Un lead time mucho mayor que el tiempo de proceso indica colas, casi siempre en los traspasos, según la <a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm">guía de Red Hat sobre mapas con métricas</a>.</p>
 
-<p>La tercera lectura es la del dinero: la factura (69 h) y la guía con su registro (77,2 h) suman dos tercios de las horas de P1. El método está en el <a href="modulo-05-medir.html">módulo 5</a>.</p>
+<p>La segunda es dónde se pierde la calidad: el paso 5 tiene el peor porcentaje (94 %) por la dirección incompleta; sin ese paso, el acumulado sería del 89 % y no del 83 %.</p>
+
+<p>La tercera es dónde está el dinero: la factura (69 h) y la guía con su registro (77,2 h) suman dos tercios de las horas de P1 (<a href="modulo-05-medir.html">módulo 5</a>).</p>
 
 <h3>Paso 4: semáforo de datos</h3>
 
@@ -243,7 +245,7 @@ flowchart TD
 
 <h2>Fase decidir: cuestionar y clasificar (pasos 5 y 6)</h2>
 
-<p>Antes de elegir tecnología se decide qué pasos merecen seguir existiendo. Si Circuito hubiera automatizado el AS-IS tal como está, hoy tendría un robot copiando pedidos a una hoja que no hace falta. La automatización va al final porque, una vez hecha la inversión, es muy difícil volver a eliminar o simplificar, como advierte <a href="https://blog.gembaacademy.com/?p=22165">Gemba Academy</a> al explicar ECRS. El método está en el <a href="modulo-06-cuestionar.html">módulo 6</a>.</p>
+<p>Antes de elegir tecnología se decide qué pasos merecen seguir existiendo. Automatizar el AS-IS tal como está habría dejado un robot copiando pedidos a una hoja que sobra. La automatización va al final porque, una vez hecha la inversión, es muy difícil volver a eliminar o simplificar, como advierte <a href="https://blog.gembaacademy.com/?p=22165">Gemba Academy</a> al explicar ECRS. El método está en el <a href="modulo-06-cuestionar.html">módulo 6</a>.</p>
 
 <h3>Paso 5: análisis de valor y ECRS</h3>
 
@@ -305,7 +307,9 @@ flowchart LR
   </tbody>
 </table>
 
-<p>El resultado sorprende a quien esperaba un proyecto de IA: de once oportunidades, siete se resuelven sin ningún modelo y las cuatro que concentran las horas de P1 están entre los peldaños 1 y 4. Sobre O4, ten presente el modelo de cobro: al 29 de noviembre de 2026, la <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">documentación de precios de WhatsApp Business Platform</a> indica que se cobra por mensaje entregado según categoría y país, de modo que 1.200 avisos al mes son un costo recurrente que el correo no tiene.</p>
+<p>El resultado sorprende a quien esperaba un proyecto de IA: de once oportunidades, siete se resuelven sin ningún modelo y las cuatro que concentran las horas de P1 están entre los peldaños 1 y 4.</p>
+
+<p>Sobre O4 pesa el modelo de cobro: al 29 de noviembre de 2026, la <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">documentación de precios de WhatsApp Business Platform</a> indica que se cobra por mensaje entregado según categoría y país, de modo que 1.200 avisos al mes son un costo recurrente que el correo no tiene.</p>
 
 <h2>Fase decidir: priorizar (paso 7)</h2>
 
@@ -334,13 +338,13 @@ flowchart LR
 
 <p>La confianza del dato y el semáforo no entran al producto: son filtros. Un semáforo en rojo saca a la oportunidad del orden, y por eso O10 no compite aunque tenga 110 horas en juego y el valor más alto. Una confianza baja significa medir antes de decidir: es el caso de O5, cuyo volumen se estimó contando a mano. Un amarillo entra con la limpieza por delante, como O11.</p>
 
-<p>La matriz de dos por dos resume el resultado. El eje vertical es el valor; el horizontal es la facilidad, que promedia factibilidad, riesgo y adopción; el corte está en 3. En «Hacer ahora» quedan O2, O3, O4 y O1: las cuatro oportunidades de P1 y la lista corta del diagnóstico. En «Relleno» quedan O8, O7, O9, O11 y O6, que se hacen cuando sobra capacidad o cuestan casi nada. O5 cae en «Planear»: vale la pena, pero antes hay que pasar WhatsApp a la Cloud API y medir cuántas consultas quedan con O4 funcionando.</p>
+<p>La matriz de dos por dos resume el resultado. El eje vertical es el valor; el horizontal es la facilidad, que promedia factibilidad, riesgo y adopción; el corte está en 3. En «Hacer ahora» quedan O2, O3, O4 y O1: las cuatro oportunidades de P1 y la lista corta del diagnóstico. En «Relleno» quedan O8, O7, O9, O11 y O6. O5 cae en «Planear»: vale la pena, pero antes hay que pasar WhatsApp a la Cloud API y medir cuántas consultas quedan con O4 funcionando.</p>
 
 <p>Dentro de «Hacer ahora», O3 (240) y O1 (225) quedan casi empatadas, y ese orden lo deciden las dependencias, no un decimal. Para el primer despliegue manda el riesgo: se elige entre las oportunidades con riesgo 4 o 5, lo que deja a O2 y a O4 por delante. O1 tiene riesgo 3 porque su error se puede corregir, pero llega al cliente y a contabilidad. Una cuenta de control: las once oportunidades tocan 429 de las 433 horas del inventario; solo queda fuera la verificación de pagos.</p>
 
 <h3>Caso de negocio de las tres principales</h3>
 
-<p>El caso de negocio se escribe para O1, O2 y O3, que concentran 186 de las 220 horas de P1; O4 se configura en media jornada y no lo necesita. El beneficio no asume que se automatiza el 100 %. Sigue la lógica del <a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm">algoritmo de evaluación de UiPath</a>: tiempo AS-IS (base más retrabajo) por el porcentaje automatizable, y de ahí al dinero con el costo por hora. Los porcentajes y los costos de construcción y operación son <strong>supuestos ilustrativos del caso</strong>: en un diagnóstico real se reemplazan por una cotización o por tu propia estimación de días.</p>
+<p>El caso de negocio se escribe para O1, O2 y O3, que concentran 186 de las 220 horas de P1; O4 se configura en media jornada y no lo necesita. El beneficio no asume que se automatiza el 100 %. Sigue la lógica del <a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm">algoritmo de evaluación de UiPath</a>: tiempo AS-IS (base más retrabajo) por el porcentaje automatizable, y de ahí al dinero con el costo por hora. Los porcentajes y los costos de construcción y operación son <strong>supuestos ilustrativos del caso</strong>: en un diagnóstico real se reemplazan por una cotización.</p>
 
 <table>
   <thead>
@@ -465,7 +469,7 @@ flowchart TD
 
 <h3>Arquitectura para quien programa</h3>
 
-<p>La arquitectura mínima tiene cuatro piezas: eventos de entrada, una cola, un servicio y una cola de revisión para personas. Según el informe de tecnologías del curso, <a href="https://www.shopify.dev/docs/agents">Shopify</a> ofrece API y webhooks, <a href="https://docs.wompi.co/en/docs/colombia/eventos/">Wompi</a> emite eventos por webhook y hay agregadores de envíos con API pública para generar guías, como <a href="https://docs.envia.com/docs/supported-carriers">Envia.com</a>. Los conceptos están en el <a href="modulo-10-tecnologias-integracion.html">módulo 10</a>.</p>
+<p>La arquitectura mínima tiene cuatro piezas: eventos de entrada, una cola, un servicio y una cola de revisión para personas. Según la documentación de cada proveedor, que hay que confirmar antes de construir, <a href="https://www.shopify.dev/docs/agents">Shopify</a> ofrece API y webhooks, <a href="https://docs.wompi.co/en/docs/colombia/eventos/">Wompi</a> emite eventos por webhook y hay agregadores de envíos con API pública para generar guías, como <a href="https://docs.envia.com/docs/supported-carriers">Envia.com</a>. Los conceptos están en el <a href="modulo-10-tecnologias-integracion.html">módulo 10</a>.</p>
 
 <figure>
   <pre class="mermaid">
@@ -496,7 +500,7 @@ sequenceDiagram
 
 <aside class="aviso aviso-cuidado">
   <p class="aviso-titulo">Verifica la API de Siigo antes de prometer fechas</p>
-  <p>La <a href="https://siigoapi.docs.apiary.io/">documentación pública de la API de Siigo</a> describe operaciones de ventas, clientes y productos, pero su disponibilidad depende del plan de Siigo Nube contratado y el informe del curso no pudo confirmar si emite webhooks. Antes de construir, confirma con Siigo el plan, los límites de tasa y si hay entorno de pruebas. Si la API no está disponible, O1 cambia de peldaño y de costo.</p>
+  <p>La <a href="https://siigoapi.docs.apiary.io/">documentación pública de la API de Siigo</a> describe operaciones de ventas, clientes y productos, pero su disponibilidad depende del plan de Siigo Nube contratado y la investigación del curso no pudo confirmar si emite webhooks. Antes de construir, confirma con Siigo el plan, los límites de tasa y si hay entorno de pruebas. Si la API no está disponible, O1 cambia de peldaño y de costo.</p>
 </aside>
 
 <p>Tres decisiones de diseño evitan los fallos caros. La primera es la idempotencia: los webhooks pueden llegar repetidos, y procesar dos veces el mismo pedido no puede producir dos facturas. La segunda es separar excepciones de negocio y técnicas: un producto sin equivalencia no se arregla reintentando, va a una persona; una API caída sí se reintenta. La tercera es una alerta que no dependa del servicio: un control diario que compare pedidos pagados contra facturas creadas más casos en revisión y avise a Andrés si no cuadra.</p>
@@ -528,7 +532,7 @@ async function procesarPedidoPagado(evento) {
 
 <h3>Plan de piloto</h3>
 
-<p>En modo sombra la automatización procesa pedidos reales y solo registra lo que habría hecho, mientras el proceso humano conserva el control. La regla, tomada de la <a href="https://hackernoon.com/how-to-shadow-test-an-ai-agent-without-letting-it-act-twice">guía de pruebas en sombra de HackerNoon</a>, es duplicar la observación y la decisión, nunca la autoridad ni los efectos: durante esa semana el servicio no tiene credenciales de escritura en Siigo y tiene su propio interruptor de apagado.</p>
+<p>En modo sombra la automatización procesa pedidos reales y solo registra lo que habría hecho, mientras el proceso humano conserva el control. La regla, tomada de la <a href="https://hackernoon.com/how-to-shadow-test-an-ai-agent-without-letting-it-act-twice">guía de pruebas en sombra de HackerNoon</a>, es duplicar la observación y la decisión, nunca la autoridad ni los efectos: durante la sombra el servicio no tiene credenciales de escritura en Siigo y tiene su propio interruptor de apagado.</p>
 
 <table>
   <thead>
@@ -547,15 +551,17 @@ async function procesarPedidoPagado(evento) {
   </tbody>
 </table>
 
-<p>Los criterios se firman antes de construir y son del caso: la fuente advierte que los umbrales se fijan según el riesgo y la línea base, no se copian. La sombra pone a prueba dos números. Si el 3 % de error de digitación es correcto, unas 8 de las 275 facturas de Sofía tendrán una diferencia que no es culpa del flujo; si no aparece ninguna, hay que volver a mirar de dónde salió ese 3 %. Y la parte de pedidos que iría a la cola dice si el 90 % automatizable del caso de negocio se sostiene.</p>
+<p>Los criterios se firman antes de construir y se fijan según el riesgo y la línea base, como advierte la misma fuente. La sombra pone a prueba dos números. Si el 3 % de error de digitación es correcto, unas 8 de las 275 facturas de Sofía tendrán una diferencia que no es culpa del flujo; si no aparece ninguna, hay que volver a mirar de dónde salió ese 3 %. Y la parte de pedidos que iría a la cola dice si se sostiene el 90 % automatizable del caso de negocio.</p>
 
-<p>El equipo del piloto incluye a quien duda. A Sofía es a quien más le cambia el trabajo, y por eso participa desde el diseño: define las equivalencias y clasifica las diferencias de la sombra. <a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters</a> recomienda sumar entusiastas y escépticos, y medir también la confianza en el resultado. Para la operación posterior hacen falta un flujo de error que avise cuando otro falla, como describe la <a href="https://docs.n8n.io/flow-logic/error-handling/">documentación de n8n</a>, y una revisión de las automatizaciones cada tres a seis meses, como propone <a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency</a>.</p>
+<p>El equipo del piloto incluye a quien duda. A Sofía es a quien más le cambia el trabajo, y por eso participa desde el diseño: define las equivalencias y clasifica las diferencias de la sombra. <a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters</a> recomienda sumar entusiastas y escépticos, y medir también la confianza en el resultado.</p>
+
+<p>Para la operación posterior hacen falta un flujo de error que avise cuando otro falla, como describe la <a href="https://docs.n8n.io/flow-logic/error-handling/">documentación de n8n</a>, y una revisión de las automatizaciones cada tres a seis meses, como propone <a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency</a>.</p>
 
 <h3>Qué pasa con el tiempo liberado</h3>
 
 <p>Las horas liberadas no se vuelven beneficio solas. <a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">EY</a> advierte que, sin reorganización, las personas liberadas derivan hacia otras tareas y el ahorro no aparece. Por eso la decisión se toma antes de construir y la toma Laura, no quien analiza.</p>
 
-<p>La propuesta que el informe le llevó a Laura fue esta. Sofía recupera unas 62 horas al mes: cierra la conciliación el mismo lunes, atiende la cola de revisión y asume la cartera. Andrés recupera cerca de 100 cuando O2 y O3 estén completas: opera las automatizaciones como dueño y dedica el resto a reabastecimiento y proveedores. Camila recupera 27, que van a preventa, el proceso donde se vende. No son promesas del diagnóstico: son decisiones de la patrocinadora, que las comunica antes del piloto, como quedó en el acta.</p>
+<p>La propuesta que el informe le llevó a Laura fue esta. Sofía recupera unas 62 horas al mes: cierra la conciliación el mismo lunes, atiende la cola de revisión y asume la cartera. Andrés recupera cerca de 100 cuando O2 y O3 estén completas: opera las automatizaciones y dedica el resto a reabastecimiento. Camila recupera 27, que van a preventa, el proceso donde se vende. No son promesas del diagnóstico: decide la patrocinadora y lo comunica antes del piloto, como quedó en el acta.</p>
 
 <h2>Resultado esperado: la proyección de P1</h2>
 
@@ -579,7 +585,7 @@ async function procesarPedidoPagado(evento) {
   </tbody>
 </table>
 
-<p>La proyección se lee con tres cautelas. Las horas bajan de 220,2 a unas 25,5 (de 11 a 1,3 minutos administrativos por pedido), y el costo mensual, sumando la operación, de 4.404.000 a 1.009.600 COP: una diferencia de 3.394.400 COP al mes que solo existe si el tiempo liberado se reasigna. El lead time proyectado depende de un supuesto débil, que la cola de bodega siga en una hora; al desaparecer la espera de la factura, la restricción pasa a ser el alistamiento y habrá que medirla de nuevo. Y el porcentaje completo y correcto no se proyecta: se mide.</p>
+<p>La proyección se lee con tres cautelas. Las horas bajan de 220,2 a unas 25,5 (de 11 a 1,3 minutos administrativos por pedido), y el costo mensual, sumando la operación, de 4.404.000 a 1.009.600 COP: una diferencia de 3.394.400 COP al mes que solo existe si el tiempo liberado se reasigna. El lead time depende de un supuesto débil, que la cola de bodega siga en una hora: al desaparecer la espera de la factura, la restricción pasa al alistamiento y hay que medirla de nuevo. Y el porcentaje completo y correcto no se proyecta: se mide.</p>
 
 <h2>Cómo trasladar el caso a tu tienda o a un cliente</h2>
 
@@ -612,7 +618,7 @@ async function procesarPedidoPagado(evento) {
   <h3>Aplícalo: recorre los ocho pasos con un proceso tuyo</h3>
   <ol>
     <li>Escribe el acta en media página: resultado que buscas, qué queda fuera, qué datos no pueden salir y con quién vas a hablar.</li>
-    <li>Lista tus procesos con la fórmula «empieza cuando… termina cuando…» y elige el que más horas consume y deja registro en un sistema.</li>
+    <li>Lista tus procesos con la fórmula «empieza cuando… termina cuando…» y elige el que produce el resultado que buscas, consume más horas y deja registro en un sistema.</li>
     <li>Observa cinco casos reales y llena la <a href="herramienta-ficha.html">ficha de proceso</a>: pasos, rol, sistema, tiempo de proceso, espera y porcentaje completo y correcto. La herramienta calcula el lead time, la razón de actividad y el acumulado, y dibuja el mapa.</li>
     <li>Marca cada paso como eliminar, combinar, reordenar, simplificar o conservar. Anota los olores.</li>
     <li>Pasa los pasos que sobrevivan por el <a href="herramienta-escalera.html">asistente de la escalera</a> y escribe, para cada uno, por qué no sirve un peldaño más simple.</li>
@@ -692,7 +698,7 @@ async function procesarPedidoPagado(evento) {
     <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Meta, precios de WhatsApp Business Platform</a>: modelo de cobro por mensaje entregado, consultado al 29 de noviembre de 2026.</li>
     <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm">UiPath, algoritmo de evaluación detallada de Automation Hub</a>: beneficio como potencial de automatización por tiempo AS-IS con retrabajo.</li>
     <li><a href="https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot">McCarthy Tétrault, reseña de <em>Moffatt v. Air Canada</em> (2024)</a>: responsabilidad de la empresa por lo que dice su chatbot.</li>
-    <li><a href="https://www.shopify.dev/docs/agents">Shopify, documentación para desarrolladores</a>, <a href="https://docs.wompi.co/en/docs/colombia/eventos/">Wompi, eventos</a>, <a href="https://siigoapi.docs.apiary.io/">Siigo, documentación de la API</a> y <a href="https://docs.envia.com/docs/supported-carriers">Envia.com, documentación de la API</a>: vías de acceso de los sistemas del caso, según el informe de tecnologías del curso; hay que confirmarlas con cada proveedor.</li>
+    <li><a href="https://www.shopify.dev/docs/agents">Shopify, documentación para desarrolladores</a>, <a href="https://docs.wompi.co/en/docs/colombia/eventos/">Wompi, eventos</a>, <a href="https://siigoapi.docs.apiary.io/">Siigo, documentación de la API</a> y <a href="https://docs.envia.com/docs/supported-carriers">Envia.com, documentación de la API</a>: vías de acceso de los sistemas del caso, tomadas de fuentes secundarias en la investigación del curso; hay que confirmarlas con cada proveedor.</li>
     <li><a href="https://hackernoon.com/how-to-shadow-test-an-ai-agent-without-letting-it-act-twice">HackerNoon, «How to shadow test an AI agent without letting it act twice»</a>: modo sombra y despliegue gradual.</li>
     <li><a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters, «The 5-phase AI implementation roadmap»</a>: criterios de éxito del piloto y equipo con escépticos.</li>
     <li><a href="https://docs.n8n.io/flow-logic/error-handling/">n8n, manejo de errores</a>: flujo de error que avisa cuando otro falla.</li>

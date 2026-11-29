@@ -1,0 +1,482 @@
+[
+  {
+    "termino": "A2A",
+    "en": "Agent2Agent",
+    "definicion": "Protocolo abierto para que agentes de distintos proveedores se comuniquen entre sí. Complementa a MCP, que conecta un agente con herramientas y datos.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Acta de alcance",
+    "en": "scope charter",
+    "definicion": "Documento de una página que fija el patrocinador, el objetivo del negocio, cómo se sabrá que se logró, las exclusiones y las restricciones. Es el entregable del paso 1 y se firma antes de la primera entrevista.",
+    "modulo": "02"
+  },
+  {
+    "termino": "Agencia excesiva",
+    "en": "excessive agency",
+    "definicion": "Riesgo de darle a un sistema con IA más funciones, permisos o autonomía de los que la tarea necesita. Se controla con mínimo privilegio y aplicando la autorización en el sistema de destino, no en el modelo.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Agent Skills",
+    "en": "",
+    "definicion": "Carpetas con un archivo SKILL.md e instrucciones o scripts que un agente carga solo cuando los necesita. Son el equivalente de un procedimiento escrito, pero para el agente.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Agente",
+    "en": "AI agent",
+    "definicion": "Sistema en el que un modelo de lenguaje decide en un bucle qué herramienta usar hasta terminar la tarea. Conviene cuando los pasos no se pueden escribir de antemano; si son fijos, basta un workflow con un paso de IA.",
+    "modulo": "11"
+  },
+  {
+    "termino": "API",
+    "en": "application programming interface",
+    "definicion": "Puerta documentada por la que un programa pide o envía datos a otro sistema sin pasar por la pantalla. Antes de diseñar una integración se verifica qué plan del proveedor la habilita.",
+    "modulo": "10"
+  },
+  {
+    "termino": "AS-IS",
+    "en": "estado actual",
+    "definicion": "El proceso tal como ocurre hoy, con sus atajos, esperas y pasos repetidos. Se mapea primero; las ideas de mejora se anotan aparte.",
+    "modulo": "03"
+  },
+  {
+    "termino": "BPMN",
+    "en": "Business Process Model and Notation",
+    "definicion": "Notación estándar para dibujar la lógica exacta de un proceso: eventos, tareas, compuertas y mensajes. Úsala cuando el mapa va a alimentar una automatización, no en un taller con gente que no la conoce.",
+    "modulo": "04"
+  },
+  {
+    "termino": "Canario",
+    "en": "canary release",
+    "definicion": "Etapa del despliegue en la que la automatización actúa con efectos reales sobre una porción acotada de los casos, con la reversión ya probada, mientras el resto sigue manual.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Carriles",
+    "en": "swimlanes",
+    "definicion": "Diagrama que ubica cada paso en la franja del rol que lo ejecuta. Deja ver los traspasos entre roles, que es donde suelen estar las esperas.",
+    "modulo": "04"
+  },
+  {
+    "termino": "Caso de negocio",
+    "en": "business case",
+    "definicion": "Página que le dice al patrocinador cuánto se gana, cuánto cuesta construir y operar, en cuánto se recupera y con qué supuestos. Se escribe antes del piloto, para las tres a cinco prioridades.",
+    "modulo": "08"
+  },
+  {
+    "termino": "Centro de excelencia",
+    "en": "CoE",
+    "definicion": "Equipo que define estándares, plantillas y gobierno para las automatizaciones de una empresa. Lo lidera el negocio, con tecnología, seguridad y riesgo como socios.",
+    "modulo": "13"
+  },
+  {
+    "termino": "Cola de revisión",
+    "en": "review queue",
+    "definicion": "Lugar con estados, dueño y plazo a donde la automatización envía los casos que no pudo resolver. Cada caso llega con lo que pasó y lo que hay que corregir, y al resolverse vuelve al flujo.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Compuerta AND",
+    "en": "parallel gateway",
+    "definicion": "Rombo de BPMN que abre o cierra rutas que ocurren en paralelo: todas se ejecutan.",
+    "modulo": "04"
+  },
+  {
+    "termino": "Compuerta XOR",
+    "en": "exclusive gateway",
+    "definicion": "Rombo de BPMN que elige una sola ruta según una condición. Cada salida lleva escrita su condición.",
+    "modulo": "04"
+  },
+  {
+    "termino": "Desperdicios",
+    "en": "wastes (DOWNTIME)",
+    "definicion": "Ocho formas de trabajo que no agrega valor: defectos, sobreproducción, esperas, talento no utilizado, transporte, inventario, movimiento y sobreprocesamiento. En oficina se ven como errores de digitación, reenvíos y reportes que nadie usa.",
+    "modulo": "06"
+  },
+  {
+    "termino": "Deuda de automatización",
+    "en": "automation debt",
+    "definicion": "Automatizaciones que quedan sin dueño, sin documentación o sin monitoreo. Se evita con un inventario de automatizaciones que tenga dueño y fecha de revisión.",
+    "modulo": "09"
+  },
+  {
+    "termino": "DMN",
+    "en": "Decision Model and Notation",
+    "definicion": "Notación para escribir las reglas de una decisión como filas de una tabla. Úsala cuando un rombo del mapa acumula más de dos o tres condiciones.",
+    "modulo": "04"
+  },
+  {
+    "termino": "Dueño del proceso",
+    "en": "process owner",
+    "definicion": "Persona con nombre que responde por el resultado del proceso, aprueba su documentación y decide sobre sus cambios. Un paso «del equipo» no tiene dueño.",
+    "modulo": "02"
+  },
+  {
+    "termino": "ECRS",
+    "en": "eliminate, combine, rearrange, simplify",
+    "definicion": "Cuatro preguntas que se le hacen a cada paso antes de automatizarlo: eliminar, combinar, reordenar, simplificar. La automatización va al final porque, una vez hecha la inversión, es difícil volver a simplificar.",
+    "modulo": "06"
+  },
+  {
+    "termino": "Escalera de soluciones",
+    "en": "",
+    "definicion": "Los ocho tipos de solución del curso, de menor a mayor complejidad: desde eliminar el paso hasta software a medida. Se sube un peldaño solo cuando el anterior no alcanza.",
+    "modulo": "07"
+  },
+  {
+    "termino": "Eval",
+    "en": "evaluation",
+    "definicion": "Caso de prueba para un paso de IA: una entrada más una lógica de calificación, que puede ser código, otro modelo o una persona. El conjunto se corre en cada cambio, antes de subir la autonomía.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Ficha de automatización",
+    "en": "",
+    "definicion": "Documento de una página que describe una automatización antes de construirla: disparador, reglas, excepciones, intervención humana, límites, métrica de éxito y operación. Es el entregable central del paso 8.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Ficha de proceso",
+    "en": "",
+    "definicion": "Documento que reúne el alcance, los pasos con rol y sistema, las decisiones, las excepciones y las métricas de un proceso tal como ocurre hoy. Es el entregable del paso 3, junto con el mapa AS-IS.",
+    "modulo": "03"
+  },
+  {
+    "termino": "FTE",
+    "en": "full-time equivalent",
+    "definicion": "Equivalente de tiempo completo: horas del proceso divididas por las horas de una persona de jornada completa en el mismo periodo.",
+    "modulo": "05"
+  },
+  {
+    "termino": "FTY",
+    "en": "first time yield",
+    "definicion": "Proporción de casos que pasa un paso sin defectos al primer intento. En oficina equivale al porcentaje completo y correcto.",
+    "modulo": "05"
+  },
+  {
+    "termino": "Fuente de verdad",
+    "en": "source of truth",
+    "definicion": "El sistema que guarda el registro oficial de un dato. Todo lo demás son copias, y cada copia hecha a mano es un punto de error.",
+    "modulo": "02"
+  },
+  {
+    "termino": "Gemba",
+    "en": "go and see",
+    "definicion": "Ir al lugar donde ocurre el trabajo y seguir un caso de principio a fin. Sirve para ver lo que ninguna entrevista cuenta: hojas paralelas, doble digitación y conocimiento tácito.",
+    "modulo": "03"
+  },
+  {
+    "termino": "Guardrail",
+    "en": "",
+    "definicion": "Control alrededor de un paso de IA que no depende del modelo: validar el formato de salida, limitar montos, usar listas permitidas, enmascarar datos personales o exigir aprobación.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Guía de operación",
+    "en": "runbook",
+    "definicion": "Documento para quien opera una automatización: qué hace, qué alertas emite, qué fallos se conocen, cómo se apaga y quién responde.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Idempotencia",
+    "en": "idempotency",
+    "definicion": "Propiedad de una operación que, repetida con la misma entrada, no duplica el efecto. Es lo que evita dos facturas cuando el mismo webhook llega dos veces.",
+    "modulo": "10"
+  },
+  {
+    "termino": "Inventario de procesos",
+    "en": "",
+    "definicion": "Lista de los procesos de la empresa, una fila por cada uno: nombre en verbo + objeto, disparador, resultado, dueño, volumen, sistemas y horas al mes.",
+    "modulo": "02"
+  },
+  {
+    "termino": "Inventario de sistemas",
+    "en": "",
+    "definicion": "Lista de las aplicaciones de la empresa con su uso, su responsable, los datos de los que son fuente de verdad, la vía de acceso y quién hace de puente humano hacia otro sistema.",
+    "modulo": "02"
+  },
+  {
+    "termino": "Inyección de prompts",
+    "en": "prompt injection",
+    "definicion": "Ataque en el que un texto externo (un correo, un mensaje de un cliente, una página web) trae instrucciones que el modelo obedece. No tiene prevención infalible: se mitiga validando salidas con código, con mínimo privilegio y con aprobación humana.",
+    "modulo": "11"
+  },
+  {
+    "termino": "iPaaS",
+    "en": "integration platform as a service",
+    "definicion": "Plataforma en la nube para conectar aplicaciones con disparadores y pasos, sin programar toda la integración. La diferencia que más pesa en el costo es la unidad de cobro: ejecución, tarea u operación.",
+    "modulo": "10"
+  },
+  {
+    "termino": "Lane",
+    "en": "",
+    "definicion": "Franja dentro de un pool de BPMN que representa un rol interno. Solo se dibuja si alguien ejecuta algo en ella.",
+    "modulo": "04"
+  },
+  {
+    "termino": "Lead time",
+    "en": "tiempo total",
+    "definicion": "Tiempo desde que el caso entra hasta que sale, con las esperas incluidas, en horas hábiles. Si es mucho mayor que el tiempo de proceso, hay colas, casi siempre en los traspasos.",
+    "modulo": "05"
+  },
+  {
+    "termino": "Límite de tasa",
+    "en": "rate limit",
+    "definicion": "Número máximo de peticiones que una API acepta en un periodo. Obliga a diseñar con colas y reintentos, y se consulta antes de prometer volúmenes.",
+    "modulo": "10"
+  },
+  {
+    "termino": "Línea base",
+    "en": "baseline",
+    "definicion": "Medición del proceso antes de tocarlo: volumen, tiempos, esperas, errores, retrabajo y costo, cada dato con su fuente y su confianza. Sin ella no se puede demostrar después que la automatización sirvió.",
+    "modulo": "05"
+  },
+  {
+    "termino": "Lista de «no hacer»",
+    "en": "",
+    "definicion": "Parte del entregable del paso 7: lo que no se recomienda por ahora, con el motivo y lo que tendría que cambiar para reconsiderarlo.",
+    "modulo": "08"
+  },
+  {
+    "termino": "Matriz de oportunidades",
+    "en": "",
+    "definicion": "Tabla que ordena las oportunidades con cuatro notas de 1 a 5: valor, factibilidad, riesgo (invertido) y adopción. El puntaje es su producto; el semáforo de datos y la confianza del dato funcionan como filtros.",
+    "modulo": "08"
+  },
+  {
+    "termino": "MCP",
+    "en": "Model Context Protocol",
+    "definicion": "Estándar abierto para conectar agentes de IA con herramientas y datos. «¿Tiene servidor MCP?» ya es una pregunta para evaluar si un sistema es integrable.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Modo sombra",
+    "en": "shadow mode",
+    "definicion": "Etapa del piloto en la que la automatización procesa casos reales y solo registra lo que habría hecho. Se duplica la observación y la decisión, nunca la autoridad ni los efectos.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Nivel de autonomía",
+    "en": "",
+    "definicion": "Escala del curso de 0 a 4 para un paso con IA: 0 manual; 1 la IA propone y la persona ejecuta; 2 la IA ejecuta tras aprobación; 3 la persona revisa por muestreo o excepción; 4 autónoma dentro de límites.",
+    "modulo": "07"
+  },
+  {
+    "termino": "OAuth",
+    "en": "OAuth 2.0",
+    "definicion": "Estándar para que una aplicación actúe en nombre de un usuario o de una cuenta con permisos acotados, sin compartir la contraseña.",
+    "modulo": "10"
+  },
+  {
+    "termino": "Olor de proceso",
+    "en": "process smell",
+    "definicion": "Señal observable de que un paso puede ser una oportunidad: copiar y pegar entre sistemas, hoja de cálculo como pegamento, correo como cola de trabajo. Indica dónde mirar, no qué construir.",
+    "modulo": "06"
+  },
+  {
+    "termino": "Patrocinador",
+    "en": "sponsor",
+    "definicion": "Persona que decide sobre presupuesto y prioridades y que le habla al equipo. Firma el acta de alcance y decide a qué se destina el tiempo liberado.",
+    "modulo": "02"
+  },
+  {
+    "termino": "Payback",
+    "en": "periodo de recuperación",
+    "definicion": "Meses que tarda en recuperarse la inversión: costo de construcción dividido por el beneficio mensual menos el costo mensual de operación.",
+    "modulo": "08"
+  },
+  {
+    "termino": "PDD",
+    "en": "process definition document",
+    "definicion": "Documento que describe el proceso que se va a automatizar: mapa AS-IS, pasos, aplicaciones, descripción TO-BE y excepciones. Para una integración sencilla, la ficha de automatización basta.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Persona en el circuito",
+    "en": "human in the loop",
+    "definicion": "Punto del flujo en el que una persona aprueba, corrige o revisa lo que hizo la automatización. Es obligatorio en las acciones irreversibles o de alto impacto.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Pool",
+    "en": "",
+    "definicion": "Contenedor de BPMN que representa a un participante independiente, como la empresa o el cliente. Entre pools solo viajan mensajes, no flujo de secuencia.",
+    "modulo": "04"
+  },
+  {
+    "termino": "Porcentaje completo y correcto",
+    "en": "%C&A (percent complete and accurate)",
+    "definicion": "Porcentaje de veces que quien recibe el trabajo puede seguir sin corregir, completar ni aclarar nada. El acumulado del proceso es el producto de los porcentajes de cada paso.",
+    "modulo": "05"
+  },
+  {
+    "termino": "Process mining",
+    "en": "minería de procesos",
+    "definicion": "Técnica que reconstruye el proceso real a partir de los registros de eventos de un sistema. Necesita, como mínimo, identificador de caso, actividad y marca de tiempo; no ve lo que pasa fuera del sistema.",
+    "modulo": "03"
+  },
+  {
+    "termino": "Puente humano",
+    "en": "",
+    "definicion": "Persona que copia o lleva datos de un sistema a otro porque no están conectados. Cada puente del inventario de sistemas es un candidato a oportunidad.",
+    "modulo": "02"
+  },
+  {
+    "termino": "RACI",
+    "en": "responsible, accountable, consulted, informed",
+    "definicion": "Matriz que dice, para cada paso, quién ejecuta, quién responde, quién opina y quién se entera. Sirve cuando hay pasos «del equipo» sin dueño.",
+    "modulo": "04"
+  },
+  {
+    "termino": "RAG",
+    "en": "retrieval-augmented generation",
+    "definicion": "Generación aumentada por recuperación: se buscan los fragmentos relevantes de los documentos de la empresa y se le pasan al modelo. Sirve para preguntas sobre políticas y manuales, no para cálculos sobre datos transaccionales.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Razón de actividad",
+    "en": "activity ratio",
+    "definicion": "Tiempo de proceso dividido por el lead time, en porcentaje. Dice qué parte del tiempo total alguien está trabajando de verdad en el caso.",
+    "modulo": "05"
+  },
+  {
+    "termino": "RICE",
+    "en": "reach, impact, confidence, effort",
+    "definicion": "Fórmula de priorización: alcance por impacto por confianza, dividido por esfuerzo. El curso la adapta con ejecuciones al mes, minutos ahorrados, calidad de la medición y esfuerzo de construir más un año de mantenimiento.",
+    "modulo": "08"
+  },
+  {
+    "termino": "ROI",
+    "en": "return on investment",
+    "definicion": "Retorno de la inversión. En el curso, el del año 1: beneficio anual menos costo del año 1, dividido por el costo del año 1, que incluye la construcción y doce meses de operación.",
+    "modulo": "08"
+  },
+  {
+    "termino": "RPA",
+    "en": "robotic process automation",
+    "definicion": "Robot de software que usa la interfaz de una aplicación como lo haría una persona. Sirve cuando no hay API y se rompe cuando la pantalla cambia: es el último recurso.",
+    "modulo": "10"
+  },
+  {
+    "termino": "RTY",
+    "en": "rolled throughput yield",
+    "definicion": "Rendimiento acumulado: producto de los FTY de todos los pasos. Dos pasos al 90 % dan 81 %; destapa la «fábrica oculta» del retrabajo.",
+    "modulo": "05"
+  },
+  {
+    "termino": "Salida estructurada",
+    "en": "structured output",
+    "definicion": "Respuesta de un modelo que cumple un esquema definido, por ejemplo un JSON con campos fijos. Permite que el código la valide y la use sin interpretarla.",
+    "modulo": "11"
+  },
+  {
+    "termino": "SDD",
+    "en": "solution design document",
+    "definicion": "Documento que traduce el PDD a diseño técnico: arquitectura, enfoque y manejo de excepciones. La documentación debe crecer con el riesgo, no con el tamaño del proyecto.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Semáforo de datos",
+    "en": "",
+    "definicion": "Color que recibe cada oportunidad según el estado de los datos que necesita: verde, listos; amarillo, de dos a cuatro semanas de limpieza; rojo, faltan o no son confiables. El rojo la saca del orden de prioridades.",
+    "modulo": "05"
+  },
+  {
+    "termino": "Shadowing",
+    "en": "observación acompañada",
+    "definicion": "Acompañar a una persona mientras hace su trabajo, sin intervenir, para ver cómo lo hace en realidad. La gente cambia al ser observada: conviene contrastar con registros.",
+    "modulo": "03"
+  },
+  {
+    "termino": "Silla giratoria",
+    "en": "swivel chair",
+    "definicion": "Persona que copia o vuelve a teclear datos entre dos aplicaciones que no están conectadas. Es el olor más común y apunta a una integración, o a RPA si no hay API.",
+    "modulo": "06"
+  },
+  {
+    "termino": "SIPOC",
+    "en": "suppliers, inputs, process, outputs, customers",
+    "definicion": "Tabla que fija el alcance de un proceso: proveedores, entradas, cuatro a siete pasos de alto nivel, salidas y clientes. Se hace antes del detalle y no muestra excepciones ni tiempos.",
+    "modulo": "04"
+  },
+  {
+    "termino": "SOP",
+    "en": "standard operating procedure",
+    "definicion": "Procedimiento operativo estándar: los pasos de un proceso en imperativo, con rol, reglas «si… entonces…» y excepciones. Sin dueño, caduca.",
+    "modulo": "03"
+  },
+  {
+    "termino": "Task mining",
+    "en": "minería de tareas",
+    "definicion": "Técnica que registra las acciones en el escritorio (clics, copiar y pegar, tiempo por aplicación) para ver qué hace la gente entre un evento del sistema y otro. Exige cuidado con la privacidad.",
+    "modulo": "03"
+  },
+  {
+    "termino": "Teoría de restricciones",
+    "en": "theory of constraints (TOC)",
+    "definicion": "Enfoque que mejora un proceso empezando por su cuello de botella. Su consecuencia para el curso: automatizar un paso que no es la restricción no acelera el proceso.",
+    "modulo": "06"
+  },
+  {
+    "termino": "TI en la sombra",
+    "en": "shadow IT",
+    "definicion": "Hojas de cálculo, grupos de mensajería y herramientas que el equipo usa por fuera de los sistemas oficiales para que el trabajo salga. Si se eliminan, hay que reemplazarlas por algo.",
+    "modulo": "03"
+  },
+  {
+    "termino": "Tiempo de proceso",
+    "en": "touch time",
+    "definicion": "Minutos de trabajo efectivo que toma un paso si se pudiera hacer sin interrupciones. No incluye las esperas.",
+    "modulo": "05"
+  },
+  {
+    "termino": "TO-BE",
+    "en": "estado futuro",
+    "definicion": "El proceso como quedará después del cambio. Se diseña con ocho elementos: disparador, entradas, reglas, salidas, excepciones, intervención humana, registro y métricas de éxito.",
+    "modulo": "09"
+  },
+  {
+    "termino": "Tool use",
+    "en": "uso de herramientas (function calling)",
+    "definicion": "Capacidad de un modelo de pedir que se ejecute una función: el flujo la ejecuta y le devuelve el resultado. Es lo que permite que un modelo consulte un pedido en lugar de inventar su estado.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Trifecta letal",
+    "en": "lethal trifecta",
+    "definicion": "Combinación que no debe darse en un mismo agente: acceso a datos privados, exposición a contenido no confiable y capacidad de comunicarse hacia afuera.",
+    "modulo": "11"
+  },
+  {
+    "termino": "Uso de computador",
+    "en": "computer use",
+    "definicion": "Capacidad de un modelo de operar una interfaz viendo capturas de pantalla y decidiendo clics y teclas. Tolera cambios de pantalla que rompen un robot clásico, pero es más lento, más caro por paso y no determinista.",
+    "modulo": "10"
+  },
+  {
+    "termino": "Valor agregado",
+    "en": "value added",
+    "definicion": "Un paso agrega valor si transforma el entregable, al cliente le importa y se hace bien a la primera. Lo demás es valor para el negocio (necesario, invisible para el cliente) o no tiene valor y se elimina.",
+    "modulo": "06"
+  },
+  {
+    "termino": "VSM",
+    "en": "value stream mapping",
+    "definicion": "Mapa del flujo de valor: el mapa del proceso con cuatro números por paso (tiempo de proceso, lead time, porcentaje completo y correcto y sus derivados). Responde dónde se van el tiempo y la calidad.",
+    "modulo": "05"
+  },
+  {
+    "termino": "Webhook",
+    "en": "",
+    "definicion": "Aviso que un sistema envía a una dirección cuando ocurre un evento, en lugar de esperar a que le pregunten. Puede llegar repetido: quien lo recibe verifica la firma y aplica idempotencia.",
+    "modulo": "10"
+  },
+  {
+    "termino": "Workflow",
+    "en": "flujo de trabajo",
+    "definicion": "Secuencia de pasos definida de antemano que conecta sistemas. Si incluye un modelo de lenguaje, el modelo ejecuta un paso, pero la ruta la fija el código.",
+    "modulo": "10"
+  }
+]

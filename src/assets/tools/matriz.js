@@ -22,17 +22,17 @@
   const EJEMPLO = window.MP_EJEMPLO_MATRIZ || {
     costoHora: 20000,
     filas: [
-      { nombre: 'Crear la factura en Siigo desde el pedido pagado', tipo: '4', horas: 69, automatizable: 90, construccion: 4500000, mensual: 150000, valor: 5, factibilidad: 4, riesgo: 4, adopcion: 5, confianza: 'media', semaforo: 'verde' },
-      { nombre: 'Eliminar la hoja «Pedidos del día»', tipo: '1', horas: 40, automatizable: 100, construccion: 300000, mensual: 0, valor: 4, factibilidad: 5, riesgo: 5, adopcion: 4, confianza: 'media', semaforo: 'verde' },
-      { nombre: 'Validar la dirección y generar la guía por API', tipo: '4', horas: 77.2, automatizable: 85, construccion: 5000000, mensual: 200000, valor: 5, factibilidad: 3, riesgo: 4, adopcion: 4, confianza: 'media', semaforo: 'verde' },
-      { nombre: 'Aviso de despacho automático', tipo: '2', horas: 30, automatizable: 95, construccion: 200000, mensual: 0, valor: 3, factibilidad: 5, riesgo: 4, adopcion: 4, confianza: 'media', semaforo: 'verde' },
-      { nombre: 'Responder «¿dónde está mi pedido?»', tipo: '6', horas: 27, automatizable: 60, construccion: 3500000, mensual: 250000, valor: 3, factibilidad: 3, riesgo: 3, adopcion: 4, confianza: 'media', semaforo: 'amarillo' },
-      { nombre: 'Asistir garantías con aprobación humana', tipo: '6', horas: 19, automatizable: 50, construccion: 3000000, mensual: 200000, valor: 2, factibilidad: 3, riesgo: 3, adopcion: 3, confianza: 'media', semaforo: 'amarillo' },
-      { nombre: 'Conciliación automática de pagos', tipo: '4', horas: 13, automatizable: 80, construccion: 2000000, mensual: 50000, valor: 2, factibilidad: 4, riesgo: 4, adopcion: 4, confianza: 'media', semaforo: 'verde' },
-      { nombre: 'Reporte semanal programado', tipo: '2', horas: 11, automatizable: 90, construccion: 300000, mensual: 0, valor: 2, factibilidad: 5, riesgo: 5, adopcion: 5, confianza: 'alta', semaforo: 'verde' },
-      { nombre: 'Borrador de ficha de producto con revisión', tipo: '6', horas: 20, automatizable: 50, construccion: 2000000, mensual: 150000, valor: 2, factibilidad: 3, riesgo: 3, adopcion: 4, confianza: 'media', semaforo: 'amarillo' },
-      { nombre: 'Agente autónomo de ventas por WhatsApp', tipo: '0', horas: 110, automatizable: 0, construccion: '', mensual: '', valor: 4, factibilidad: 1, riesgo: 1, adopcion: 2, confianza: 'baja', semaforo: 'rojo' },
-      { nombre: 'Alerta de punto de reorden', tipo: '4', horas: 13, automatizable: 70, construccion: 1000000, mensual: 0, valor: 3, factibilidad: 4, riesgo: 4, adopcion: 4, confianza: 'baja', semaforo: 'amarillo' },
+      { nombre: 'Crear la factura en Siigo desde el pedido pagado', tipo: '4', horas: 69, automatizable: 90, construccion: 4500000, mensual: 150000, valor: 5, factibilidad: 3, riesgo: 3, adopcion: 5, confianza: 'alta', semaforo: 'verde' },
+      { nombre: 'Eliminar la hoja «Pedidos del día»', tipo: '1', horas: 40, automatizable: 100, construccion: 800000, mensual: 100000, valor: 4, factibilidad: 5, riesgo: 5, adopcion: 3, confianza: 'alta', semaforo: 'verde' },
+      { nombre: 'Validar la dirección y generar la guía por API', tipo: '4', horas: 77.2, automatizable: 85, construccion: 6000000, mensual: 250000, valor: 5, factibilidad: 4, riesgo: 3, adopcion: 4, confianza: 'media', semaforo: 'verde' },
+      { nombre: 'Aviso de despacho automático', tipo: '2', horas: 30, automatizable: 90, construccion: 200000, mensual: 0, valor: 3, factibilidad: 5, riesgo: 4, adopcion: 4, confianza: 'alta', semaforo: 'verde' },
+      { nombre: 'Responder «¿dónde está mi pedido?»', tipo: '6', horas: 27, automatizable: 60, construccion: 5000000, mensual: 400000, valor: 3, factibilidad: 2, riesgo: 2, adopcion: 3, confianza: 'baja', semaforo: 'amarillo' },
+      { nombre: 'Asistir garantías con aprobación humana', tipo: '6', horas: 19, automatizable: 40, construccion: 3000000, mensual: 150000, valor: 2, factibilidad: 3, riesgo: 3, adopcion: 3, confianza: 'alta', semaforo: 'verde' },
+      { nombre: 'Conciliación automática de pagos', tipo: '4', horas: 13, automatizable: 70, construccion: 1200000, mensual: 50000, valor: 2, factibilidad: 3, riesgo: 4, adopcion: 4, confianza: 'alta', semaforo: 'verde' },
+      { nombre: 'Reporte semanal programado', tipo: '2', horas: 11, automatizable: 90, construccion: 200000, mensual: 0, valor: 2, factibilidad: 5, riesgo: 5, adopcion: 4, confianza: 'alta', semaforo: 'verde' },
+      { nombre: 'Borrador de ficha de producto con revisión', tipo: '6', horas: 20, automatizable: 50, construccion: 1500000, mensual: 100000, valor: 2, factibilidad: 4, riesgo: 3, adopcion: 4, confianza: 'alta', semaforo: 'verde' },
+      { nombre: 'Agente autónomo de ventas por WhatsApp', tipo: '0', horas: 110, automatizable: 30, construccion: 20000000, mensual: 1500000, valor: 5, factibilidad: 1, riesgo: 1, adopcion: 2, confianza: 'baja', semaforo: 'rojo' },
+      { nombre: 'Alerta de punto de reorden', tipo: '4', horas: 13, automatizable: 50, construccion: 1000000, mensual: 50000, valor: 2, factibilidad: 2, riesgo: 4, adopcion: 4, confianza: 'media', semaforo: 'amarillo' },
     ],
   };
 
