@@ -1,0 +1,457 @@
+<!--meta
+{
+  "titulo": "Priorizar: matriz, caso de negocio y hoja de ruta",
+  "resumen": "Cómo ordenar las oportunidades con un puntaje simple, calcular un retorno que resista preguntas, decir por escrito qué no se hace y convertir el resultado en una hoja de ruta.",
+  "paso": "Paso 7: Priorizar",
+  "duracion": "70 min",
+  "objetivos": [
+    "Filtrar las oportunidades con el semáforo de datos y la confianza del dato antes de puntuarlas",
+    "Puntuar cada oportunidad con cuatro criterios y ubicarla en la matriz de valor y facilidad",
+    "Calcular beneficio, costo del primer año, retorno y recuperación de una oportunidad sin asumir que todo es automatizable",
+    "Redactar la lista de «no hacer» con el motivo y la condición para reconsiderar cada entrada",
+    "Armar una hoja de ruta que respete dependencias y un caso de negocio de una página"
+  ]
+}
+-->
+
+<p class="entrada">Del paso 6 sale una lista de oportunidades clasificadas. Circuito tiene once, y un equipo de ocho personas no puede con once proyectos a la vez. Este módulo enseña a ordenarlas, a ponerles números defendibles a las primeras y a dejar por escrito qué no se va a hacer.</p>
+
+<h2>Por qué terminar en tres a cinco prioridades</h2>
+
+<p>Un diagnóstico que entrega cuarenta oportunidades sin orden le devuelve el trabajo al cliente. Las metodologías publicadas para pymes y empresas medianas coinciden en el formato de salida: pocas prioridades, con números. La consultora <a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">Lilach Bullock</a> entrega un documento corto con tres a cinco prioridades, cada una con horas ahorradas por semana, costo aproximado y si va «este trimestre o el próximo año», más una lista de «no hacer». <a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs</a> arma una matriz de 8 a 20 oportunidades y solo escribe ficha para las tres a cinco elegidas.</p>
+
+<p>La razón es de capacidad y de confianza. Cada automatización nueva pide atención del dueño del proceso, pruebas y alguien que la opere; y la primera que salga mal le quita crédito a todas las siguientes. La agencia <a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">Digital Colliers</a> lo resume así: «un caso de uso a la vez; probar valor en producción antes de expandir».</p>
+
+<p>Priorizar también protege de dos sesgos. El primero es saltarse las cuentas: EY, desde su experiencia de consultoría, pone la falta de caso de negocio antes del piloto entre las causas de fracaso de los primeros proyectos de RPA (<a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">«Get ready for robots»</a>). El segundo es ir tras lo vistoso: <a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf">MIT NANDA</a> encontró que cerca del 50 % del presupuesto de IA generativa va a ventas y marketing, aunque el back-office suele dar mejor retorno; son cifras direccionales. En Circuito, lo vistoso es el agente de ventas (O10) y lo rentable es la factura (O1).</p>
+
+<p>El paso 7 produce tres cosas: la matriz de oportunidades, el caso de negocio de las primeras y la lista de «no hacer».</p>
+
+<h2>Puntuar las oportunidades</h2>
+
+<h3>Dos filtros antes de puntuar</h3>
+
+<p>Antes de asignar un solo número, revisa si los datos que la oportunidad necesita existen y si las cifras que la sostienen son confiables. Son filtros: no entran al puntaje, deciden si la oportunidad puede competir.</p>
+
+<p>El <strong>semáforo de datos</strong> viene de Digital Colliers. Verde: los datos están listos. Amarillo: necesitan de dos a cuatro semanas de limpieza. Rojo: faltan o no son confiables. La misma agencia pone un ejemplo: un CRM con 40 % de contactos incompletos produce resultados no confiables. En este curso, una oportunidad en rojo no se ordena: queda en «ahora no». Una en amarillo entra con la tarea de limpieza por delante.</p>
+
+<p>La <strong>confianza del dato</strong> (alta, media o baja) dice de dónde salió cada número de la línea base. En Circuito, el 6 % de direcciones incompletas salió de contar una semana de la hoja: confianza media. Si la confianza es baja, se mide antes de decidir; no se compensa con un puntaje optimista.</p>
+
+<h3>Modelos de puntuación publicados</h3>
+
+<p>Todos hacen lo mismo con distintas columnas: pocos criterios, escala corta y una fórmula que cabe en una hoja de cálculo.</p>
+
+<table>
+  <thead>
+    <tr><th>Modelo</th><th>Criterios y escala</th><th>Fórmula y observaciones</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">Digital Colliers</a></td>
+      <td>Impacto, factibilidad y esfuerzo invertido (1–5)</td>
+      <td>Producto: 4 × 5 × 4 = 80. «La precisión no es la meta; el orden sí».</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs</a></td>
+      <td>Impacto, esfuerzo invertido y riesgo invertido (0–10)</td>
+      <td>El riesgo pesa más en el primer despliegue: un fallo «envenena el pozo».</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency</a></td>
+      <td>Frecuencia, tiempo por ejecución, impacto del error y complejidad (1–5)</td>
+      <td>Frecuencia × tiempo + error − complejidad. Tiene un error: la fuente define la complejidad como escala invertida y después la resta. Corrígelo antes de usarla.</td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm">UiPath Automation Hub</a></td>
+      <td>Potencial (estructura de datos, variabilidad, digitalización) y facilidad (estabilidad del proceso y de las aplicaciones, estructura, variabilidad, longitud, número de aplicaciones)</td>
+      <td>Facilidad: fácil 65–100 %, medio 35–65 %, difícil 0–35 %. Registra el motor principal del beneficio: costo, calidad o productividad.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.woodfrog.tech/offerings/ai-audit">Woodfrog</a></td>
+      <td>Impacto × factibilidad</td>
+      <td>Cuadrantes: construir ahora, planear, inversión futura, despriorizar.</td>
+    </tr>
+    <tr>
+      <td><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan">Microsoft</a> (casos de agentes)</td>
+      <td>Impacto de negocio, factibilidad técnica y deseabilidad para el usuario (1–5)</td>
+      <td>Aporta el criterio que los demás omiten: que el usuario lo quiera.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/">RICE (Intercom)</a>, adaptado</td>
+      <td>Alcance, impacto, confianza (100 %, 80 % o 50 %) y esfuerzo en persona-mes</td>
+      <td>(Alcance × impacto × confianza) ÷ esfuerzo. Adaptación del curso: alcance = ejecuciones por mes; impacto = minutos ahorrados o costo del error evitado; confianza = calidad de la medición AS-IS; esfuerzo = construir más un año de mantenimiento.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>El modelo del curso</h3>
+
+<p>El curso usa cuatro criterios de 1 a 5 y los multiplica: <strong>puntaje = valor × factibilidad × riesgo × adopción</strong>, con un máximo de 625. El riesgo va invertido: 5 es riesgo bajo. Multiplicar, en vez de sumar, hace que un 1 en cualquier criterio hunda la oportunidad, que es lo que debe pasar con algo valioso pero inviable.</p>
+
+<table>
+  <thead>
+    <tr><th>Criterio</th><th>1</th><th>3</th><th>5</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Valor</td><td>Pocas horas al mes y ningún efecto en el cliente</td><td>Decenas de horas al mes o un error visible</td><td>El mayor bloque de horas, errores o esperas del proceso</td></tr>
+    <tr><td>Factibilidad</td><td>Juicio, sin acceso a los sistemas, proceso inestable</td><td>Reglas claras, con una duda abierta de acceso o de datos</td><td>Reglas, datos en campos, API disponible, proceso estable</td></tr>
+    <tr><td>Riesgo (invertido)</td><td>Irreversible, de cara al cliente o con datos sensibles</td><td>Se puede corregir, pero el error llega al cliente o a contabilidad</td><td>Interno, reversible, sin datos personales</td></tr>
+    <tr><td>Adopción</td><td>El equipo se resiste o nadie sería su dueño</td><td>Indiferencia</td><td>Quien hace el trabajo lo pide y hay un dueño con nombre</td></tr>
+  </tbody>
+</table>
+
+<p>El valor sale de la línea base del paso 4 y la factibilidad, de los nueve criterios del <a href="modulo-07-clasificar.html">módulo 7</a>. La adopción se pregunta, no se supone: Bullock cuenta el caso de 4.000 dólares en software sin usar porque nadie capacitó al equipo. Puntúa con el dueño del proceso al lado y no discutas si algo es un 3 o un 4 más de un minuto. Como dice Digital Colliers, la precisión no es la meta; el orden sí.</p>
+
+<p>Esta es la matriz del caso Circuito. Las horas vienen del caso; los puntajes son ilustrativos y la facilidad es el promedio de factibilidad, riesgo y adopción.</p>
+
+<table>
+  <thead>
+    <tr><th>Oportunidad</th><th>Horas al mes en juego</th><th>Valor</th><th>Factibilidad</th><th>Riesgo</th><th>Adopción</th><th>Puntaje</th><th>Facilidad</th><th>Cuadrante</th><th>Filtros</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>O2. Eliminar la hoja de pedidos</td><td>40</td><td>4</td><td>5</td><td>5</td><td>3</td><td>300</td><td>4,3</td><td>Hacer ahora</td><td>Verde, confianza alta</td></tr>
+    <tr><td>O3. Dirección validada y guía por API</td><td>77</td><td>5</td><td>4</td><td>3</td><td>4</td><td>240</td><td>3,7</td><td>Hacer ahora</td><td>Verde, confianza media</td></tr>
+    <tr><td>O4. Aviso de despacho automático</td><td>30</td><td>3</td><td>5</td><td>4</td><td>4</td><td>240</td><td>4,3</td><td>Hacer ahora</td><td>Verde, confianza alta</td></tr>
+    <tr><td>O1. Factura automática</td><td>69</td><td>5</td><td>3</td><td>3</td><td>5</td><td>225</td><td>3,7</td><td>Hacer ahora</td><td>Verde, confianza alta</td></tr>
+    <tr><td>O8. Reporte semanal programado</td><td>11</td><td>2</td><td>5</td><td>5</td><td>4</td><td>200</td><td>4,7</td><td>Relleno</td><td>Verde, confianza alta</td></tr>
+    <tr><td>O7. Conciliación automática</td><td>13</td><td>2</td><td>3</td><td>4</td><td>4</td><td>96</td><td>3,7</td><td>Relleno</td><td>Verde, confianza alta</td></tr>
+    <tr><td>O9. Borrador de ficha de producto</td><td>20</td><td>2</td><td>4</td><td>3</td><td>4</td><td>96</td><td>3,7</td><td>Relleno</td><td>Verde, confianza alta</td></tr>
+    <tr><td>O11. Alerta de punto de reorden</td><td>13</td><td>2</td><td>2</td><td>4</td><td>4</td><td>64</td><td>3,3</td><td>Relleno</td><td>Amarillo: el inventario no coincide</td></tr>
+    <tr><td>O6. Asistir garantías</td><td>19</td><td>2</td><td>3</td><td>3</td><td>3</td><td>54</td><td>3,0</td><td>Relleno</td><td>Verde, confianza alta</td></tr>
+    <tr><td>O5. Responder «¿dónde está mi pedido?»</td><td>27</td><td>3</td><td>2</td><td>2</td><td>3</td><td>36</td><td>2,3</td><td>Planear</td><td>Amarillo; confianza baja hasta medir de nuevo</td></tr>
+    <tr><td>O10. Agente de ventas por WhatsApp</td><td>110</td><td>5</td><td>1</td><td>1</td><td>2</td><td>10</td><td>1,3</td><td>Fuera del orden</td><td>Rojo: catálogo incompleto. «No hacer»</td></tr>
+  </tbody>
+</table>
+
+<p>Tres lecturas. O10 tiene el mayor valor de la tabla y el menor puntaje: las horas no deciden solas. O1 y O3 quedan casi empatadas; ese orden lo resolverán las dependencias, no un decimal. Y las cuatro que caen en «hacer ahora» son, justamente, la lista corta que buscabas.</p>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">El riesgo pesa más en el primer despliegue</p>
+  <p>Iyara Labs advierte que un fallo en el primer despliegue «envenena el pozo» para todo lo que viene después. Regla del curso: el primer despliegue se elige entre las oportunidades con riesgo 4 o 5, aunque otra tenga más puntaje. En Circuito eso deja a O2 y O4 por delante de O3 y O1.</p>
+</aside>
+
+<h3>La matriz de valor y facilidad</h3>
+
+<p>La matriz de impacto y esfuerzo es la misma información en dos ejes. En la versión del curso, el eje vertical es el valor y el horizontal es la facilidad, que promedia factibilidad, riesgo y adopción. El corte está en 3.</p>
+
+<table>
+  <thead>
+    <tr><th>Cuadrante</th><th>Condición</th><th>Qué hacer</th><th>Nombre habitual</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Hacer ahora</td><td>Valor de 3 o más y facilidad de 3 o más</td><td>Entra a los primeros 90 días.</td><td>Victorias rápidas (quick wins); «construir ahora» en Woodfrog</td></tr>
+    <tr><td>Planear</td><td>Valor de 3 o más y facilidad menor que 3</td><td>Se anota qué la haría más fácil: datos, acceso, un piloto previo.</td><td>Apuestas estratégicas</td></tr>
+    <tr><td>Relleno</td><td>Valor menor que 3 y facilidad de 3 o más</td><td>Se hace cuando sobra capacidad o si cuesta casi nada.</td><td>Rellenos</td></tr>
+    <tr><td>Descartar</td><td>Valor y facilidad menores que 3</td><td>Pasa a la lista de «no hacer».</td><td>Descartar; «despriorizar» en Woodfrog</td></tr>
+  </tbody>
+</table>
+
+<p>La matriz sola habría puesto a O10 en «planear». Lo que la saca del orden es el filtro: semáforo en rojo. Y un relleno no es un descarte: si el reporte nativo alcanza, la O8 cuesta casi nada y por eso acompaña a las primeras.</p>
+
+<h2>El caso de negocio: la fórmula de ROI</h2>
+
+<p>El caso de negocio responde cuánto se gana, cuánto cuesta y en cuánto tiempo se recupera. La primera línea de la fórmula replica la lógica de UiPath (tiempo base, más retrabajo, más revisión, por el potencial de automatización); el resto es criterio del curso.</p>
+
+<pre><code>Beneficio anual  = (tiempo base + retrabajo + revisión) × % automatizable × costo por hora
+                   + errores evitados × costo por error
+                   (+ ingreso incremental, solo si se puede medir)
+Costo año 1      = construcción + licencias + consumo (tokens, ejecuciones) + cambio y formación
+Costo recurrente = mantenimiento + monitoreo + atención de excepciones + licencias + consumo
+ROI año 1        = (beneficio anual − costo año 1) ÷ costo año 1
+Payback (meses)  = costo de construcción ÷ (beneficio mensual − costo recurrente mensual)</code></pre>
+
+<p>Cuatro reglas para que resista preguntas:</p>
+
+<ul>
+  <li><strong>No asumas el 100 % automatizable.</strong> Siempre queda una fracción de casos que se sale del camino feliz y vuelve a una persona.</li>
+  <li><strong>Las horas en juego incluyen el retrabajo y la revisión</strong>, no solo el tiempo base del paso.</li>
+  <li><strong>No cuentes el mismo error dos veces.</strong> Si el retrabajo ya está en horas, no lo sumes otra vez como «costo por error».</li>
+  <li><strong>El payback descuenta el costo recurrente.</strong> La versión corriente, costo de implementación dividido por ahorro mensual, olvida que operar también cuesta.</li>
+</ul>
+
+<p>La <a href="herramienta-matriz.html">matriz de oportunidades</a> del curso calcula una versión compacta: beneficio mensual = horas en juego × % automatizable × costo por hora; neto mensual = beneficio − costo mensual de operación; payback = construcción ÷ neto mensual; y ROI del año 1 con un costo del año 1 igual a la construcción más doce meses de operación.</p>
+
+<h3>Ejemplo completo: la factura automática de Circuito (O1)</h3>
+
+<p>El beneficio sale de la línea base del caso. Sofía digita 1.200 facturas al mes a 3 minutos cada una, y el 3 % sale con error: 36 facturas que cuestan 15 minutos de corrección. El costo cargado es de 20.000 COP por hora.</p>
+
+<aside class="aviso aviso-nota">
+  <p class="aviso-titulo">Supuestos ilustrativos de este ejemplo</p>
+  <p>Tres cifras no vienen de la línea base y se declaran como supuestos: 90 % automatizable (el resto son pedidos que fallan y vuelven a Sofía), 4.500.000 COP de construcción (desarrollo, pruebas, manejo de errores, alertas y capacitación) y 150.000 COP al mes de operación (ejecuciones, monitoreo y mantenimiento). No son precios de mercado: en un diagnóstico real se reemplazan por una cotización.</p>
+</aside>
+
+<pre><code>Horas en juego     = 60 h (3 min × 1.200 pedidos) + 9 h (36 errores × 15 min) = 69 h/mes
+% automatizable    = 90 %                                    (supuesto)
+Beneficio mensual  = 69 h × 0,90 × 20.000 COP              = 1.242.000 COP
+Costo de operación = 150.000 COP/mes                         (supuesto)
+Neto mensual       = 1.242.000 − 150.000                   = 1.092.000 COP
+Construcción       = 4.500.000 COP                           (supuesto)
+Payback            = 4.500.000 ÷ 1.092.000                 ≈ 4,1 meses
+Beneficio anual    = 12 × 1.242.000                        = 14.904.000 COP
+Costo año 1        = 4.500.000 + 12 × 150.000              = 6.300.000 COP
+ROI año 1          = (14.904.000 − 6.300.000) ÷ 6.300.000  ≈ 137 %</code></pre>
+
+<p>Léelo así: la inversión se recupera en poco más de cuatro meses y, al cerrar el primer año, cada peso invertido volvió con 1,37 pesos de ganancia. A Sofía le siguen quedando 6,9 horas al mes de excepciones, el 10 % que no se automatiza.</p>
+
+<p>Antes de presentarlo, muévele el supuesto más débil. Si solo el 70 % resultara automatizable, el beneficio baja a 966.000 COP al mes, el neto a 816.000, el payback sube a unos 5,5 meses y el ROI del año 1 queda cerca del 84 %. Sigue siendo buen negocio, y ahora sabes cuánto aguanta.</p>
+
+<p>Hay un beneficio que el cálculo deja por fuera a propósito. Hoy la factura espera 4 horas porque Sofía trabaja en la tarde: 240 de los 446 minutos de espera del proceso. Quitar esa espera acorta el lead time, pero nadie ha medido cuánto ingreso trae un despacho más rápido. Va en el caso como beneficio no cuantificado, no como una cifra inventada.</p>
+
+<h2>Costos ocultos</h2>
+
+<p>El costo que hunde un caso de negocio casi nunca es la licencia. Estos seis se revisan antes de presentar un número.</p>
+
+<table>
+  <thead>
+    <tr><th>Costo oculto</th><th>Qué se sabe</th><th>Cómo entra al caso</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Servicios alrededor de la licencia</td>
+      <td>En 2019, por cada dólar en software de RPA se gastaban 3,41 dólares en servicios, según una investigación de Forrester recogida por <a href="https://www.cio.com/article/3490239/4-surprising-rpa-research-findings-from-forrester.html">CIO.com</a>.</td>
+      <td>La construcción incluye consultoría, configuración y pruebas, no solo la suscripción.</td>
+    </tr>
+    <tr>
+      <td>Mantenimiento</td>
+      <td>Circulan porcentajes del costo total atribuidos a varias firmas de analistas; solo aparecen en blogs de proveedores y no se pudieron verificar. No los cites.</td>
+      <td>Como concepto: toda automatización se rompe cuando cambia un sistema. Pon horas de mantenimiento en el costo recurrente.</td>
+    </tr>
+    <tr>
+      <td>El 30 % final</td>
+      <td><a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">EY</a> recomienda automatizar el 70 % de menor valor y dejar el 30 % de mayor valor a las personas; perseguir el resto puede duplicar el plazo.</td>
+      <td>El porcentaje automatizable es una decisión de diseño, no una aspiración.</td>
+    </tr>
+    <tr>
+      <td>Beneficio que no se materializa</td>
+      <td>EY: sin reorganización, las personas liberadas «derivan» a otras tareas y el ahorro no aparece.</td>
+      <td>El caso dice a qué se destinará el tiempo liberado, con nombre y tarea.</td>
+    </tr>
+    <tr>
+      <td>Tokens y operación de la IA</td>
+      <td>El 20 % de los encuestados por <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">McKinsey en 2026</a> dice que los costos operativos de la IA, incluidos los tokens, ya limitan su uso.</td>
+      <td>El consumo crece con el volumen: va en el costo recurrente y se recalcula si el volumen se duplica.</td>
+    </tr>
+    <tr>
+      <td>Deuda de automatización</td>
+      <td>Término del curso: flujos sin dueño, sin documentación ni monitoreo.</td>
+      <td>Cada oportunidad lleva dueño y fecha de revisión. LOW/CODE Agency recomienda auditar las automatizaciones cada tres a seis meses.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>El cuarto es el que más se olvida. Las 62 horas que la O1 le libera a Sofía no son plata hasta que alguien decide qué hace con ellas: cerrar la conciliación el mismo lunes, por ejemplo. Esa decisión es de Laura, y se le pide en el caso de negocio.</p>
+
+<h3>Para quien programa: estima más que el camino feliz</h3>
+
+<p>Tu sesgo como programador es estimar el tiempo de hacer que funcione una vez. El esfuerzo que va en el caso incluye cinco cosas más:</p>
+
+<ul>
+  <li><strong>Pruebas</strong> con casos reales, incluidos los que fallan hoy.</li>
+  <li><strong>Manejo de errores:</strong> reintentos, idempotencia y una cola de revisión para lo que no se pudo procesar.</li>
+  <li><strong>Monitoreo:</strong> una bitácora por ejecución y una alerta cuando algo falla.</li>
+  <li><strong>Traspaso:</strong> documentación y capacitación de quien lo va a operar.</li>
+  <li><strong>Un año de mantenimiento</strong>, que es como el curso adapta el esfuerzo de RICE.</li>
+</ul>
+
+<p>Si tu cifra de construcción solo cubre hacer que funcione una vez, el payback que vas a mostrar es falso. El diseño de cada pieza está en el <a href="modulo-09-disenar-pilotar.html">módulo 9</a>.</p>
+
+<h2>La lista de «no hacer»</h2>
+
+<p>Decir qué no se hace es parte del entregable. Bullock lo pone como prueba de honestidad: «si dice que todos los departamentos necesitan IA, no es una auditoría». Un diagnóstico que recomienda automatizar todo es un embudo de ventas, y el cliente lo nota. El antídoto tiene dos partes: una lista explícita de «no hacer» y presentar el diagnóstico separado de la cotización.</p>
+
+<p>Cada entrada lleva tres cosas: qué no se hace, por qué, y qué tendría que cambiar para reconsiderarla. Sin la tercera, la lista se lee como un «no» definitivo y el patrocinador la discute.</p>
+
+<table>
+  <thead>
+    <tr><th>No hacer por ahora (caso Circuito)</th><th>Por qué</th><th>Se reconsidera cuando…</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>O10. Agente autónomo de ventas por WhatsApp</td>
+      <td>Riesgo alto: habla con el cliente y la empresa responde por lo que diga. El catálogo tiene datos incompletos y WhatsApp funciona hoy sin API.</td>
+      <td>El catálogo esté completo, el canal esté en la Cloud API y la O5 lleve un tiempo funcionando con calidad medida.</td>
+    </tr>
+    <tr>
+      <td>Robot de pantalla sobre el portal del banco</td>
+      <td>La descarga es semanal: el volumen no paga el mantenimiento.</td>
+      <td>El banco ofrezca API o la conciliación pase a ser diaria.</td>
+    </tr>
+    <tr>
+      <td>Aviso de despacho por la Cloud API de WhatsApp</td>
+      <td>El correo nativo de Shopify resuelve el aviso sin costo por mensaje.</td>
+      <td>Se mida que los clientes no leen el correo y siguen preguntando.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>La O10 es la entrada difícil, porque toca el proceso con más horas y es la más llamativa. La respuesta no es «la IA no sirve para ventas», sino el orden: datos antes que IA, y un flujo acotado antes que un agente.</p>
+
+<h2>Hoja de ruta y caso de negocio de una página</h2>
+
+<h3>La secuencia respeta dependencias</h3>
+
+<p>El puntaje ordena por mérito; la hoja de ruta ordena por lo que es posible. Antes de poner fechas, dibuja qué necesita cada oportunidad para arrancar.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  d1["Confirmar API o conector de Siigo"] --> d2["O1 Factura automática"]
+  d3["O2 Quitar la hoja de pedidos"] --> d4["O3 Dirección y guía por API"]
+  d5["O4 Aviso de despacho nativo"] --> d6["Volver a medir P3"]
+  d6 --> d7["O5 Responder estado del pedido"]
+  d8["Pasar WhatsApp a la Cloud API"] --> d7
+  d9["Conciliar inventario con bodega"] --> d10["O11 Alerta de reorden"]
+  d11["Completar datos del catálogo"] --> d12["O10 Agente de ventas: ahora no"]
+  </pre>
+  <figcaption>Dependencias entre las oportunidades de Circuito. Mira lo que hay a la izquierda de cada flecha: casi nunca es tecnología, sino una verificación, una limpieza de datos o una medición.</figcaption>
+</figure>
+
+<p>Dos dependencias explican el orden. O2 va antes que O3: si la guía se genera desde el pedido de Shopify, la bodega tiene que estar trabajando sobre Shopify y no sobre una copia. Y O4 va antes que O5: cuando el aviso de despacho salga solo, es probable que lleguen menos preguntas por el estado del pedido, así que el volumen de P3 se mide de nuevo antes de construirle nada.</p>
+
+<h3>30, 60 y 90 días, y los horizontes</h3>
+
+<p>La hoja de ruta tiene dos niveles de detalle. Los primeros 90 días van por tramos de 30, con responsable; lo demás va por horizontes. Digital Colliers usa cuatro: 0 a 3 meses, 3 a 6, 6 a 12 y «ahora no».</p>
+
+<table>
+  <thead>
+    <tr><th>Horizonte</th><th>Oportunidades (caso Circuito)</th><th>Por qué ahí</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ahora, días 1 a 30</td><td>O2, O4 y O8. En paralelo: confirmar la API de Siigo y empezar a conciliar el inventario.</td><td>Peldaños 1 y 2, riesgo bajo: el primer despliegue no puede fallar.</td></tr>
+    <tr><td>Ahora, días 31 a 60</td><td>O1 en piloto. Validación de la dirección en el checkout (primera mitad de O3).</td><td>Mayor valor entre las factibles; la O2 ya dejó a la bodega en Shopify.</td></tr>
+    <tr><td>Ahora, días 61 a 90</td><td>Guía por la API del agregador (segunda mitad de O3). Medición contra la línea base.</td><td>Depende de O2 y de la validación de la dirección.</td></tr>
+    <tr><td>Después, 3 a 6 meses</td><td>O7, O9 y O11.</td><td>Rellenos de bajo riesgo; O11 espera a que el inventario esté en verde.</td></tr>
+    <tr><td>Más adelante, 6 a 12 meses</td><td>O6 y O5.</td><td>Primeros usos de IA: empiezan con aprobación humana y con el canal de WhatsApp ya en la Cloud API.</td></tr>
+    <tr><td>Ahora no</td><td>O10.</td><td>Semáforo en rojo y riesgo alto.</td></tr>
+  </tbody>
+</table>
+
+<p>El plan arranca quitando y configurando, no programando; y la IA aparece en el tercer horizonte, después de que los datos y los canales están en orden.</p>
+
+<h3>El caso de negocio de una página</h3>
+
+<p>Laura no va a leer la matriz: va a leer una página por prioridad y a decidir. Esa página lleva ocho cosas, en este orden:</p>
+
+<ol>
+  <li><strong>El problema</strong>, en una frase y con la cifra de la línea base.</li>
+  <li><strong>La solución y su peldaño</strong>, con la razón de por qué no una más simple.</li>
+  <li><strong>El beneficio</strong> mensual y anual, con el porcentaje automatizable.</li>
+  <li><strong>El costo</strong> de construcción y el recurrente.</li>
+  <li><strong>Payback y ROI del año 1</strong>, con el escenario pesimista al lado.</li>
+  <li><strong>Los supuestos y la confianza del dato:</strong> qué se midió y qué se estimó.</li>
+  <li><strong>Riesgos y controles</strong>, y qué pasa cuando falla.</li>
+  <li><strong>Lo que se le pide al patrocinador:</strong> la decisión, los accesos, el dueño y a qué irá el tiempo liberado.</li>
+</ol>
+
+<details>
+  <summary>Ver la página de la O1 (caso Circuito, cifras ilustrativas)</summary>
+  <p><strong>Problema.</strong> Sofía digita 1.200 facturas al mes en Siigo mirando el correo del pedido: 69 horas al mes entre digitación y corrección del 3 % que sale con error.</p>
+  <p><strong>Solución.</strong> Crear la factura desde el pedido pagado, por API (peldaño 4). No se elimina porque la factura debe existir; no lleva IA porque los datos ya vienen en campos.</p>
+  <p><strong>Números.</strong> Beneficio de 1.242.000 COP al mes con 90 % automatizable. Construcción: 4.500.000 COP. Operación: 150.000 COP al mes. Payback de unos 4,1 meses; ROI del año 1 cercano al 137 %. Con 70 % automatizable: 5,5 meses y 84 %.</p>
+  <p><strong>Supuestos.</strong> Tiempos y errores medidos en el mapa AS-IS (confianza alta). Costos estimados, pendientes de cotización. Sin confirmar: que el plan de Siigo habilite la API.</p>
+  <p><strong>Riesgos y controles.</strong> Una factura mal emitida llega al cliente y a contabilidad: un periodo en paralelo con revisión de Sofía antes de soltarla, y una cola de excepciones.</p>
+  <p><strong>Se pide a Laura.</strong> Aprobar el piloto, confirmar el plan de Siigo, nombrar un dueño de la automatización y decidir a qué van las 62 horas liberadas.</p>
+</details>
+
+<h2>Errores frecuentes</h2>
+
+<table>
+  <thead>
+    <tr><th>Error</th><th>Cómo evitarlo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Entregar el inventario completo sin orden</td><td>Tres a cinco prioridades con números; el resto, por horizontes.</td></tr>
+    <tr><td>Asumir que todo el paso es automatizable</td><td>Declara el porcentaje y calcula también el escenario pesimista.</td></tr>
+    <tr><td>Olvidar el costo recurrente</td><td>El payback divide por el neto mensual, no por el beneficio bruto.</td></tr>
+    <tr><td>Puntuar lo que no tiene datos</td><td>Semáforo antes del puntaje: rojo queda fuera, amarillo entra con la limpieza por delante.</td></tr>
+    <tr><td>Empezar por la oportunidad más grande</td><td>El primer despliegue se elige con riesgo 4 o 5. El valor grande llega segundo.</td></tr>
+    <tr><td>Discutir decimales del puntaje</td><td>Importa el orden. Si dos oportunidades empatan, deciden las dependencias y el riesgo.</td></tr>
+    <tr><td>No decidir a qué va el tiempo liberado</td><td>Es una línea del caso de negocio y la responde el patrocinador.</td></tr>
+    <tr><td>Recomendar IA en todas las áreas</td><td>Lista de «no hacer» con motivo y condición de regreso; el diagnóstico se presenta separado de la cotización.</td></tr>
+    <tr><td>Ignorar las dependencias</td><td>Dibuja qué necesita cada oportunidad antes de ponerle fecha.</td></tr>
+  </tbody>
+</table>
+
+<aside class="adhesivo">
+  <p class="adhesivo-titulo">Entregable del paso 7</p>
+  <p>Tres documentos cortos. La matriz de oportunidades: todas las del paso 6 con sus cuatro puntajes, el semáforo, la confianza del dato y el cuadrante. El caso de negocio de una página para cada una de las tres a cinco prioridades. Y la lista de «no hacer», con el motivo y la condición para reconsiderar cada entrada. Con eso se arma la hoja de ruta que abre el paso 8.</p>
+</aside>
+
+<section class="ejercicio">
+  <h3>Aplícalo: prioriza tus oportunidades</h3>
+  <ol>
+    <li>Lleva a la matriz las oportunidades que clasificaste en el paso 6. Marca primero el semáforo de datos y la confianza de cada una.</li>
+    <li>Puntúa valor, factibilidad, riesgo y adopción de 1 a 5, con el dueño del proceso al lado. Un minuto por criterio.</li>
+    <li>Para las tres con mayor puntaje, llena horas en juego, porcentaje automatizable, costo por hora, construcción y operación mensual. Declara qué cifras son supuestos.</li>
+    <li>Baja el porcentaje automatizable 20 puntos y anota cuánto cambia el payback.</li>
+    <li>Escribe al menos dos entradas en la lista de «no hacer», cada una con su condición de regreso.</li>
+    <li>Elige el primer despliegue entre las de riesgo 4 o 5 y dibuja de qué depende.</li>
+  </ol>
+  <p>Hazlo en la <a href="herramienta-matriz.html">matriz de oportunidades y ROI</a>: calcula el puntaje, el cuadrante, el payback y el ROI del año 1 con las mismas fórmulas de este módulo.</p>
+</section>
+
+<section class="quiz">
+  <h2>Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Una automatización tiene 40 horas al mes en juego, 80 % automatizable y un costo de 20.000 COP por hora. Construirla cuesta 3.000.000 COP y operarla, 140.000 COP al mes. ¿Cuál es el payback?</p>
+    <ul>
+      <li data-op="a">Unos 3,8 meses.</li>
+      <li data-op="b">6 meses.</li>
+      <li data-op="c">Unos 4,7 meses.</li>
+    </ul>
+    <p class="q-porque">Beneficio: 40 × 0,80 × 20.000 = 640.000 COP al mes. Neto: 640.000 − 140.000 = 500.000. Payback: 3.000.000 ÷ 500.000 = 6 meses. La opción de 3,8 meses asume el 100 % automatizable y olvida la operación; la de 4,7 aplica el 80 % pero no descuenta el costo recurrente.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">La O10 de Circuito toca el proceso con más horas (110 al mes). ¿Por qué no encabeza la hoja de ruta?</p>
+    <ul>
+      <li data-op="a">Porque su retorno calculado es negativo.</li>
+      <li data-op="b">Porque en la matriz cae en el cuadrante «descartar».</li>
+      <li data-op="c">Porque el semáforo de datos está en rojo y el riesgo es alto: queda fuera del orden.</li>
+    </ul>
+    <p class="q-porque">Las horas en juego son solo el valor. El catálogo incompleto pone el semáforo en rojo y eso la saca del orden antes de puntuar. Nadie calculó su retorno, y por valor y facilidad caería en «planear», no en «descartar»: lo que decide aquí es el filtro.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">La alerta de punto de reorden (O11) es una regla sencilla, pero el inventario de Shopify no coincide con la hoja de bodega. ¿Qué haces con ella?</p>
+    <ul>
+      <li data-op="a">La programas después de una tarea de limpieza de datos que va primero en la hoja de ruta.</li>
+      <li data-op="b">La construyes ya: es fácil, y las alertas mostrarán dónde está mal el inventario.</li>
+      <li data-op="c">La pasas a la lista de «no hacer», porque los datos no sirven.</li>
+    </ul>
+    <p class="q-porque">Semáforo en amarillo significa que los datos necesitan unas semanas de limpieza: la oportunidad entra, con esa tarea por delante. Construirla ya produce alertas falsas y gasta la confianza del equipo. «No hacer» corresponde al rojo, cuando los datos faltan o no son confiables.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">El piloto de la factura automática funcionó tres meses, pero Laura dice que no ve el ahorro. ¿Cuál es la causa más probable?</p>
+    <ul>
+      <li data-op="a">El porcentaje automatizable se estimó demasiado bajo.</li>
+      <li data-op="b">Nadie decidió a qué se destinaría el tiempo que se le liberó a Sofía.</li>
+      <li data-op="c">El costo de los tokens se comió el beneficio.</li>
+    </ul>
+    <p class="q-porque">EY advierte que, sin reorganización, el tiempo liberado deriva a otras tareas y el ahorro no aparece. Un porcentaje subestimado daría más beneficio, no menos. Y la O1 es una integración determinista: no consume tokens.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Dos oportunidades tienen casi el mismo puntaje. Una es interna y reversible; la otra escribe en el checkout y la ve el cliente. Es el primer proyecto con este cliente. ¿Cuál va primero?</p>
+    <ul>
+      <li data-op="a">La interna y reversible.</li>
+      <li data-op="b">La que ve el cliente, porque el resultado se nota más.</li>
+      <li data-op="c">Las dos a la vez, para aprovechar el impulso del diagnóstico.</li>
+    </ul>
+    <p class="q-porque">En el primer despliegue el riesgo pesa más: un fallo visible le quita crédito a todo lo que sigue. El empate en puntaje se resuelve por riesgo y dependencias, no por visibilidad. Hacer las dos a la vez contradice la regla de probar un caso en producción antes de expandir.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2>Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">Lilach Bullock, «AI audit for small business: what it includes»</a>: formato de salida con tres a cinco prioridades, lista de «no hacer» y señales de una auditoría que es un embudo de ventas (página comercial).</li>
+    <li><a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs, «Audit → Rank → Ship»</a>: matriz de oportunidades y peso del riesgo en el primer despliegue (página de una agencia).</li>
+    <li><a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">Digital Colliers, «How to run an AI audit»</a>: puntuación por producto, semáforo de datos y horizontes de la hoja de ruta (página de una agencia).</li>
+    <li><a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency, «Zapier automation audit»</a>: fórmula de puntuación (con el error señalado) y revisión periódica de las automatizaciones.</li>
+    <li><a href="https://www.woodfrog.tech/offerings/ai-audit">Woodfrog, «AI audit»</a>: cuadrantes de impacto y factibilidad.</li>
+    <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm">UiPath, «Information about the detailed assessment algorithm»</a>: potencial, facilidad y la lógica del beneficio (tiempo base, retrabajo y revisión por el potencial de automatización).</li>
+    <li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan">Microsoft, Cloud Adoption Framework, plan de estrategia para agentes de IA</a>: impacto, factibilidad y deseabilidad del usuario.</li>
+    <li><a href="https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/">Intercom, «RICE: simple prioritization for product managers»</a>: la fórmula RICE que el curso adapta.</li>
+    <li><a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">EY, «Get ready for robots» (2016)</a>: caso de negocio antes del piloto, el 30 % final y el beneficio que no se materializa (experiencia de consultoría, no encuesta).</li>
+    <li><a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf">MIT NANDA, informe de 2025 sobre IA generativa en las empresas</a>: sesgo de inversión hacia ventas y marketing (cifras direccionales).</li>
+    <li><a href="https://www.cio.com/article/3490239/4-surprising-rpa-research-findings-from-forrester.html">CIO.com, «4 surprising RPA research findings from Forrester»</a>: gasto en servicios por cada dólar de software de RPA (fuente secundaria).</li>
+    <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">McKinsey, «The state of AI» (2026)</a>: costos operativos de la IA como límite de uso.</li>
+  </ul>
+</section>

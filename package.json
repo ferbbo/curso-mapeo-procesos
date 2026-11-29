@@ -1,0 +1,14 @@
+{
+  "name": "curso-mapeo-procesos",
+  "private": true,
+  "type": "module",
+  "description": "Del mapa al piloto: curso de mapeo de procesos e identificación de automatizaciones",
+  "scripts": {
+    "build": "node build.mjs",
+    "verificar": "node build.mjs --estricto",
+    "revisar": "node scripts/revisar.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

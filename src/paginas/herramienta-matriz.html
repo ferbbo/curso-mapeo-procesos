@@ -1,0 +1,106 @@
+<!--meta
+{
+  "titulo": "Matriz de oportunidades",
+  "navegacion": "Matriz de oportunidades",
+  "resumen": "Puntúa cada oportunidad, calcula su beneficio, su retorno y su recuperación, y obtén el orden en que conviene atacarlas.",
+  "grupo": "herramientas",
+  "orden": 3,
+  "scripts": ["tools/matriz.js"]
+}
+-->
+<p>Sirve para el paso 7 del método. Cada fila es una oportunidad que ya pasó por la <a href="herramienta-escalera.html">escalera</a>. Las cuatro notas van de 1 a 5; en riesgo, 5 significa riesgo bajo. La precisión no es la meta: el orden sí. Todo se guarda en este navegador.</p>
+
+<noscript><p class="aviso aviso-cuidado">Esta herramienta necesita JavaScript. Puedes usar la plantilla CSV de <a href="plantillas.html">plantillas y prompts</a>.</p></noscript>
+
+<div class="panel">
+  <div class="rejilla-campos">
+    <label class="campo"><span>Costo por hora de trabajo</span><input type="number" id="matriz-costo" min="0" step="100" inputmode="numeric"><small>Costo cargado, en tu moneda. Se usa para convertir horas en dinero.</small></label>
+    <div class="fila-botones al-pie">
+      <button class="boton boton-secundario boton-chico" type="button" id="matriz-ejemplo">Cargar el ejemplo de Circuito</button>
+      <button class="boton boton-secundario boton-chico" type="button" id="matriz-fichas">Traer mis procesos de la ficha</button>
+      <button class="boton boton-secundario boton-chico" type="button" id="matriz-vaciar">Vaciar la matriz</button>
+    </div>
+  </div>
+  <p class="estado" id="matriz-estado" role="status"></p>
+</div>
+
+<h2>Oportunidades</h2>
+<table id="matriz-tabla">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Oportunidad</th>
+      <th>Tipo de solución</th>
+      <th>Horas al mes en juego</th>
+      <th>% automatizable</th>
+      <th>Costo de construir</th>
+      <th>Costo mensual de operar</th>
+      <th>Valor</th>
+      <th>Factibilidad</th>
+      <th>Riesgo (5 = bajo)</th>
+      <th>Adopción</th>
+      <th>Confianza del dato</th>
+      <th>Semáforo de datos</th>
+      <th><span class="solo-lector">Acciones</span></th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<div class="fila-botones"><button class="boton boton-secundario" type="button" id="matriz-agregar">Agregar una oportunidad</button></div>
+
+<details>
+  <summary>Cómo poner cada nota</summary>
+  <ul class="lectura">
+    <li><strong>Valor:</strong> horas liberadas, errores evitados, ingreso protegido o riesgo que desaparece. 5 = cambia el mes de alguien; 1 = apenas se nota.</li>
+    <li><strong>Factibilidad:</strong> reglas claras, datos digitales y estructurados, sistemas con API, proceso estable. 5 = todo eso se cumple; 1 = nada.</li>
+    <li><strong>Riesgo:</strong> qué pasa si falla. 5 = error reversible y sin efecto sobre clientes ni dinero; 1 = irreversible, regulado o con datos sensibles.</li>
+    <li><strong>Adopción:</strong> si el equipo que la va a usar la quiere. 5 = la pidieron ellos; 1 = hay resistencia abierta.</li>
+    <li><strong>Semáforo de datos:</strong> verde = los datos existen y son confiables; amarillo = de 2 a 4 semanas de limpieza; rojo = faltan o no son confiables.</li>
+  </ul>
+</details>
+
+<h2>La matriz</h2>
+<p>Arriba a la derecha está lo que conviene hacer ahora. La facilidad es el promedio de factibilidad, riesgo y adopción.</p>
+<figure class="panel">
+  <div id="matriz-grafica"></div>
+  <figcaption>Valor frente a facilidad. Pasa el cursor o el foco por un punto para ver el detalle; la tabla de abajo tiene los mismos datos.</figcaption>
+</figure>
+
+<h2>Orden recomendado</h2>
+<table id="matriz-orden">
+  <thead>
+    <tr>
+      <th>N.º</th>
+      <th>ID</th>
+      <th>Oportunidad</th>
+      <th>Puntaje</th>
+      <th>Cuadrante</th>
+      <th>Beneficio mensual</th>
+      <th>Neto mensual</th>
+      <th>Recuperación</th>
+      <th>ROI año 1</th>
+      <th>Observaciones</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<details>
+  <summary>Cómo se calcula</summary>
+  <ul class="lectura">
+    <li><strong>Puntaje</strong> = valor × factibilidad × riesgo × adopción (máximo 625).</li>
+    <li><strong>Beneficio mensual</strong> = horas en juego × % automatizable × costo por hora.</li>
+    <li><strong>Neto mensual</strong> = beneficio mensual − costo mensual de operar.</li>
+    <li><strong>Recuperación</strong> (payback) = costo de construir ÷ neto mensual.</li>
+    <li><strong>ROI año 1</strong> = (12 × beneficio − costo del año 1) ÷ costo del año 1, donde el costo del año 1 es construir más doce meses de operación.</li>
+    <li>Las oportunidades con semáforo en rojo o marcadas como «No hacer por ahora» quedan fuera del orden. La confianza baja no las saca: te avisa que midas antes de decidir.</li>
+  </ul>
+</details>
+
+<h2>Llevarte la matriz</h2>
+<div class="fila-botones">
+  <button class="boton" type="button" id="matriz-copiar-md">Copiar como Markdown</button>
+  <button class="boton boton-secundario" type="button" id="matriz-descargar-csv">Descargar .csv</button>
+  <button class="boton boton-secundario" type="button" id="matriz-descargar-json">Descargar .json</button>
+</div>
+<p>Con las tres primeras del orden, arma el caso de negocio de una página (<a href="modulo-08-priorizar.html">módulo 8</a>) y la ficha de automatización de la primera (<a href="modulo-09-disenar-pilotar.html">módulo 9</a>).</p>

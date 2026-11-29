@@ -1,0 +1,192 @@
+<!--meta
+{
+  "titulo": "Empieza aquí: el método en una página",
+  "resumen": "Los ocho pasos, la escalera de soluciones y la forma de recorrer el curso para terminar con un diagnóstico hecho, no solo leído.",
+  "duracion": "20 min",
+  "objetivos": [
+    "Explicar los ocho pasos del método y el entregable de cada uno",
+    "Usar la escalera de soluciones para no saltar a la herramienta",
+    "Elegir el proceso propio con el que vas a practicar todo el curso"
+  ]
+}
+-->
+<p class="entrada">Casi todo proyecto de automatización que sale mal falló antes de escribir código: se eligió el proceso equivocado, se automatizó un paso que sobraba o nadie midió cómo estaba antes. Este curso te da un método para que eso no te pase, sea en tu empresa o en la de un cliente.</p>
+
+<h2>El método en ocho pasos</h2>
+<p>«Del mapa al piloto» tiene tres fases. En la primera entiendes cómo se trabaja hoy. En la segunda decides qué se quita, qué se automatiza y con qué. En la tercera construyes lo mínimo y lo pruebas contra los números de la primera. Cada paso responde una pregunta y deja un documento; si el documento no existe, el paso no está hecho.</p>
+
+<table>
+  <thead>
+    <tr><th>Fase</th><th>Paso</th><th>Pregunta que responde</th><th>Entregable</th><th>Módulo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td rowspan="4">Entender</td><td>1. Encuadrar</td><td>¿Qué resultado busca el negocio y qué queda fuera?</td><td>Acta de alcance y plan de entrevistas</td><td><a href="modulo-02-encuadrar-inventariar.html">2</a></td></tr>
+    <tr><td>2. Inventariar</td><td>¿Qué procesos y sistemas existen y quién es su dueño?</td><td>Inventario de procesos y de sistemas</td><td><a href="modulo-02-encuadrar-inventariar.html">2</a></td></tr>
+    <tr><td>3. Descubrir</td><td>¿Qué pasa de verdad entre el disparador y el resultado?</td><td>Ficha de proceso y mapa del estado actual, validado</td><td><a href="modulo-03-descubrir-entrevistas.html">3</a> y <a href="modulo-04-mapear-notaciones.html">4</a></td></tr>
+    <tr><td>4. Medir</td><td>¿Cuántas veces, cuánto tarda, cuánto falla, cuánto cuesta?</td><td>Línea base y semáforo de datos</td><td><a href="modulo-05-medir.html">5</a></td></tr>
+    <tr><td rowspan="3">Decidir</td><td>5. Cuestionar</td><td>¿Este paso debe existir?</td><td>Proceso simplificado y lista de olores</td><td><a href="modulo-06-cuestionar.html">6</a></td></tr>
+    <tr><td>6. Clasificar</td><td>¿Qué tipo de solución le corresponde a cada paso?</td><td>Oportunidades con su tipo de solución</td><td><a href="modulo-07-clasificar.html">7</a></td></tr>
+    <tr><td>7. Priorizar</td><td>¿Qué va primero y qué no se hace?</td><td>Matriz de oportunidades, caso de negocio y lista de «no hacer»</td><td><a href="modulo-08-priorizar.html">8</a></td></tr>
+    <tr><td>Construir</td><td>8. Diseñar y pilotar</td><td>¿Cómo se construye, se prueba y se opera sin romper nada?</td><td>Ficha de automatización, informe del piloto y guía de operación</td><td><a href="modulo-09-disenar-pilotar.html">9</a></td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  subgraph entender["Entender"]
+    p1["1 Encuadrar"] --> p2["2 Inventariar"] --> p3["3 Descubrir"] --> p4["4 Medir"]
+  end
+  subgraph decidir["Decidir"]
+    p5["5 Cuestionar"] --> p6["6 Clasificar"] --> p7["7 Priorizar"]
+  end
+  subgraph construir["Construir"]
+    p8["8 Diseñar y pilotar"]
+  end
+  p4 --> p5
+  p7 --> p8
+  p8 -->|"medir contra la línea base"| p4
+  </pre>
+  <figcaption>El método es un ciclo: el piloto se mide contra la línea base del paso 4, y lo que se aprende reordena las prioridades.</figcaption>
+</figure>
+
+<p>El orden importa por una razón concreta: cada paso evita un error caro del siguiente. Sin inventario eliges el proceso que más ruido hace y no el que más pesa. Sin mapa del estado actual automatizas lo que el jefe cree que pasa. Sin línea base no puedes demostrar que la automatización sirvió. Sin cuestionar, pagas por acelerar un paso que sobraba.</p>
+
+<h2>La escalera de soluciones</h2>
+<p>El paso 6 es donde la mayoría se equivoca, porque llega con la herramienta decidida. La regla del curso es subir un peldaño solo cuando el anterior no alcanza. Es la misma recomendación, con distintas palabras, de quienes construyen los modelos: en su guía <a href="https://www.anthropic.com/engineering/building-effective-agents">«Building effective agents»</a>, Anthropic pide buscar la solución más simple posible y aumentar la complejidad solo cuando haga falta.</p>
+
+<table>
+  <thead>
+    <tr><th>Peldaño</th><th>Solución</th><th>Se usa cuando</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Eliminar o simplificar el paso</td><td>Nadie usa su resultado, o existe solo para compensar otro problema</td></tr>
+    <tr><td>2</td><td>Funcionalidad nativa del software que ya tienes</td><td>El sistema lo hace y nadie lo activó</td></tr>
+    <tr><td>3</td><td>Comprar un SaaS</td><td>Es una función estándar, no diferencial, con mercado maduro</td></tr>
+    <tr><td>4</td><td>Integración por API o workflow determinista</td><td>Pasos fijos, reglas explícitas, datos estructurados y sistemas con API</td></tr>
+    <tr><td>5</td><td>RPA o automatización de pantalla</td><td>Igual que el 4, pero algún sistema no tiene API ni exportación</td></tr>
+    <tr><td>6</td><td>IA como paso dentro de un workflow</td><td>El flujo es fijo, pero un paso exige leer o producir lenguaje: clasificar, extraer, resumir, redactar</td></tr>
+    <tr><td>7</td><td>Agente de IA con herramientas, acotado por un workflow</td><td>No se pueden predecir los pasos y hay una cola larga de casos variables</td></tr>
+    <tr><td>8</td><td>Software a medida</td><td>Nada encaja y el proceso es diferencial para el negocio</td></tr>
+  </tbody>
+</table>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">La pregunta que ordena todo</p>
+  <p>Antes de «¿con qué lo automatizo?» van tres preguntas, en este orden: ¿este paso debe existir?, ¿lo hace ya algo que tengo?, ¿puedo escribir la decisión como una regla? Solo si las tres respuestas son «no» tiene sentido hablar de modelos y agentes.</p>
+</aside>
+
+<p>Como programas, vas a sentir la tentación contraria a la de quien no programa: construir. El peldaño 8 está al final a propósito. Un asistente de código te deja escribir un servicio en una tarde, pero ese servicio necesita dueño, pruebas, secretos bien guardados y alguien que se entere cuando falla. El <a href="modulo-10-tecnologias-integracion.html">módulo 10</a> te da criterios para decidir cuándo el código propio es la mejor respuesta.</p>
+
+<h2>De dónde sale el método</h2>
+<p>No es una invención. Es la intersección de cinco escuelas que llevan décadas mirando el mismo problema desde ángulos distintos, y que rara vez se leen entre sí. Todas coinciden en cinco cosas: empezar por el estado actual real, hablar con quien ejecuta el trabajo, mirar los traspasos entre personas y sistemas, cuantificar volumen y tiempo, y simplificar antes de automatizar. El método toma de cada una lo que las demás no tienen.</p>
+
+<table>
+  <thead>
+    <tr><th>Escuela</th><th>Lo que aporta</th><th>Punto ciego</th><th>Dónde lo usa el método</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Gestión de procesos (BPM)</td><td>Inventario, jerarquía, notación precisa, dueño del proceso</td><td>Repositorios de mapas que nadie usa</td><td>Pasos 2 y 3</td></tr>
+    <tr><td>Lean y Six Sigma</td><td>Ir a ver el trabajo, medir tiempos y calidad, eliminar desperdicio</td><td>Poca guía sobre sistemas, datos e IA</td><td>Pasos 3, 4 y 5</td></tr>
+    <tr><td>Consultoría</td><td>Alineación con el negocio, caso de negocio, gestión del cambio</td><td>Lenta; puede quedarse en la presentación</td><td>Pasos 1 y 7</td></tr>
+    <tr><td>Centros de excelencia de RPA</td><td>Criterios puntuables de factibilidad, documento de diseño, gobierno</td><td>Automatizan el proceso tal como está</td><td>Pasos 6 y 8</td></tr>
+    <tr><td>Proveedores y agencias de IA</td><td>Workflow frente a agente, evaluaciones, persona en el circuito, velocidad</td><td>Asumen que el proceso ya fue bien elegido</td><td>Pasos 6 y 8</td></tr>
+  </tbody>
+</table>
+
+<p>El <a href="modulo-01-fundamentos.html">módulo 1</a> desarrolla esta comparación y las cifras de fracaso que la justifican.</p>
+
+<h2>Cómo recorrer el curso</h2>
+<p>El curso tiene 13 módulos después de este. Los módulos 2 a 9 siguen los pasos del método; el 10 y el 11 son el panorama de tecnologías; el 12 recorre el caso completo, y el 13 explica cómo convertir el método en un servicio de diagnóstico para clientes.</p>
+<ol>
+  <li><strong>Elige ahora un proceso tuyo.</strong> Uno real, que ocurra al menos cada semana y que toque dos o más sistemas o personas. Lo vas a mapear, medir y clasificar a lo largo del curso.</li>
+  <li><strong>Haz el ejercicio de cada módulo antes de pasar al siguiente.</strong> Están encadenados: el inventario del módulo 2 alimenta la ficha del 3 y el 4, y la ficha alimenta la matriz del 8.</li>
+  <li><strong>Usa las herramientas.</strong> La <a href="herramienta-ficha.html">ficha de proceso</a> calcula las métricas y genera el diagrama; la <a href="herramienta-escalera.html">escalera</a> te obliga a justificar el tipo de solución; la <a href="herramienta-matriz.html">matriz</a> ordena las oportunidades y calcula el retorno.</li>
+  <li><strong>Lleva las plantillas a tu repositorio.</strong> Están en Markdown y CSV en <a href="plantillas.html">plantillas y prompts</a>, para que el diagnóstico quede versionado junto al código.</li>
+</ol>
+
+<table>
+  <thead>
+    <tr><th>Si tienes</th><th>Recorrido sugerido</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Una tarde</td><td>Este módulo, el 7 (clasificar) y el caso del módulo 12</td></tr>
+    <tr><td>Dos semanas, una hora al día</td><td>Un módulo por día con su ejercicio, en orden</td></tr>
+    <tr><td>Un cliente la próxima semana</td><td>Módulos 2, 3, 8 y 13, con el <a href="banco-preguntas.html">banco de preguntas</a> abierto</td></tr>
+  </tbody>
+</table>
+
+<h2>El caso que acompaña el curso</h2>
+<p>Los ejemplos salen de Circuito, una tienda en línea de accesorios y electrónica con ocho personas, que vende por Shopify, cobra con Wompi, factura en Siigo y atiende por WhatsApp. <strong>Circuito es ficticia</strong> y sus cifras son ilustrativas: están pensadas para que las cuentas cierren y puedas reproducirlas. Su proceso principal, despachar un pedido, consume 220 horas administrativas al mes y uno de cada seis pedidos sufre algún tropiezo. Al final del curso sabrás por qué, qué quitar, qué integrar y qué dejar en manos de una persona.</p>
+
+<aside class="aviso aviso-nota">
+  <p class="aviso-titulo">Sobre precios y productos</p>
+  <p>Las tecnologías de este campo cambian de nombre y de precio cada pocos meses. Todo dato de mercado del curso se verificó al 29 de noviembre de 2026 y lleva enlace a su fuente. Aprende el criterio y el modelo de cobro; la cifra, confírmala el día que la necesites.</p>
+</aside>
+
+<section class="ejercicio">
+  <h3>Aplícalo: elige tu proceso</h3>
+  <ol>
+    <li>Escribe tres procesos de tu operación, o de un cliente, con la fórmula «empieza cuando… y termina cuando…».</li>
+    <li>Para cada uno anota de memoria cuántas veces ocurre al mes y cuántas personas y sistemas toca.</li>
+    <li>Elige el que más se repite y más traspasos tiene. Ese será tu proceso de práctica.</li>
+    <li>Ábrelo en la <a href="herramienta-ficha.html">ficha de proceso</a> y llena solo el nombre, el disparador y el resultado. Lo demás lo completas en los módulos 3 a 5.</li>
+  </ol>
+</section>
+
+<section class="quiz">
+  <h2>Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">Un cliente te pide «un agente de IA para atención al cliente». Según el método, ¿qué haces primero?</p>
+    <ul>
+      <li data-op="a">Comparar plataformas de agentes y elegir la de mejor precio</li>
+      <li data-op="b">Construir un prototipo para mostrarle lo que es posible</li>
+      <li data-op="c">Encuadrar: aclarar qué resultado de negocio busca y qué procesos de atención existen</li>
+    </ul>
+    <p class="q-porque">La herramienta se decide en el paso 6. Antes hay que saber qué resultado busca el negocio, qué procesos hay y cómo funcionan hoy; es frecuente que el problema declarado no sea el real.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">¿Para qué sirve la línea base del paso 4 cuando llegas al paso 8?</p>
+    <ul>
+      <li data-op="a">Para decidir qué notación usar en el mapa</li>
+      <li data-op="b">Para comparar el resultado del piloto con la situación anterior</li>
+      <li data-op="c">Para elegir a quién entrevistar</li>
+    </ul>
+    <p class="q-porque">Sin los números de antes no se puede demostrar que la automatización mejoró algo. El piloto se mide contra la línea base.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Un paso consiste en copiar pedidos de un correo a una hoja de cálculo para que la bodega los vea. ¿Por qué peldaño de la escalera empiezas?</p>
+    <ul>
+      <li data-op="a">Por el 1: preguntar si la copia debe existir</li>
+      <li data-op="b">Por el 4: una integración que copie los pedidos sola</li>
+      <li data-op="c">Por el 6: un modelo que lea el correo y llene la hoja</li>
+    </ul>
+    <p class="q-porque">Siempre se empieza por el primer peldaño. Si la bodega pudiera ver los pedidos donde ya están, la copia desaparece y no hay nada que automatizar.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">¿Cuál de estas ideas comparten todas las escuelas que el método combina?</p>
+    <ul>
+      <li data-op="a">Modelar en BPMN antes de hablar con nadie</li>
+      <li data-op="b">Empezar por un agente y simplificar después</li>
+      <li data-op="c">Hablar con quien ejecuta el trabajo y simplificar antes de automatizar</li>
+    </ul>
+    <p class="q-porque">Las cinco coinciden en partir del estado actual real, hablar con quien ejecuta, mirar los traspasos, cuantificar y simplificar antes de automatizar.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">¿Qué proceso conviene elegir para practicar durante el curso?</p>
+    <ul>
+      <li data-op="a">Uno que ocurre una vez al año y es muy complejo</li>
+      <li data-op="b">Uno que ocurre cada semana o más y pasa por varias personas o sistemas</li>
+      <li data-op="c">Uno que ya está completamente automatizado</li>
+    </ul>
+    <p class="q-porque">La frecuencia te da volumen para medir, y los traspasos son donde aparecen las esperas, los errores y las oportunidades.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2>Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, «Building effective agents» (2024)</a>: principio de la solución más simple y distinción entre workflows y agentes.</li>
+    <li>La comparación entre escuelas resume los cuatro informes de investigación del curso, enlazados en <a href="fuentes.html">fuentes e investigación</a>.</li>
+  </ul>
+</section>

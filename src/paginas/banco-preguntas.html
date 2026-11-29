@@ -1,0 +1,36 @@
+<!--meta
+{
+  "titulo": "Banco de preguntas",
+  "navegacion": "Banco de preguntas",
+  "resumen": "Preguntas de levantamiento por bloque. Marca las que necesitas y llévate el guion de tu próxima entrevista.",
+  "grupo": "herramientas",
+  "orden": 4,
+  "scripts": ["tools/banco.js"],
+  "datos": ["preguntas"]
+}
+-->
+<p>Sirve para el paso 3 del método. Cada pregunta dice qué información saca. No las leas como un cuestionario: elige entre diez y quince para una entrevista de 45 minutos y deja espacio para pedir «muéstrame». El <a href="modulo-03-descubrir-entrevistas.html">módulo 3</a> explica cómo conducir la sesión.</p>
+
+<div class="panel filtros">
+  <label class="campo"><span>Buscar</span><input type="search" id="banco-buscar" placeholder="excepción, Excel, aprobación…"></label>
+  <label class="campo"><span>Bloque</span><select id="banco-bloque"><option value="">Todos los bloques</option></select></label>
+  <label class="campo"><span>Para quién</span>
+    <select id="banco-para">
+      <option value="">Cualquiera</option>
+      <option value="operador">Quien ejecuta el trabajo</option>
+      <option value="dueno">Dueño del proceso</option>
+    </select>
+  </label>
+</div>
+<p class="estado" id="banco-conteo" role="status"></p>
+
+<div id="banco-lista"></div>
+
+<div class="barra-fija" id="banco-barra" hidden>
+  <span class="contador" id="banco-seleccion" role="status"></span>
+  <span class="fila-botones">
+    <button class="boton boton-chico" type="button" id="banco-copiar">Copiar el guion</button>
+    <button class="boton boton-chico" type="button" id="banco-descargar">Descargar .md</button>
+    <button class="boton boton-secundario boton-chico" type="button" id="banco-vaciar">Quitar todas</button>
+  </span>
+</div>

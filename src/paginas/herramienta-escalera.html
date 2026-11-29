@@ -1,0 +1,26 @@
+<!--meta
+{
+  "titulo": "Escalera de soluciones",
+  "navegacion": "Escalera de soluciones",
+  "resumen": "Responde unas preguntas sobre un paso del proceso y obtén el tipo de solución que le corresponde, con el porqué y lo que debes verificar antes de construir.",
+  "grupo": "herramientas",
+  "orden": 2,
+  "scripts": ["tools/escalera.js"]
+}
+-->
+<p>Sirve para el paso 6 del método. La regla es subir un peldaño solo cuando el anterior no alcanza, así que las preguntas van de la solución más simple a la más compleja. Úsala una vez por cada paso u oportunidad, no una vez por proceso.</p>
+
+<noscript><p class="aviso aviso-cuidado">Esta herramienta necesita JavaScript. La escalera completa está explicada en el <a href="modulo-07-clasificar.html">módulo 7</a>.</p></noscript>
+
+<div class="rejilla-campos" id="escalera">
+  <div class="panel">
+    <label class="campo"><span>Paso u oportunidad que vas a clasificar</span><input type="text" id="escalera-paso" placeholder="Digitar la factura en el sistema contable"></label>
+    <div id="escalera-pregunta" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <h3>La escalera</h3>
+    <ol class="peldanos" id="escalera-peldanos"></ol>
+  </div>
+</div>
+
+<div id="escalera-resultado" aria-live="polite"></div>

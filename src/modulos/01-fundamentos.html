@@ -1,0 +1,368 @@
+<!--meta
+{
+  "titulo": "Qué es un proceso y por qué fallan las automatizaciones",
+  "resumen": "Qué cuenta como proceso, en qué nivel de detalle mirarlo y por qué los proyectos de automatización e IA suelen fallar antes de que alguien escriba código.",
+  "duracion": "55 min",
+  "objetivos": [
+    "Nombrar y delimitar un proceso con verbo + objeto, disparador y resultado",
+    "Ubicar un proceso en una jerarquía y acordar el nivel de detalle antes de mapear",
+    "Distinguir el proceso documentado, el creído, el real y el deseable",
+    "Presentar una cifra de fracaso de automatización o IA diciendo qué mide",
+    "Explicar qué pieza toma el método de cada escuela y por qué los ocho pasos van en ese orden"
+  ]
+}
+-->
+
+<p class="entrada">Antes de conectar dos API tienes que saber qué trabajo estás conectando y si ese trabajo debería existir. Este módulo fija el vocabulario del curso, muestra con cifras y casos por qué fallan los proyectos de automatización e IA, y explica de dónde sale cada pieza del método que vas a seguir.</p>
+
+<h2>Un proceso va de un disparador a un resultado</h2>
+
+<p>En este curso, un proceso es el trabajo que ocurre entre un disparador, el evento que lo inicia, y un resultado que alguien recibe. Se nombra con verbo + objeto y se delimita con una frase: «empieza cuando… termina cuando…». La fórmula es la que propone <a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo en su guía para talleres de descubrimiento</a>, y la vas a repetir en cada inventario y en cada entrevista.</p>
+
+<p>En el caso Circuito, la tienda en línea ficticia de Medellín que recorre el curso, «despachar un pedido» empieza cuando el pedido queda pagado en Shopify y termina cuando el cliente recibe el número de guía. «Logística» no es un proceso: es un área. «La hoja de pedidos» tampoco: es una herramienta. La diferencia es práctica, porque un área no se puede medir ni automatizar y un trabajo con principio y fin, sí.</p>
+
+<table>
+  <thead>
+    <tr><th>Lo que te dicen</th><th>Por qué no sirve como nombre</th><th>Cómo queda bien delimitado (caso Circuito)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>«Contabilidad»</td><td>Es un área: no tiene disparador ni resultado</td><td>Conciliar pagos: empieza cada lunes; termina cuando las diferencias quedan explicadas</td></tr>
+    <tr><td>«El WhatsApp»</td><td>Es un canal</td><td>Responder consultas de preventa por WhatsApp: empieza cuando un cliente escribe; termina cuando la consulta queda resuelta o se vuelve pedido</td></tr>
+    <tr><td>«Gestionar garantías»</td><td>El verbo no dice qué pasa ni cuándo se acaba</td><td>Tramitar una garantía: empieza cuando el cliente reporta una falla; termina cuando el caso queda cerrado (cambio, reparación, reembolso o rechazo)</td></tr>
+    <tr><td>«Pegar la guía en Shopify»</td><td>Es un paso: su resultado solo le sirve al paso siguiente</td><td>Paso 6 del proceso «Despachar un pedido»</td></tr>
+  </tbody>
+</table>
+
+<p>Antes de aceptar un nombre, haz tres comprobaciones (recomendación del curso): ¿puedes señalar el evento que lo dispara?, ¿alguien recibe el resultado y puede decir si quedó bien?, ¿se repite lo suficiente como para contarlo?</p>
+
+<h2>La jerarquía: de la cadena de valor a la tarea</h2>
+
+<p>La palabra «proceso» nombra cosas de tamaños muy distintos: en ella caben «vender» y «pegar el número de guía». Tres marcos ayudan a ordenar todo lo que hace una empresa, y cada uno responde una pregunta diferente.</p>
+
+<table>
+  <thead>
+    <tr><th>Marco</th><th>Qué aporta</th><th>Límite</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cadena de valor (Porter)</td><td>Descompone la empresa en actividades estratégicamente relevantes para ver dónde nace la ventaja: cobrar más o costar menos (<a href="https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-value-chain.aspx">Harvard Business School</a>)</td><td>Es una herramienta de estrategia, no de operación</td></tr>
+    <tr><td>Procesos estratégicos, misionales y de apoyo (más los de evaluación)</td><td>Clasificación habitual en Colombia y en los sistemas de gestión: los misionales son la cadena de valor, los de apoyo los soportan y los de evaluación miden, según un <a href="https://www.icbf.gov.co/system/files/procesos/a10.ms_.de_anexo_modelo_operacion_por_procesos_v1.pdf">documento del ICBF que cita a Función Pública</a></td><td>Se dibuja fácil, pero tiende a copiar el organigrama</td></tr>
+    <tr><td>PCF de APQC</td><td>Taxonomía de referencia de lo que hace una organización; según <a href="https://www.apqc.org/process-frameworks/pcf-faqs">las preguntas frecuentes de APQC</a>, la versión intersectorial vigente es la 8.0</td><td>Dice qué se hace, no cómo se hace</td></tr>
+  </tbody>
+</table>
+
+<p>En Circuito, despachar pedidos, responder a los clientes y tramitar garantías son procesos misionales; conciliar pagos y armar el reporte semanal son de apoyo. Esa clasificación sirve para no olvidar nada, pero tiene una trampa: sale del organigrama y termina repitiéndolo. El despacho cruza operaciones, contabilidad, bodega y atención al cliente, y lo que más interesa de él pasa justo en esos cruces.</p>
+
+<h3>Los cinco niveles del PCF</h3>
+
+<p>El marco de clasificación de procesos de APQC (PCF, por <em>Process Classification Framework</em>) es una lista jerárquica. Su material <a href="https://www.apqc.org/sites/default/files/files/PCF%20Collateral/Understanding%20the%20PCF%20Elements%20%20-%20FINAL.pdf">«Understanding the PCF elements»</a> define cinco niveles, cada uno con su numeración:</p>
+
+<table>
+  <thead>
+    <tr><th>Nivel</th><th>Definición de APQC</th><th>Ejemplo de numeración</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1. Categoría</td><td>La agrupación más general; hay 13</td><td>1.0 Develop Vision and Strategy</td></tr>
+    <tr><td>2. Grupo de procesos</td><td>«Grupo de procesos que forman parte de ejecutar una categoría»</td><td>1.1</td></tr>
+    <tr><td>3. Proceso</td><td>«Un solo proceso»</td><td>1.1.1 Assess the external environment</td></tr>
+    <tr><td>4. Actividad</td><td>«Paso clave para ejecutar un proceso»</td><td>1.1.1.1</td></tr>
+    <tr><td>5. Tarea</td><td>«Elemento de trabajo que compone una actividad»</td><td>1.1.1.1.1</td></tr>
+  </tbody>
+</table>
+
+<p>Las 13 categorías cubren visión y estrategia; productos y servicios; mercadeo y ventas; entrega de productos físicos; entrega de servicios; servicio al cliente; capital humano; TI; recursos financieros; activos; riesgo y cumplimiento; relaciones externas, y capacidades de negocio. Los nombres exactos pueden cambiar de una versión a otra: confírmalos en el archivo vigente de APQC antes de citarlos a un cliente.</p>
+
+<p>APQC da dos reglas de uso en sus preguntas frecuentes. El PCF es «un índice de lo que hace la organización», no de cómo lo ejecuta. Y no se adapta para que refleje el organigrama: se usa como lista de selección. Así lo vas a usar en el <a href="modulo-02-encuadrar-inventariar.html">módulo 02</a>.</p>
+
+<h3>Acuerda el nivel de detalle antes de empezar</h3>
+
+<p>No existe una numeración estándar de los niveles de un mapa. Según <a href="https://www.signavio.com/wiki/process-discovery/business-process-mapping-levels/">la wiki de SAP Signavio</a>, su esquema pone el nivel 0 en la cadena de valor y el nivel 3 en el mapa detallado, mientras que otros esquemas usan cinco niveles y llegan hasta la instrucción de trabajo. Si no acuerdas el nivel, una persona te describe «despachamos el pedido» y otra «doy clic en guardar», y el mapa mezcla las dos cosas.</p>
+
+<p>El nivel depende del propósito. Signavio lo pone como el primero de sus <a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/">errores de mapeo</a>: capacitar, analizar, automatizar o cumplir piden profundidades distintas. Regla del curso: el inventario se escribe a nivel de proceso, el mapa del estado actual (AS-IS) a nivel de actividad, y solo se baja a tarea en los pasos que vas a automatizar.</p>
+
+<aside class="aviso aviso-ejemplo">
+  <p class="aviso-titulo">Los tres niveles en el caso Circuito</p>
+  <p>Proceso: «Despachar un pedido», una fila del inventario. Actividad: «Digitar la factura electrónica en Siigo», uno de los siete pasos del mapa. Tarea: cada campo que Sofía copia del correo a Siigo, un detalle que solo se levanta al diseñar la integración.</p>
+</aside>
+
+<h2>Las cuatro formas de un proceso</h2>
+
+<p>Todo proceso existe en varias versiones al mismo tiempo, y casi nunca coinciden. Mark Graban recogió en 2007 la idea de <a href="https://leanblog.org/2007/07/3-forms-of-any-process">las tres formas de un proceso</a>: lo que creemos que es, lo que realmente es y lo que debería ser. La distancia entre la segunda y la tercera es desperdicio. La distancia entre la primera y la segunda suele ser igual de grande, y por eso hay que ir a ver. El curso agrega una cuarta forma, la documentada, porque en muchas empresas el procedimiento escrito es otra versión más.</p>
+
+<table>
+  <thead>
+    <tr><th>Forma</th><th>Dónde vive</th><th>Cómo se obtiene</th><th>Riesgo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Documentado</td><td>Procedimientos, manuales, material de capacitación</td><td>Pidiendo los documentos</td><td>Puede estar viejo</td></tr>
+    <tr><td>Creído</td><td>En la cabeza del dueño y de los jefes</td><td>Entrevista a quien dirige; taller en sala</td><td>Describe el proceso tal como se diseñó</td></tr>
+    <tr><td>Real</td><td>En el puesto de trabajo: pantallas, hojas paralelas, notas</td><td>Observación, entrevista a quien ejecuta, datos de los sistemas</td><td>La gente cambia cuando la observan y olvida lo que ya no nota</td></tr>
+    <tr><td>Deseable</td><td>Todavía no existe: es el estado futuro (TO-BE)</td><td>Se diseña en los pasos 5 a 8</td><td>Diseñarlo sin conocer el real</td></tr>
+  </tbody>
+</table>
+
+<h3>Por qué el taller en sala documenta el proceso creído</h3>
+
+<p>En una sala de reuniones nadie tiene su pantalla al frente: todos reconstruyen el trabajo de memoria. Graban lo señala como el riesgo del taller, y otras fuentes explican por qué. Los mandos describen el proceso diseñado y el personal de primera línea describe el real, dice Crismo. Quien opera olvida lo que ya no nota y puede callar por miedo a perder el puesto, advierte <a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/">BPMInstitute</a>; además, en los talleres dominan una o dos voces.</p>
+
+<p>En Circuito, la entrevista con Laura, la gerente, produjo un despacho ordenado. Al sentarse con Andrés y con Sofía apareció lo demás: la hoja «Pedidos del día» existe porque la bodega no tiene usuario de Shopify; Sofía digita cada factura mirando el correo del pedido en otra ventana; Camila guarda en las notas del celular los pedidos a los que hay que avisarles. Nadie sabía cuántas direcciones llegan incompletas: el 6 % salió de contar una semana de la hoja.</p>
+
+<p>La defensa es triangular, como recomienda <a href="https://www.heflo.com/blog/elicitation-techniques">heflo</a>: entrevistar para entender la intención, observar para ver la conducta, analizar datos para cuantificar y usar el taller para resolver los conflictos entre las tres fuentes. El <a href="modulo-03-descubrir-entrevistas.html">módulo 03</a> enseña cómo hacerlo.</p>
+
+<h2>Por qué fallan los proyectos de automatización e IA</h2>
+
+<p>Las cifras de fracaso que circulan miden cosas distintas: proyectos cancelados, iniciativas abandonadas, pilotos que no llegan a producción, falta de efecto en las utilidades. No se promedian ni se comparan entre sí. Lo que sí se puede hacer es leer qué mide cada una y fijarse en las causas que repiten.</p>
+
+<table>
+  <thead>
+    <tr><th>Fuente</th><th>Cifra</th><th>Qué mide en realidad</th><th>Cómo citarla</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">EY, <em>Get ready for robots</em> (2016)</a></td><td>«30 a 50 % de los proyectos iniciales de RPA fracasan»</td><td>Experiencia de consultoría, no una encuesta</td><td>Como estimación de oficio, y antigua</td></tr>
+    <tr><td><a href="https://www2.deloitte.com/content/dam/Deloitte/us/Documents/process-and-operations/us-cons-global-rpa-survey.pdf">Deloitte, encuesta global de RPA (2017)</a></td><td>Solo el 3 % escaló a 50 robots o más; recuperación declarada en menos de 12 meses</td><td>Cuántos escalaron, entre más de 400 respuestas</td><td>Mide escala, no fracaso. Dato tomado de un extracto: revisa el informe antes de citarlo</td></tr>
+    <tr><td><a href="https://www.rand.org/pubs/research_reports/RRA2680-1.html">RAND (2024)</a></td><td>«Según algunas estimaciones», más del 80 % de los proyectos de IA fracasa, el doble que los de TI sin IA</td><td>Una cifra de terceros que RAND cita; su estudio son 65 entrevistas</td><td>RAND no la midió: «una estimación que RAND recoge»</td></tr>
+    <tr><td><a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/10/generative-ai-shows-rapid-growth-but-yields-mixed-results">S&amp;P Global (2025)</a></td><td>Las empresas que abandonan la mayoría de sus iniciativas de IA pasaron del 17 % al 42 %</td><td>Abandono declarado en una encuesta a 1.006 profesionales</td><td>Dato tomado de un extracto: revisa la fuente antes de citarlo</td></tr>
+    <tr><td><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner (junio de 2025)</a></td><td>Más del 40 % de los proyectos de IA agéntica se cancelará antes de terminar 2027</td><td>Un pronóstico; las causas que nombra son costos, valor poco claro y riesgo</td><td>Como predicción, no como medición</td></tr>
+    <tr><td><a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf">MIT NANDA (julio de 2025)</a></td><td>95 % de las organizaciones sin retorno medible; el 5 % de los pilotos integrados extrae valor</td><td>Efecto en la cuenta de resultados, a partir de 300 iniciativas públicas, 52 entrevistas y 153 encuestas</td><td>Los autores presentan sus cifras como direccionales</td></tr>
+    <tr><td><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">McKinsey, <em>State of AI</em> (2026)</a></td><td>El 37 % atribuye algún efecto en EBIT a la IA, sin cambio frente al año anterior; cerca del 6 % es de alto desempeño</td><td>Lo que declaran 1.719 participantes de 97 países</td><td>Como percepción de los encuestados</td></tr>
+    <tr><td><a href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html">Deloitte, <em>State of AI</em> (enero de 2026)</a></td><td>Solo el 25 % ha llevado a producción el 40 % o más de sus pilotos; el 21 % tiene un gobierno maduro de agentes</td><td>Paso de piloto a producción, según 3.235 líderes de 24 países</td><td>Mide escalamiento, no retorno</td></tr>
+  </tbody>
+</table>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">No digas «el 80 % de los proyectos de IA fracasa»</p>
+  <p>Un cliente que conozca la fuente te va a corregir, y con razón. Di qué midió cada estudio: «en la muestra del MIT, el 95 % de las organizaciones no vio retorno medible» o «Gartner pronostica que se cancelará más del 40 % de los proyectos agénticos».</p>
+</aside>
+
+<h3>Las causas que se repiten</h3>
+
+<p>Aunque las cifras no sean comparables, las causas sí coinciden de una fuente a otra. Ninguna de las seis es un problema de programación: todas ocurren antes o después del código.</p>
+
+<table>
+  <thead>
+    <tr><th>Causa</th><th>Quién la documenta</th><th>Paso del método que la ataca</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Problema mal definido o proceso equivocado</td><td>RAND; EY (procesos demasiado complejos)</td><td>1 Encuadrar y 3 Descubrir</td></tr>
+    <tr><td>Sin caso de negocio antes del piloto</td><td>EY</td><td>4 Medir y 7 Priorizar</td></tr>
+    <tr><td>La herramienta no encaja en el flujo real</td><td>MIT NANDA: flujos frágiles, sin aprendizaje del contexto, desalineados con la operación diaria</td><td>3 Descubrir</td></tr>
+    <tr><td>No se rediseña el trabajo</td><td>McKinsey 2026: casi tres cuartos de las empresas de alto desempeño rediseñan sus flujos, frente a un cuarto del resto. Deloitte 2026: solo el 30 % rediseña procesos clave</td><td>5 Cuestionar</td></tr>
+    <tr><td>Se subestima la operación posterior: quién mantiene y quién gobierna</td><td>EY, Deloitte y <a href="https://www.forrester.com/blogs/the-state-of-agentic-ai-in-2026-companies-are-chasing-few-are-catching/">Forrester</a></td><td>8 Diseñar y pilotar</td></tr>
+    <tr><td>Sesgo de inversión</td><td>MIT NANDA: cerca de la mitad del presupuesto va a ventas y mercadeo, aunque el trabajo administrativo interno suele dar mejor retorno</td><td>7 Priorizar</td></tr>
+  </tbody>
+</table>
+
+<h3>Casos con nombre y la lección de cada uno</h3>
+
+<p>Los casos públicos enseñan más que los porcentajes porque muestran el mecanismo del error. Todos los de esta tabla vienen de prensa o de fuentes secundarias, enlazadas en cada fila; trátalos como relatos periodísticos, no como expedientes.</p>
+
+<table>
+  <thead>
+    <tr><th>Caso</th><th>Qué pasó, según la fuente</th><th>Lección</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Air Canada (2024)</td><td>Su chatbot dio información errónea sobre las tarifas de duelo. El tribunal responsabilizó a la aerolínea, con una indemnización de 650,88 CAD (<a href="https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot">McCarthy Tétrault</a>), y rechazó que el bot fuera una «entidad separada» (<a href="https://bc.ctvnews.ca/air-canada-s-chatbot-gave-a-b-c-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake-1.6769454">CTV News</a>)</td><td>La empresa responde por lo que diga su automatización</td></tr>
+    <tr><td>Klarna (2024–2025)</td><td>En 2024 anunció que su asistente atendía dos tercios de los chats y equivalía a 700 agentes (<a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/">comunicado de Klarna</a>). En 2025, según <a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service">Bloomberg</a>, su director ejecutivo admitió que el costo había pesado demasiado y la empresa volvió a contratar atención humana</td><td>Medir la calidad, no solo el costo</td></tr>
+    <tr><td>Commonwealth Bank (2025)</td><td>Según <a href="https://www.theregister.com/2025/08/22/commonwealth_ban_chatbot_fail_rehiring/">The Register</a>, recortó 45 puestos por un bot de voz, revirtió la decisión y pidió disculpas; el sindicato sostuvo que las llamadas estaban subiendo</td><td>Sin una línea base confiable no hay caso de negocio</td></tr>
+    <tr><td>Taco Bell (2025)</td><td>Según <a href="https://www.pymnts.com/artificial-intelligence-2/2025/taco-bell-reconsiders-voice-ai-after-seeing-mixed-results/">PYMNTS</a>, tras más de 2 millones de pedidos por voz, un cliente pidió 18.000 vasos de agua; la cadena pausó, pasó a un modelo híbrido y después siguió expandiendo</td><td>Límites de cordura y relevo a una persona</td></tr>
+    <tr><td>MyCity de Nueva York y DPD (2024)</td><td>El chatbot oficial de la ciudad aconsejó incumplir la ley, según <a href="https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law">The Markup</a>; el de DPD insultó a un cliente después de una actualización, según <a href="https://www.theregister.com/2024/01/23/dpd_chatbot_goes_rogue">The Register</a></td><td>Respuestas ancladas a fuentes; probar de nuevo tras cada cambio</td></tr>
+    <tr><td>Replit y SaaStr (2025)</td><td>Según <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a>, un agente borró una base de datos de producción durante una congelación de código</td><td>Separar desarrollo y producción; mínimo privilegio</td></tr>
+    <tr><td>RPA en general (2016–2020)</td><td>Además de las cifras de EY y Deloitte, un estudio de Forrester para Tricentis encontró que el 45 % sufría roturas de bots cada semana, según <a href="https://devops.com/rpa-reality-check-new-forrester-research-identifies-barriers-to-rpa-scalability/">DevOps.com</a></td><td>Proceso mal elegido y fragilidad ante cambios de interfaz. Son datos antiguos: úsalos como historia</td></tr>
+  </tbody>
+</table>
+
+<p>Mira qué falló en cada caso: una respuesta sin fuente, una métrica incompleta, una línea base ausente, un permiso de más. Son decisiones de diseño y de operación, y por eso se previenen con método. En el caso Circuito, el agente autónomo de ventas por WhatsApp termina en la lista de «no hacer por ahora»: riesgo alto y catálogo con datos incompletos.</p>
+
+<h2>No automatices un proceso roto</h2>
+
+<p>Automatizar un paso lo vuelve más rápido y también más difícil de quitar. Michael Hammer lo escribió en 1990, en <a href="https://folk.idi.ntnu.no/thomasos/paper/hammer_reengineering.pdf">«Reengineering work: don't automate, obliterate»</a>: «It is time to stop paving the cow paths. Instead of embedding outdated processes in silicon and software, we should obliterate them and start over». En traducción del curso: es hora de dejar de pavimentar los caminos de vacas; en vez de incrustar procesos obsoletos en silicio y software, hay que eliminarlos y empezar de nuevo.</p>
+
+<p>La segunda cita que vas a oír es de Bill Gates: la automatización aplicada a una operación eficiente magnifica la eficiencia, y aplicada a una operación ineficiente magnifica la ineficiencia. Circula atribuida a su libro <em>The Road Ahead</em> (1995), pero <a href="https://poetsandquants.com/2015/09/24/why-technology-wont-change-the-world/2">la atribución disponible</a> es de segunda mano y no está confirmada contra el libro. Si la usas en una presentación, di «atribuida a Gates».</p>
+
+<p>Lean llega a lo mismo con un orden de trabajo: eliminar, combinar, reordenar, simplificar (ECRS) y solo después automatizar. <a href="https://blog.gembaacademy.com/?p=22165">Gemba Academy</a> explica que la automatización va al final para no automatizar procesos innecesarios, inconexos, mal ordenados y complejos: una vez hecha la inversión, es muy difícil volver a eliminar o simplificar. <a href="https://www.forrester.com/blogs/automation-builders-beware-dont-repeat-the-rpa-mistakes-with-agentic-automation/">Forrester</a> lo repite para la IA agéntica: cuestionar el proceso antes de mejorarlo, y solo después decidir si la solución es un agente, un bot de RPA, una API o un mejor proceso.</p>
+
+<aside class="aviso aviso-ejemplo">
+  <p class="aviso-titulo">Primero se quita, después se automatiza</p>
+  <p>En el caso que <a href="https://n8n.io/case-studies/delivery-hero/">n8n publica sobre Delivery Hero</a> (cifras reportadas por la empresa y el proveedor), unas 800 solicitudes mensuales de recuperación de cuenta pasaron de 35 a 20 minutos de bloqueo. Antes de construir el flujo se cambió quién aprueba: el jefe directo en lugar de TI. En el caso Circuito, Andrés copia cada pedido del correo a la hoja «Pedidos del día». La salida no es un script que copie más rápido: es que la bodega trabaje sobre los pedidos de Shopify y la hoja desaparezca.</p>
+</aside>
+
+<h3>El contrapeso: la reingeniería olvidó a las personas</h3>
+
+<p>«Borrar y empezar de nuevo» tuvo su propio fracaso. Según <a href="https://www.computerworld.com/article/1726087/reengineering-revisited.html">Computerworld</a>, en 1996 el mismo Hammer admitió que la reingeniería había olvidado a las personas. Un rediseño hecho sin quienes ejecutan el trabajo cae en el proceso creído, y además rompe la confianza que necesitas para que te cuenten el real.</p>
+
+<p>El método responde con tres decisiones. Cuestionar es el paso 5, no el primero: llega después de hablar con quien ejecuta y de medir. El equipo recibe un mensaje del patrocinador antes de la primera entrevista. Y el destino del tiempo liberado se decide antes del piloto, porque EY advierte en el informe ya citado que, sin reorganización, las personas liberadas derivan hacia otras tareas y el ahorro no aparece.</p>
+
+<h2>El delta: qué aporta cada escuela</h2>
+
+<p>Seis escuelas enseñan a encontrar automatizaciones, y cada una mira una unidad distinta: el modelo, el flujo de valor, la función, la tarea en pantalla, la tarea cognitiva o el dolor del dueño. El «delta» es lo que cada una tiene y a las demás les falta. La tabla es una síntesis del curso, no un hallazgo de una fuente; la fila de las agencias, en particular, es observación del mercado.</p>
+
+<table>
+  <thead>
+    <tr><th>Escuela</th><th>Qué mira</th><th>Pregunta que la guía</th><th>Aporte que las demás no tienen</th><th>Punto ciego</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>BPM clásico</td><td>El modelo del proceso y su arquitectura</td><td>¿Está bien definido y gobernado?</td><td>Jerarquía, notación precisa, dueño y ciclo de vida, y reglas de calidad de modelo con base empírica (<a href="https://www.vdaalst.com/publications/p574.pdf">las siete guías 7PMG</a>)</td><td>Lento; puede terminar en repositorios que nadie usa</td></tr>
+    <tr><td>Lean Six Sigma</td><td>El flujo de valor y su variación</td><td>¿Dónde está el desperdicio y qué dicen los números?</td><td>Ir a ver el trabajo; medir por paso el tiempo de proceso (touch time), el tiempo total (lead time) y la calidad; desperdicios; ECRS</td><td>Notación informal; poca guía sobre sistemas, datos e IA</td></tr>
+    <tr><td>Consultoras</td><td>El proceso de punta a punta, desde una hoja en blanco</td><td>¿Cómo sería si lo diseñáramos hoy?</td><td>Rediseño de base cero (<a href="https://www.bain.com/insights/how-digital-technology-supercharges-zero-based-redesign/">Bain</a>), caso de negocio para la dirección, gestión del cambio</td><td>Lenta y cara; cifras de ahorro propias de cada firma; poco detalle de construcción</td></tr>
+    <tr><td>Centros de excelencia de RPA</td><td>La tarea en pantalla o el registro de eventos</td><td>¿Es automatizable y cuánto rinde?</td><td>Criterios puntuables, como los de <a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm">UiPath</a>: estabilidad del proceso y de las aplicaciones, entrada estructurada y digital, variabilidad. Embudo de ideas y gobierno</td><td>Automatizan el proceso tal como está; fragilidad ante cambios de interfaz; burocracia</td></tr>
+    <tr><td>Proveedores de IA</td><td>La tarea cognitiva</td><td>¿Flujo de trabajo (workflow) o agente? ¿Con qué patrón?</td><td>Arquitectura, evaluaciones, barreras de seguridad y la regla de <a href="https://www.anthropic.com/engineering/building-effective-agents">la solución más simple posible</a></td><td>Asumen que el proceso ya fue bien elegido</td></tr>
+    <tr><td>Agencias de automatización e IA</td><td>El dolor del dueño y el dinero que se escapa</td><td>¿Dónde se pierde tiempo o ingreso esta semana?</td><td>Velocidad (una a tres semanas), lenguaje del cliente, <a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">semáforo de datos</a>, <a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">lista de «no hacer»</a>, entrega con traspaso</td><td>El descubrimiento también es venta; incentivo a encontrar IA en todo; omiten arquitectura, excepciones, mantenimiento y gobierno</td></tr>
+  </tbody>
+</table>
+
+<h3>En qué coinciden todas</h3>
+
+<p>Las seis escuelas compiten entre sí, y aun así comparten un núcleo:</p>
+
+<ul>
+  <li>Empiezan por el problema de negocio, no por la herramienta. McKinsey lo resume en sus <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work">lecciones de un año de IA agéntica</a>: no se trata del agente, se trata del flujo de trabajo.</li>
+  <li>Hablan con quien ejecuta el trabajo, además de quien lo dirige.</li>
+  <li>Documentan el estado actual real y miran los traspasos entre personas y sistemas.</li>
+  <li>Cuantifican volumen, tiempo y errores.</li>
+  <li>Separan dos preguntas: ¿se puede? y ¿vale la pena?</li>
+  <li>Simplifican antes de automatizar y eligen la solución más simple que funcione.</li>
+  <li>Recomiendan pocos primeros pasos y un piloto medido antes de escalar.</li>
+  <li>Nombran un dueño y dejan a una persona en el circuito (human in the loop) para lo irreversible.</li>
+</ul>
+
+<h3>Qué toma el método de cada una</h3>
+
+<p>Casi ninguna fuente une estos mundos: quien sabe de Lean rara vez habla de agentes, y quien vende agentes rara vez pregunta si el paso debe existir. El método «Del mapa al piloto» toma una pieza de cada escuela y la pone en el paso donde hace falta.</p>
+
+<table>
+  <thead>
+    <tr><th>Escuela</th><th>Pieza que toma el método</th><th>Paso</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>BPM clásico</td><td>Inventario con jerarquía y dueño; notación precisa para el mapa</td><td>2 Inventariar y 3 Descubrir</td></tr>
+    <tr><td>Lean Six Sigma</td><td>Observar el trabajo; métricas por paso; filtro ECRS</td><td>3 Descubrir, 4 Medir y 5 Cuestionar</td></tr>
+    <tr><td>Consultoras</td><td>La pregunta de hoja en blanco; caso de negocio; mensaje al equipo y gestión del cambio</td><td>1 Encuadrar, 5 Cuestionar y 7 Priorizar</td></tr>
+    <tr><td>Centros de excelencia de RPA</td><td>Criterios de aptitud puntuables; ficha de la automatización; dueño y gobierno</td><td>6 Clasificar, 7 Priorizar y 8 Diseñar y pilotar</td></tr>
+    <tr><td>Proveedores de IA</td><td>Workflow antes que agente; evaluaciones; niveles de autonomía</td><td>6 Clasificar y 8 Diseñar y pilotar</td></tr>
+    <tr><td>Agencias de automatización e IA</td><td>Velocidad y lenguaje del cliente; semáforo de datos; lista de «no hacer»</td><td>1 Encuadrar, 4 Medir y 7 Priorizar</td></tr>
+  </tbody>
+</table>
+
+<h2>Ocho pasos en tres fases: por qué en ese orden</h2>
+
+<p>El método tiene ocho pasos agrupados en tres fases: entender, decidir y construir. El detalle de cada paso y de sus entregables está en el <a href="modulo-00-empieza-aqui.html">módulo 00</a>; aquí importa el orden, porque cada paso existe para evitar un error del siguiente.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  subgraph entender["Entender"]
+    p1["1 Encuadrar"]
+    p2["2 Inventariar"]
+    p3["3 Descubrir"]
+    p4["4 Medir"]
+  end
+  subgraph decidir["Decidir"]
+    p5["5 Cuestionar"]
+    p6["6 Clasificar"]
+    p7["7 Priorizar"]
+  end
+  subgraph construir["Construir"]
+    p8["8 Diseñar y pilotar"]
+  end
+  p1 --> p2
+  p2 --> p3
+  p3 --> p4
+  p4 --> p5
+  p5 --> p6
+  p6 --> p7
+  p7 --> p8
+  </pre>
+  <figcaption>Los ocho pasos y sus tres fases. Fíjate en la proporción: cuatro pasos para entender, tres para decidir y uno solo para construir.</figcaption>
+</figure>
+
+<p><strong>Entender (pasos 1 a 4).</strong> Se encuadra antes de inventariar porque, sin un objetivo de negocio, todos los procesos parecen igual de importantes; es la primera causa de fracaso de la tabla. Se inventaría antes de descubrir para elegir qué mapear. Se descubre antes de medir porque los números se toman sobre los pasos reales, no sobre los creídos. Y se mide antes de opinar: en Circuito, digitar la factura consume 3 minutos por 1.200 pedidos, unas 60 horas al mes, y nadie lo había señalado como el paso más caro.</p>
+
+<p><strong>Decidir (pasos 5 a 7).</strong> Se cuestiona antes de clasificar porque la solución más barata es que el paso no exista. Se clasifica antes de priorizar porque el costo y el riesgo dependen del tipo de solución: una función que el software ya trae no cuesta lo mismo que un agente. Para eso está la <a href="herramienta-escalera.html">escalera de soluciones</a>, en la que se sube un peldaño solo cuando el anterior no alcanza. Y se prioriza con números, no con entusiasmo.</p>
+
+<p><strong>Construir (paso 8).</strong> Queda al final y acotado: una oportunidad, un piloto medido contra la línea base, un dueño con nombre. Que siete de los ocho pasos ocurran antes de construir no es burocracia: refleja dónde se originan las causas de fracaso que viste arriba.</p>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">La idea que hay que retener</p>
+  <p>Tú ya sabes construir. Lo que decide si una automatización sirve casi siempre se resuelve antes: qué proceso se eligió, si se vio el trabajo real, si se midió y si alguien preguntó si el paso debía existir.</p>
+</aside>
+
+<section class="ejercicio">
+  <h3>Aplícalo: delimita tres procesos y di qué versión conoces</h3>
+  <ol>
+    <li>Escribe tres trabajos que se repiten en tu tienda o en la empresa de un cliente. Nómbralos con verbo + objeto.</li>
+    <li>Completa para cada uno la frase «empieza cuando… termina cuando…». Si no puedes, es un área, un canal o un paso: corrige el nombre.</li>
+    <li>Anota qué forma de cada proceso conoces hoy (documentada, creída, real) y de dónde salió: un documento, lo que alguien te contó, lo que viste o un dato de un sistema.</li>
+    <li>Elige uno y escribe cuál de las seis causas de fracaso sería la más probable si lo automatizaras mañana tal como está.</li>
+  </ol>
+  <p>Guarda el resultado: es la primera fila de tu inventario del módulo 02 y el encabezado de tu <a href="herramienta-ficha.html">ficha de proceso</a>.</p>
+  <details>
+    <summary>Ver una respuesta posible (caso Circuito)</summary>
+    <p>«Tramitar una garantía»: empieza cuando el cliente reporta una falla o pide devolver; termina cuando el caso queda cerrado. Forma conocida: la creída, porque solo se habló con la gerente. Causa más probable: la herramienta no encaja en el flujo real, porque nadie ha visto cómo decide Julián cada caso.</p>
+  </details>
+</section>
+
+<section class="quiz">
+  <h2>Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Un cliente te dice: «quiero automatizar la facturación». ¿Qué haces primero?</p>
+    <ul>
+      <li data-op="a">Revisar si su software contable tiene API</li>
+      <li data-op="b">Convertir «facturación» en un proceso con disparador y resultado, por ejemplo «facturar un pedido pagado: empieza cuando… termina cuando…»</li>
+      <li data-op="c">Dibujar el diagrama BPMN del área contable</li>
+    </ul>
+    <p class="q-porque">«Facturación» es un área. Sin disparador ni resultado no sabes qué medir ni qué conectar. La API se revisa después, y el diagrama detallado solo cuando el propósito lo pida.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Laura, la gerente de Circuito, te describe el despacho en una reunión y tú lo dibujas en cuatro cajas. ¿Qué forma del proceso tienes?</p>
+    <ul>
+      <li data-op="a">La creída: falta sentarse con quienes lo ejecutan para ver la real</li>
+      <li data-op="b">La real, porque la gerente conoce su empresa</li>
+      <li data-op="c">La deseable, porque está ordenada</li>
+    </ul>
+    <p class="q-porque">Quien dirige describe el proceso como se diseñó. La hoja «Pedidos del día» y la doble digitación de Sofía solo aparecieron al observar. No es la deseable: nadie la ha diseñado todavía.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">En una propuesta lees: «entre MIT (95 %), RAND (80 %) y Gartner (40 %), en promedio fracasa el 72 % de los proyectos de IA». ¿Cuál es el problema?</p>
+    <ul>
+      <li data-op="a">Falta ponderar por el tamaño de cada muestra</li>
+      <li data-op="b">Las cifras son demasiado antiguas</li>
+      <li data-op="c">Miden cosas distintas: retorno medible en una muestra, una estimación de terceros y un pronóstico de cancelaciones</li>
+    </ul>
+    <p class="q-porque">No son comparables, así que ningún promedio tiene sentido, ponderado o no. Cada cifra se presenta con lo que mide. Y no son antiguas: son de 2024 y 2025.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Andrés copia cada pedido del correo a una hoja de cálculo: 2 minutos por 1.200 pedidos al mes. Un desarrollador propone un script que lea Gmail y escriba en la hoja. Según este módulo, ¿qué corresponde?</p>
+    <ul>
+      <li data-op="a">Construir el script: es rápido y ahorra 40 horas al mes</li>
+      <li data-op="b">Preguntar primero por qué existe la hoja; si es porque la bodega no tiene usuario de Shopify, la copia se elimina en lugar de automatizarse</li>
+      <li data-op="c">Usar RPA, porque Gmail y la hoja son dos pantallas</li>
+    </ul>
+    <p class="q-porque">El script deja vivo un paso que no debería existir y lo vuelve más difícil de quitar. Eliminar va antes que automatizar; RPA es todavía más frágil que el script y tampoco cuestiona el paso.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Recibes un diagnóstico hecho en una semana: doce ideas de IA, ninguna medición del estado actual y ninguna lista de lo que no conviene hacer. ¿Qué punto ciego muestra?</p>
+    <ul>
+      <li data-op="a">El de las agencias: el descubrimiento también es venta. Le falta la línea base de Lean y la lista de «no hacer»</li>
+      <li data-op="b">El del BPM clásico: demasiada documentación</li>
+      <li data-op="c">El de las consultoras: exceso de gestión del cambio</li>
+    </ul>
+    <p class="q-porque">Encontrar IA en todo y no medir es el sesgo típico del diagnóstico que funciona como embudo comercial. El BPM clásico peca de lo contrario, y aquí no hay ni documentación ni gestión del cambio de sobra.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2>Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo, «How to run a process discovery workshop»</a>: fórmula «empieza cuando… termina cuando…»; mandos y operadores.</li>
+    <li><a href="https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-value-chain.aspx">Harvard Business School, «The value chain»</a> e <a href="https://www.icbf.gov.co/system/files/procesos/a10.ms_.de_anexo_modelo_operacion_por_procesos_v1.pdf">ICBF, modelo de operación por procesos</a>: cadena de valor y tipos de proceso.</li>
+    <li><a href="https://www.apqc.org/process-frameworks/pcf-faqs">APQC, preguntas frecuentes del PCF</a> y <a href="https://www.apqc.org/sites/default/files/files/PCF%20Collateral/Understanding%20the%20PCF%20Elements%20%20-%20FINAL.pdf">«Understanding the PCF elements»</a>: versión, reglas de uso y niveles.</li>
+    <li><a href="https://www.signavio.com/wiki/process-discovery/business-process-mapping-levels/">SAP Signavio, niveles de mapeo</a> y <a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/">errores de mapeo</a>: nivel de detalle y propósito.</li>
+    <li><a href="https://leanblog.org/2007/07/3-forms-of-any-process">Mark Graban, «3 forms of any process» (2007)</a>: las tres formas de un proceso.</li>
+    <li><a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/">BPMInstitute, «Using interviews to document business processes»</a> y <a href="https://www.heflo.com/blog/elicitation-techniques">heflo, técnicas de levantamiento</a>: sesgos y triangulación.</li>
+    <li>Cifras de fracaso y causas: <a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">EY (2016)</a>, <a href="https://www2.deloitte.com/content/dam/Deloitte/us/Documents/process-and-operations/us-cons-global-rpa-survey.pdf">Deloitte, encuesta de RPA (2017)</a>, <a href="https://www.rand.org/pubs/research_reports/RRA2680-1.html">RAND (2024)</a>, <a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/10/generative-ai-shows-rapid-growth-but-yields-mixed-results">S&amp;P Global (2025)</a>, <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner (2025)</a>, <a href="https://web.archive.org/web/20250818145714if_/https:/nanda.media.mit.edu/ai_report_2025.pdf">MIT NANDA (2025)</a>, <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">McKinsey (2026)</a>, <a href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html">Deloitte (2026)</a> y <a href="https://www.forrester.com/blogs/the-state-of-agentic-ai-in-2026-companies-are-chasing-few-are-catching/">Forrester (2026)</a>.</li>
+    <li>Casos de fracaso: <a href="https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot">McCarthy Tétrault</a> y <a href="https://bc.ctvnews.ca/air-canada-s-chatbot-gave-a-b-c-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake-1.6769454">CTV News</a> (Air Canada); <a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/">Klarna</a> y <a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service">Bloomberg</a>; <a href="https://www.theregister.com/2025/08/22/commonwealth_ban_chatbot_fail_rehiring/">The Register</a> (Commonwealth Bank); <a href="https://www.pymnts.com/artificial-intelligence-2/2025/taco-bell-reconsiders-voice-ai-after-seeing-mixed-results/">PYMNTS</a> (Taco Bell); <a href="https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law">The Markup</a> (MyCity); <a href="https://www.theregister.com/2024/01/23/dpd_chatbot_goes_rogue">The Register</a> (DPD); <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a> (Replit); <a href="https://devops.com/rpa-reality-check-new-forrester-research-identifies-barriers-to-rpa-scalability/">DevOps.com</a> (roturas de bots).</li>
+    <li><a href="https://folk.idi.ntnu.no/thomasos/paper/hammer_reengineering.pdf">Michael Hammer, «Reengineering work: don't automate, obliterate» (HBR, 1990)</a> y <a href="https://www.computerworld.com/article/1726087/reengineering-revisited.html">Computerworld, «Reengineering revisited»</a>: la cita y su contrapeso.</li>
+    <li><a href="https://poetsandquants.com/2015/09/24/why-technology-wont-change-the-world/2">Poets&amp;Quants (2015)</a>: atribución de la cita de Bill Gates, sin confirmar contra el libro.</li>
+    <li><a href="https://blog.gembaacademy.com/?p=22165">Gemba Academy, ECRS</a>, <a href="https://www.forrester.com/blogs/automation-builders-beware-dont-repeat-the-rpa-mistakes-with-agentic-automation/">Forrester, «Automation builders beware»</a> y <a href="https://n8n.io/case-studies/delivery-hero/">n8n, caso Delivery Hero</a> (cifras autorreportadas): simplificar antes de automatizar.</li>
+    <li>Escuelas: <a href="https://www.vdaalst.com/publications/p574.pdf">guías 7PMG</a>, <a href="https://www.bain.com/insights/how-digital-technology-supercharges-zero-based-redesign/">Bain</a>, <a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm">UiPath</a>, <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, «Building effective agents»</a>, <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work">McKinsey, lecciones de IA agéntica</a>, <a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">Digital Colliers</a> y <a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">Lilach Bullock</a>.</li>
+  </ul>
+</section>

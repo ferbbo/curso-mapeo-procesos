@@ -1,0 +1,480 @@
+<!--meta
+{
+  "titulo": "Encuadrar el trabajo e inventariar procesos y sistemas",
+  "resumen": "Cómo fijar el objetivo, el alcance y las reglas del diagnóstico, y dejar en una hoja todos los procesos y sistemas de la empresa para elegir cuáles mapear.",
+  "paso": "Pasos 1 y 2: Encuadrar e inventariar",
+  "duracion": "60 min",
+  "objetivos": [
+    "Redactar un acta de alcance con patrocinador, objetivo, definición de éxito, exclusiones y restricciones",
+    "Preparar el mensaje al equipo y el plan de entrevistas antes de la primera conversación",
+    "Construir un inventario de procesos con una fila por proceso, disparador, resultado y dueño",
+    "Levantar el inventario de sistemas y la matriz de sistemas y datos, con la forma de acceso de cada sistema",
+    "Elegir qué procesos mapear primero con el criterio de volumen, dolor y alcance del objetivo"
+  ]
+}
+-->
+
+<p class="entrada">Un diagnóstico que arranca con «¿qué podemos automatizar?» termina en una lista de ideas sin dueño. Los dos primeros pasos fijan para qué se hace el trabajo y qué queda fuera, y dejan en una hoja todos los procesos y sistemas de la empresa, para que elijas qué mapear.</p>
+
+<h2>Paso 1: encuadrar antes de preguntar</h2>
+
+<p>Encuadrar es responder por escrito, en una página, qué resultado busca el negocio y qué queda fuera. Son cinco decisiones: quién patrocina, cuál es el objetivo y cómo se sabrá que se logró, qué entra y qué no, qué restricciones hay y en qué nivel de madurez está la empresa. También dimensiona el trabajo: las metodologías para pymes que publican <a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">Lilach Bullock</a> o <a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">Digital Colliers</a> duran de una a tres semanas, con 2 a 15 entrevistas de 30 a 60 minutos, y terminan en tres a cinco prioridades.</p>
+
+<h3>Patrocinador</h3>
+
+<p>El patrocinador es quien decide sobre presupuesto y prioridades, y quien le habla al equipo. En Circuito es Laura, la gerente. <a href="https://www.woodfrog.tech/offerings/ai-audit">Woodfrog</a> empieza su auditoría con 60 minutos de alineación con esa persona. Si el diagnóstico es de tu propia tienda, escribe el acta igual: te obliga a elegir un objetivo y a decir qué no vas a tocar.</p>
+
+<h3>Objetivo de negocio y definición de éxito</h3>
+
+<p>El objetivo se escribe en términos del negocio, no de la herramienta. <a href="https://www.rand.org/pubs/research_reports/RRA2680-1.html">RAND</a> pone como primera causa de fracaso de los proyectos de IA entender o comunicar mal el problema. Bullock cuenta que una agencia de mercadeo de siete personas le pidió IA para contenidos, y la auditoría encontró unas 11 horas semanales consolidando datos de cuatro plataformas (cifra reportada por la consultora). El problema declarado no era el real.</p>
+
+<p>Estas preguntas, propuestas por el curso, convierten «queremos IA» en un objetivo:</p>
+
+<ul class="preguntas">
+  <li>«Si esto sale bien, ¿qué número del negocio cambia y quién lo nota?» <span class="para-que">Obliga a nombrar un resultado: tiempo de entrega, horas, errores, ventas.</span></li>
+  <li>«¿Qué no puede pasar por ningún motivo?» <span class="para-que">Fija la tolerancia al riesgo antes de hablar de soluciones.</span></li>
+  <li>«¿A qué se va a dedicar el tiempo que se libere?» <span class="para-que">Si nadie lo decide, el ahorro no aparece y el equipo supone lo peor.</span></li>
+</ul>
+
+<p>La definición de éxito tiene dos partes. La del diagnóstico es concreta desde hoy: tres a cinco oportunidades priorizadas, una lista de «no hacer» y un piloto propuesto. La del negocio nombra el indicador, pero la meta numérica se fija en el paso 4, cuando exista línea base. En Circuito nadie sabía cuántas direcciones llegaban incompletas: prometer «reducirlas a la mitad» habría sido inventar.</p>
+
+<h3>Alcance y exclusiones</h3>
+
+<p>Un alcance sin exclusiones no es un alcance. <a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/">SAP Signavio</a> lista entre los errores de mapeo el alcance demasiado amplio o demasiado estrecho; su remedio es fijar inicio, fin y exclusiones. Escribe qué áreas, productos y sistemas quedan fuera, y agrega la frase con la que la <a href="https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=1539">guía de la Universidad de Arkansas</a> abre sus entrevistas: descubrir no es comprometerse a construir.</p>
+
+<h3>Restricciones: datos personales y confidencialidad</h3>
+
+<p>Es la dimensión que más se omite, según Bullock, y un diagnóstico toca pedidos, direcciones, teléfonos y conversaciones de clientes. En Colombia, la <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981">Ley 1581 de 2012</a> fija principios de finalidad, libertad (consentimiento previo, expreso e informado), seguridad y confidencialidad, y su artículo 26 prohíbe, con excepciones, transferir datos a países sin un nivel adecuado de protección. Eso te toca cuando subes una transcripción o una base de clientes a un servicio alojado en el exterior. La <a href="https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf">Circular Externa 002 de 2024 de la SIC</a>, sobre datos personales en sistemas de IA, pide además privacidad desde el diseño.</p>
+
+<p>En el acta esto se vuelve cuatro decisiones: accesos de solo lectura, grabaciones con consentimiento, un acuerdo de confidencialidad y una regla sobre qué datos pueden salir a herramientas externas. Confirma el estado de la regulación antes de asesorar a un cliente: este curso no reemplaza a un abogado.</p>
+
+<h3>Nivel de madurez: no todas las empresas empiezan en el mismo punto</h3>
+
+<p>El enfoque cambia según lo digitalizada que esté la operación. Microsoft describe cinco niveles en su <a href="https://learn.microsoft.com/en-us/power-automate/guidance/automation-coe/automation-maturity-model-overview">modelo de madurez de automatización</a>, del 100 (experimentación) al 500 (gobierno automatizado). Según la agencia <a href="https://somosidle.com/blog-automatizacion-pymes-latinoamerica-casos-reales/">Idle</a>, el punto de partida típico en la región es otro: WhatsApp como canal de ventas, hojas de cálculo como CRM y procesos que viven en la cabeza de personas específicas. La tabla es una propuesta del curso:</p>
+
+<table>
+  <thead>
+    <tr><th>Situación</th><th>Enfoque del diagnóstico</th><th>Primer entregable</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Papel y memoria</td><td>Antes que automatizar: documentar y digitalizar la entrada</td><td>Procedimiento escrito, formulario digital y una sola tabla maestra</td></tr>
+    <tr><td>Excel y WhatsApp</td><td>Estandarizar plantillas y nombres; automatizar un dolor visible con herramientas que el equipo ya usa</td><td>Un flujo simple y su línea base</td></tr>
+    <tr><td>Aplicaciones en la nube sin conectar</td><td>Buscar los «puentes humanos» entre sistemas e integrar</td><td>Matriz de oportunidades y dos o tres integraciones</td></tr>
+    <tr><td>ERP y CRM integrados</td><td>Excepciones, datos no estructurados, IA con revisión humana, minería de procesos</td><td>Hoja de ruta por dominios y gobierno</td></tr>
+    <tr><td>Muchas automatizaciones ya en marcha</td><td>Auditar lo existente: duplicados, fallos, dueños</td><td>Inventario de automatizaciones y plan de saneamiento</td></tr>
+  </tbody>
+</table>
+
+<p>Circuito está en la tercera fila, con un pie en la segunda: Shopify, Wompi y Siigo se hablan a través de hojas de cálculo y de dos celulares. Por eso su diagnóstico busca puentes humanos y no empieza por agentes.</p>
+
+<h3>El acta de alcance de Circuito</h3>
+
+<p>Así queda el acta tras la sesión con Laura (ejemplo ilustrativo, caso Circuito); la plantilla en blanco está en <a href="plantillas.html">plantillas</a>.</p>
+
+<table>
+  <thead>
+    <tr><th>Campo</th><th>Contenido (caso Circuito)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Patrocinadora</td><td>Laura, gerente y fundadora. Decide prioridades y presupuesto, y firma el mensaje al equipo</td></tr>
+    <tr><td>Objetivo de negocio</td><td>Reducir el tiempo entre el pedido pagado y la guía enviada al cliente, y las horas administrativas por pedido, sin contratar más personal</td></tr>
+    <tr><td>Éxito del diagnóstico</td><td>En tres semanas: tres a cinco oportunidades priorizadas con su caso de negocio, una lista de «no hacer» y un piloto propuesto</td></tr>
+    <tr><td>Éxito del negocio</td><td>Tres indicadores: horas administrativas por pedido, tiempo de pedido pagado a guía enviada y porcentaje de pedidos sin tropiezos. La meta de cada uno se fija al cerrar el paso 4</td></tr>
+    <tr><td>Alcance</td><td>Inventario de todos los procesos, desde que un cliente escribe hasta que recibe su pedido o cierra su garantía, más los de apoyo. Mapa detallado solo de los que se elijan</td></tr>
+    <tr><td>Fuera de alcance</td><td>Cambiar de plataforma de tienda o de software contable; pauta y campañas; rediseño visual de la tienda; decisiones de contratación. El diagnóstico no compromete a construir todo lo que encuentre</td></tr>
+    <tr><td>Restricciones</td><td>Datos de clientes: accesos de solo lectura y nada sale a herramientas externas sin autorización de Laura. Grabaciones solo con consentimiento. Sofía trabaja en la tarde. El despacho no se detiene: se observa en horario normal</td></tr>
+    <tr><td>Madurez</td><td>Aplicaciones en la nube sin conectar, con hojas de cálculo y WhatsApp como pegamento</td></tr>
+    <tr><td>Compromisos con el equipo</td><td>Se evalúa el proceso, no a las personas. Cada entrevistado revisa su mapa antes que Laura. Laura comunica antes del piloto a qué se dedicará el tiempo liberado</td></tr>
+  </tbody>
+</table>
+
+<h2>El mensaje al equipo antes de la primera entrevista</h2>
+
+<p>Si el equipo cree que llegaste a medir quién sobra, te va a describir el proceso oficial. <a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/">BPMInstitute</a> advierte que quien opera puede callar por miedo a perder el puesto. <a href="https://blog.workday.com/en-us/how-employees-feel-ai-at-work.html">Workday</a> reporta que solo el 39 % de los empleados dice que su empleador ha sido transparente sobre el uso de la IA y, según <a href="https://www.gallup.com/workplace/713231/ai-not-reassure-workers-managers-do.aspx">Gallup</a>, el buen liderazgo reduce de forma sustancial el temor a ser reemplazado. <a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters</a> pide abordar de frente la seguridad laboral desde la planeación.</p>
+
+<p>De ahí salen cuatro prácticas que el curso recomienda. El patrocinador comunica el propósito antes de la primera entrevista, con su firma y no con la tuya. Se evalúa el proceso, no a la persona. Tú no prometes lo que no depende de ti: «nadie va a perder su puesto» solo lo puede decir quien decide. Y el mapa vuelve al entrevistado antes que a su jefe.</p>
+
+<aside class="aviso aviso-ejemplo">
+  <p class="aviso-titulo">Texto modelo del mensaje (ejemplo ilustrativo, caso Circuito)</p>
+  <p>Equipo: desde el lunes y durante tres semanas, [nombre de quien hace el diagnóstico] nos va a ayudar a entender cómo trabajamos hoy, desde que un cliente nos escribe hasta que recibe su pedido. Quiero que lo sepan por mí.</p>
+  <p>Para qué: queremos que los pedidos salgan más rápido y dejar de digitar lo mismo dos veces.</p>
+  <p>Qué va a pasar: hablará con cada uno entre 30 y 60 minutos y, en algunos casos, se sentará a su lado para ver cómo se hace el trabajo. Va a preguntar por las hojas, las notas y los atajos que usamos para que todo funcione. Eso no es una falta: es lo que más necesitamos entender.</p>
+  <p>Qué no es: no es una evaluación de desempeño. Se revisa el proceso, no a las personas, y cada uno verá el mapa de su trabajo antes que yo.</p>
+  <p>Qué decido yo: no se cambia ninguna herramienta sin contarles primero. El tiempo que liberemos lo vamos a usar en [destino que la patrocinadora ya decidió].</p>
+  <p>Cualquier duda, me la preguntan a mí. Laura.</p>
+</aside>
+
+<p>Los corchetes son decisiones del patrocinador. Si Laura todavía no ha decidido a qué se dedicará el tiempo liberado, la frase se quita y la decisión queda pendiente en el acta: no se rellena con una promesa.</p>
+
+<h2>Qué pedir y a quién entrevistar</h2>
+
+<p>Llega a la primera entrevista habiendo leído. Esta lista consolida lo que piden <a href="https://www.woodfrog.tech/offerings/ai-audit">Woodfrog</a>, Bullock y una <a href="https://process-improvement-guide.pages.dev/docs/03-discovery/">guía abierta de descubrimiento</a>.</p>
+
+<table>
+  <thead>
+    <tr><th>Qué pedir</th><th>Para qué</th><th>En Circuito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Organigrama real</td><td>Quién hace qué, no solo los cargos</td><td>Ocho personas; Andrés lidera operaciones y además ejecuta cuatro pasos del despacho</td></tr>
+    <tr><td>Lista de software con costo, responsable y plan contratado</td><td>Detectar funciones pagadas sin usar</td><td>Shopify, Wompi, Siigo Nube, agregador de envíos, cuentas de Google</td></tr>
+    <tr><td>Procedimientos, materiales de capacitación, formularios y plantillas</td><td>Conocer el proceso documentado</td><td>Lo que recibe un auxiliar nuevo; si no existe nada, ese es el dato</td></tr>
+    <tr><td>Reportes e indicadores que ya se miden, con volúmenes</td><td>Empezar la línea base</td><td>El reporte semanal de ventas que arma Mateo</td></tr>
+    <tr><td>Accesos de solo lectura a los sistemas principales</td><td>Ver qué tan llenos u ordenados están los datos</td><td>Shopify y las tres hojas: «Pedidos del día», «Inventario bodega» y «Garantías»</td></tr>
+    <tr><td>Cuestionario previo breve</td><td>Que cada persona llegue pensada a la entrevista</td><td>Cinco preguntas enviadas después del mensaje de Laura</td></tr>
+    <tr><td>Restricciones de datos personales y confidencialidad</td><td>Saber qué puedes ver, grabar y sacar</td><td>Las del acta</td></tr>
+  </tbody>
+</table>
+
+<p>Sobre la lista de software, Bullock afirma que «la mitad de las veces» la empresa ya tiene una función de IA que nadie activó. Es la observación de una consultora, no una medición; aun así, pide el plan contratado y no solo el nombre del sistema.</p>
+
+<h3>Quien ejecuta, no solo quien dirige</h3>
+
+<p>La regla común es hablar con quien hace el trabajo. «Los mandos describen el proceso diseñado; el personal de primera línea describe el real», resume <a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo</a>. BPMInstitute recomienda insistir aunque el jefe se ofrezca a responder «para no interrumpir la operación», y para Bullock es señal de alarma que nadie pida hablar con el equipo. La agencia <a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs</a> distingue tres perfiles:</p>
+
+<table>
+  <thead>
+    <tr><th>Perfil</th><th>Qué te da</th><th>En Circuito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Operadores</td><td>Dónde está la fricción</td><td>Kevin, Daniela, Camila, Julián, Sofía y Mateo</td></tr>
+    <tr><td>Mandos</td><td>Qué es caro y qué se intentó antes</td><td>Andrés, que además opera</td></tr>
+    <tr><td>Decisores</td><td>Prioridades y tolerancia al riesgo</td><td>Laura</td></tr>
+  </tbody>
+</table>
+
+<p>Cuando haya que escoger a una persona por área, <a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency</a> recomienda a la más operativa, no a la más sénior. Y cada entrevista se cierra con la pregunta de la guía de Arkansas: «¿con quién más debemos hablar?».</p>
+
+<h3>El plan de entrevistas</h3>
+
+<p>El plan es una tabla con quién, en qué formato, cuánto tiempo y sobre qué procesos. El de Circuito tiene siete sesiones (ejemplo ilustrativo): primero la patrocinadora y después quienes operan, cada uno en su puesto y a la hora en que hace ese trabajo.</p>
+
+<table>
+  <thead>
+    <tr><th>N.º</th><th>Quién</th><th>Perfil</th><th>Formato y duración</th><th>Procesos</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Laura</td><td>Decisora</td><td>Alineación, 60 min</td><td>Objetivo, alcance y mensaje al equipo</td></tr>
+    <tr><td>2</td><td>Andrés</td><td>Mando y operador</td><td>Entrevista de 60 min y observación de una tanda de pedidos</td><td>P1 Despachar, P6 Reabastecer</td></tr>
+    <tr><td>3</td><td>Kevin y Daniela</td><td>Operadores</td><td>Observación en bodega y entrevista, 45 min</td><td>P1 (alistar y empacar)</td></tr>
+    <tr><td>4</td><td>Sofía</td><td>Operadora</td><td>En la tarde: observación de la facturación y entrevista, 45 min</td><td>P1 (factura), P5 Conciliar</td></tr>
+    <tr><td>5</td><td>Camila</td><td>Operadora</td><td>Entrevista de 45 min con el celular a la mano</td><td>P2 Preventa, P3 Estado del pedido, P1 (aviso)</td></tr>
+    <tr><td>6</td><td>Julián</td><td>Operador</td><td>Entrevista, 45 min</td><td>P4 Garantías</td></tr>
+    <tr><td>7</td><td>Mateo</td><td>Operador</td><td>Entrevista, 45 min</td><td>P7 Publicar productos, P8 Reporte semanal</td></tr>
+  </tbody>
+</table>
+
+<p>BPMInstitute aconseja enviar las preguntas antes de la sesión y pedir muestras de formatos. Los guiones están en el <a href="modulo-03-descubrir-entrevistas.html">módulo 03</a> y en el <a href="banco-preguntas.html">banco de preguntas</a>.</p>
+
+<h2>Paso 2: inventariar los procesos</h2>
+
+<p>El inventario es una fila por cada proceso de la empresa, antes de mapear ninguno en detalle. Sale de los documentos que pediste y de la sesión con el patrocinador, y se corrige en cada entrevista. La receta que propone el curso tiene cuatro movimientos:</p>
+
+<ol>
+  <li>Lista de punta a punta lo que la empresa entrega (los procesos misionales), con las categorías 1 a 6 del PCF de APQC como lista de chequeo.</li>
+  <li>Agrega los de apoyo (categorías 7 a 13) solo donde exista trabajo real.</li>
+  <li>Nombra cada uno con verbo + objeto y «empieza cuando… termina cuando…».</li>
+  <li>Llena una fila por proceso.</li>
+</ol>
+
+<h3>El PCF es una lista de selección, no un organigrama</h3>
+
+<p>Las categorías del PCF, que viste en el <a href="modulo-01-fundamentos.html">módulo 01</a>, sirven aquí de recordatorio de lo que se te puede quedar por fuera. APQC lo dice en sus <a href="https://www.apqc.org/process-frameworks/pcf-faqs">preguntas frecuentes</a>: el marco es un índice de lo que hace la organización y se usa como lista de selección; no se adapta para que refleje el organigrama.</p>
+
+<p>En Circuito, recorrer «mercadeo y ventas» trae la preventa y la publicación de productos; «entrega de productos físicos», el despacho y el reabastecimiento; «servicio al cliente», las consultas de estado y las garantías. Capital humano no produce ninguna fila, y no se agrega.</p>
+
+<p>El organigrama esconde lo que buscas. Si listas por área («bodega», «contabilidad»), el despacho queda partido en pedazos y desaparecen los traspasos entre Andrés, Sofía, la bodega y Camila, que es donde el pedido espera. Prueba de nivel: una fila sin disparador y resultado propios es un área o un paso de otro proceso.</p>
+
+<h3>Una fila por proceso</h3>
+
+<table>
+  <thead>
+    <tr><th>Campo</th><th>Qué se anota</th><th>Ejemplo: P1 del caso Circuito</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Proceso</td><td>Verbo + objeto</td><td>Despachar un pedido</td></tr>
+    <tr><td>Disparador</td><td>«Empieza cuando…»</td><td>El pedido queda pagado en Shopify</td></tr>
+    <tr><td>Salida</td><td>«Termina cuando…»</td><td>El cliente recibe el número de guía</td></tr>
+    <tr><td>Cliente</td><td>Quién recibe la salida</td><td>El comprador</td></tr>
+    <tr><td>Dueño</td><td>Una persona con nombre</td><td>Andrés</td></tr>
+    <tr><td>Volumen</td><td>Casos por mes o frecuencia</td><td>1.200 pedidos al mes</td></tr>
+    <tr><td>Sistemas</td><td>Todo lo que se toca, incluidas hojas y chats</td><td>Shopify, Gmail, hoja «Pedidos del día», Wompi, Siigo, web del agregador, WhatsApp</td></tr>
+    <tr><td>Documentado</td><td>Sí o no, y dónde</td><td>Se confirma al pedir los procedimientos</td></tr>
+  </tbody>
+</table>
+
+<p>Este es el inventario completo del caso Circuito. La columna de horas sale del volumen y del tiempo por caso; en tu primer inventario será una estimación gruesa, con confianza baja, que el <a href="modulo-05-medir.html">paso 4</a> corrige.</p>
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>Proceso</th><th>Empieza cuando…</th><th>Termina cuando…</th><th>Dueño</th><th>Volumen</th><th>Horas al mes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P1</td><td>Despachar un pedido</td><td>El pedido queda pagado en Shopify</td><td>El cliente recibe el número de guía</td><td>Andrés</td><td>1.200 pedidos al mes</td><td>220</td></tr>
+    <tr><td>P2</td><td>Responder consultas de preventa por WhatsApp</td><td>Un cliente escribe</td><td>La consulta queda resuelta o se vuelve pedido</td><td>Camila</td><td>Unas 1.320 conversaciones al mes, de 5 min</td><td>110</td></tr>
+    <tr><td>P3</td><td>Responder «¿dónde está mi pedido?»</td><td>Un cliente pregunta por su envío</td><td>El cliente recibe el estado</td><td>Camila</td><td>400 consultas al mes, de 4 min</td><td>27</td></tr>
+    <tr><td>P4</td><td>Tramitar garantías y devoluciones</td><td>El cliente reporta una falla o pide devolver</td><td>El caso queda cerrado</td><td>Julián</td><td>45 casos al mes, de 25 min</td><td>19</td></tr>
+    <tr><td>P5</td><td>Conciliar pagos (Wompi, banco, Siigo)</td><td>Cada lunes</td><td>Las diferencias quedan explicadas</td><td>Sofía</td><td>Semanal, 3 h</td><td>13</td></tr>
+    <tr><td>P6</td><td>Reabastecer inventario</td><td>Martes y viernes</td><td>La orden de compra sale al proveedor</td><td>Andrés</td><td>Dos revisiones por semana, de 1,5 h</td><td>13</td></tr>
+    <tr><td>P7</td><td>Publicar productos nuevos</td><td>Llega mercancía nueva</td><td>La ficha queda publicada</td><td>Mateo</td><td>30 productos al mes, de 40 min</td><td>20</td></tr>
+    <tr><td>P8</td><td>Armar el reporte semanal de ventas</td><td>Cada lunes</td><td>Laura recibe el reporte</td><td>Mateo</td><td>Semanal, 2,5 h</td><td>11</td></tr>
+  </tbody>
+</table>
+
+<p>Son 433 horas al mes en ocho filas. Mientras lo llenas, busca tres señales: un proceso sin dueño, dos personas que llaman distinto al mismo trabajo y un volumen que nadie conoce. Para la agencia <a href="https://ciela.ai/blogs/what-to-ask-on-discovery-call-for-ai-automation">Ciela</a>, que no sepan el volumen ya es un hallazgo.</p>
+
+<h2>Inventariar los sistemas y los datos</h2>
+
+<p>El inventario de procesos dice qué se hace; el de sistemas dice dónde viven los datos y quién los carga a mano de un lado a otro. El curso propone estos campos, a partir de las dimensiones que revisan Bullock y Woodfrog:</p>
+
+<table>
+  <thead>
+    <tr><th>Campo</th><th>Qué se anota</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Sistema y para qué se usa</td><td>Incluye hojas de cálculo, grupos de chat y portales de terceros</td></tr>
+    <tr><td>Responsable y costo mensual</td><td>Quién lo administra y cuánto se paga, con el plan contratado</td></tr>
+    <tr><td>Datos que guarda y calidad</td><td>Qué datos, qué tan completos y con cuántos duplicados</td></tr>
+    <tr><td>Fuente de verdad</td><td>De qué dato este sistema tiene la versión oficial</td></tr>
+    <tr><td>Forma de acceso</td><td>API, exportación o solo pantalla</td></tr>
+    <tr><td>Integraciones actuales</td><td>Con qué sistemas ya intercambia datos sin intervención</td></tr>
+    <tr><td>Funciones pagadas sin usar</td><td>Lo que el plan incluye y nadie activó</td></tr>
+    <tr><td>Datos sensibles</td><td>Si guarda datos personales o financieros</td></tr>
+    <tr><td>Puente humano</td><td>Quién copia datos desde o hacia otro sistema</td></tr>
+  </tbody>
+</table>
+
+<p>Este es el inventario del caso Circuito. Costos, planes y funciones sin usar quedan pendientes hasta que Laura entregue la lista de software: una celda sin dato se deja vacía.</p>
+
+<table>
+  <thead>
+    <tr><th>Sistema</th><th>Para qué</th><th>Fuente de verdad de</th><th>Acceso</th><th>Puente humano</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Shopify</td><td>Tienda en línea</td><td>Pedidos, catálogo, clientes</td><td>API y webhooks</td><td>Andrés pega el número de guía en cada pedido</td></tr>
+    <tr><td>Wompi</td><td>Pasarela de pagos</td><td>Estado del pago</td><td>API y eventos</td><td>Andrés consulta a mano los pagos pendientes</td></tr>
+    <tr><td>Siigo Nube</td><td>Contabilidad y factura electrónica</td><td>Facturas, cartera</td><td>API según el plan: por verificar</td><td>Sofía digita cada factura mirando el correo del pedido</td></tr>
+    <tr><td>WhatsApp Business (aplicación en dos celulares)</td><td>Preventa, avisos y soporte</td><td>Nada: las conversaciones viven en los teléfonos</td><td>Sin API; no usan la Cloud API</td><td>Camila escribe el número de guía a cada cliente</td></tr>
+    <tr><td>Google Sheets: «Pedidos del día», «Inventario bodega», «Garantías»</td><td>Pegamento entre sistemas</td><td>Nada oficial: son copias</td><td>API</td><td>Andrés copia cada pedido del correo a la hoja</td></tr>
+    <tr><td>Web del agregador de envíos</td><td>Generar guías</td><td>Estado del envío</td><td>El agregador tiene API; hoy usan la pantalla</td><td>Andrés copia la dirección desde el pedido</td></tr>
+    <tr><td>Gmail</td><td>Notificaciones de pedido</td><td>—</td><td>—</td><td>De aquí salen dos copias: a la hoja y a Siigo</td></tr>
+    <tr><td>Portal del banco</td><td>Extractos</td><td>Movimientos bancarios</td><td>Solo pantalla y exportación</td><td>Sofía cruza los extractos con Wompi y Siigo</td></tr>
+  </tbody>
+</table>
+
+<h3>La matriz de sistemas y datos</h3>
+
+<p>La matriz gira la tabla: una fila por dato, no por sistema. Responde la pregunta que <a href="https://creately.com/guides/questions-to-ask-when-creating-a-new-process/">Creately</a> recomienda hacer antes de cualquier integración: dónde está el registro oficial, qué se copia entre sistemas y quién revisa que quedó bien.</p>
+
+<table>
+  <thead>
+    <tr><th>Dato</th><th>Fuente de verdad</th><th>Dónde más aparece</th><th>Cómo llega ahí</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Pedido</td><td>Shopify</td><td>Gmail, hoja «Pedidos del día»</td><td>Correo automático; después Andrés lo copia a mano</td></tr>
+    <tr><td>Estado del pago</td><td>Wompi</td><td>—</td><td>Andrés lo consulta en los pedidos con pago pendiente</td></tr>
+    <tr><td>Factura</td><td>Siigo</td><td>—</td><td>Sofía la digita desde el correo del pedido</td></tr>
+    <tr><td>Dirección de envío</td><td>Shopify</td><td>Web del agregador</td><td>Andrés la copia a mano</td></tr>
+    <tr><td>Número de guía</td><td>Agregador</td><td>Shopify, WhatsApp</td><td>Andrés lo pega en Shopify; Camila se lo escribe al cliente</td></tr>
+    <tr><td>Existencias</td><td>En disputa: Shopify y la hoja «Inventario bodega» no coinciden</td><td>—</td><td>Por aclarar con Andrés</td></tr>
+    <tr><td>Conversaciones con clientes</td><td>Ninguna: están en dos celulares</td><td>Notas del celular de Camila</td><td>Camila anota a mano a quién hay que avisarle</td></tr>
+  </tbody>
+</table>
+
+<p>Se lee en tres pasadas. Cada «a mano» es un puente humano: alguien que copia o vuelve a teclear un dato entre aplicaciones sin conectar, la pista que <a href="https://zapier.com/blog/how-to-automate-your-business/">Zapier</a> usa para encontrar candidatos. Un dato con dos fuentes en disputa se resuelve antes de automatizar lo que dependa de él. Y un dato sin fuente de verdad, como las conversaciones, no se puede integrar: primero necesita dónde vivir.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  shopify["Shopify"] -->|"correo automático"| gmail["Gmail"]
+  gmail -->|"Andrés copia el pedido"| hoja["Hoja Pedidos del día"]
+  gmail -->|"Sofía digita la factura"| siigo["Siigo Nube"]
+  hoja -->|"la bodega lee"| bodega["Alistamiento"]
+  shopify -->|"Andrés copia la dirección"| agreg["Web del agregador"]
+  agreg -->|"Andrés pega la guía"| shopify
+  shopify -->|"Camila avisa la guía"| wa["WhatsApp"]
+  </pre>
+  <figcaption>Los puentes humanos del despacho en el caso Circuito. Solo la primera flecha es automática; las demás dependen de una persona que copia o lee un dato que ya existe en otro sistema.</figcaption>
+</figure>
+
+<h3>Funciones pagadas sin usar y forma de acceso</h3>
+
+<p>Estas dos columnas alimentan la <a href="herramienta-escalera.html">escalera de soluciones</a>. El segundo peldaño es la funcionalidad nativa del software que ya se tiene, y solo la encuentras si preguntaste qué incluye el plan. En Circuito hay dos candidatas por confirmar: que la bodega trabaje con un usuario sobre los pedidos de Shopify y que el aviso de despacho salga por el correo de la tienda.</p>
+
+<p>La forma de acceso decide el peldaño de lo demás: con API hay integración; con exportación, un archivo programado; con solo pantalla queda la automatización de pantalla, el último recurso. Anota también la distancia entre lo posible y lo que se usa: el agregador de Circuito tiene API y el equipo trabaja en la web.</p>
+
+<h3>Revisión rápida: ¿este sistema es integrable?</h3>
+
+<p>Como programas, puedes llenar la columna de acceso con evidencia y no con lo que diga el vendedor. Antes de escribir «tiene API», responde estas preguntas (criterio del curso; el detalle está en el <a href="modulo-10-tecnologias-integracion.html">módulo 10</a>):</p>
+
+<ol>
+  <li>¿La documentación de la API es pública, o hay que pasar por ventas?</li>
+  <li>¿Qué plan la habilita? En Circuito, la API de Siigo depende del plan y está por verificar.</li>
+  <li>¿Emite webhooks de los eventos que te importan?</li>
+  <li>¿La autenticación es estándar y permite permisos de solo lectura?</li>
+  <li>¿Permite escribir, o solo leer?</li>
+  <li>Si todo falla: ¿exporta un archivo de forma programada?</li>
+</ol>
+
+<p>Cuando haya credenciales de solo lectura, una llamada resuelve la duda. Registra en el inventario cómo lo supiste: «probado con una llamada», «según la documentación» o «según el proveedor».</p>
+
+<pre><code class="lang-js">// Ejemplo ilustrativo: prueba de humo con una llave de solo lectura.
+// La ruta y los nombres de los campos son inventados: usa los de la
+// documentación del sistema que estés revisando.
+const base = process.env.API_BASE;   // p. ej. https://api.ejemplo.com/v1
+const llave = process.env.API_KEY;   // nunca en el código ni en el repositorio
+
+const r = await fetch(`${base}/pedidos?limit=1`, {
+  headers: { Authorization: `Bearer ${llave}` },
+});
+console.log("Estado HTTP:", r.status);   // 401 o 403: revisa el plan y los permisos
+
+const cuerpo = await r.json();
+const pedido = Array.isArray(cuerpo) ? cuerpo[0] : cuerpo;
+
+// ¿Trae los datos que la matriz dice que necesitas?
+const necesarios = ["id", "estado_pago", "direccion_envio", "total"];
+for (const campo of necesarios) {
+  console.log(campo, campo in (pedido ?? {}) ? "disponible" : "falta");
+}</code></pre>
+
+<h2>Qué procesos mapear primero</h2>
+
+<p>No se mapean todos. Bullock mapea tres o cuatro procesos en su auditoría, y el diagnóstico termina en tres a cinco prioridades. Para elegir, el curso propone multiplicar tres puntajes de 1 a 3; es un criterio propio, no una fórmula publicada.</p>
+
+<table>
+  <thead>
+    <tr><th>Criterio</th><th>3</th><th>2</th><th>1</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Volumen</td><td>Más de una cuarta parte de las horas del inventario</td><td>Entre el 5 % y el 25 %</td><td>Menos del 5 %</td></tr>
+    <tr><td>Dolor</td><td>El error o la demora llegan al cliente o al dinero</td><td>Retrabajo o esperas internas frecuentes</td><td>Funciona, aunque sea manual</td></tr>
+    <tr><td>Alcance del objetivo</td><td>El proceso produce el resultado que pide el acta</td><td>Lo alimenta o recibe sus consecuencias</td><td>No lo toca</td></tr>
+  </tbody>
+</table>
+
+<p>Aplicado a Circuito, con el objetivo del acta (ejemplo ilustrativo; los puntajes se revisan después de medir):</p>
+
+<table>
+  <thead>
+    <tr><th>Proceso</th><th>Volumen</th><th>Dolor</th><th>Alcance</th><th>Puntaje</th><th>Decisión</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P1 Despachar un pedido</td><td>3</td><td>3</td><td>3</td><td>27</td><td>Mapa detallado ahora</td></tr>
+    <tr><td>P3 Responder «¿dónde está mi pedido?»</td><td>2</td><td>3</td><td>2</td><td>12</td><td>Mapa detallado después de P1</td></tr>
+    <tr><td>P2 Responder consultas de preventa</td><td>3</td><td>2</td><td>1</td><td>6</td><td>Segunda ronda</td></tr>
+    <tr><td>P5 Conciliar pagos</td><td>1</td><td>2</td><td>2</td><td>4</td><td>Fila del inventario</td></tr>
+    <tr><td>P6 Reabastecer inventario</td><td>1</td><td>2</td><td>2</td><td>4</td><td>Fila del inventario</td></tr>
+    <tr><td>P4 Tramitar garantías</td><td>1</td><td>3</td><td>1</td><td>3</td><td>Fila del inventario</td></tr>
+    <tr><td>P7 Publicar productos nuevos</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Fila del inventario</td></tr>
+    <tr><td>P8 Armar el reporte semanal</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Fila del inventario</td></tr>
+  </tbody>
+</table>
+
+<p>El puntaje ordena; no decide por ti. La preventa (P2) consume 110 horas y aun así espera, porque no toca el objetivo que Laura firmó. Si ella quiere incluirla, se cambia el acta, no el puntaje. Elige de uno a tres procesos para la primera ronda: uno mapeado y medido de punta a punta enseña más que ocho mapas a medias.</p>
+
+<h2>Entregables y errores frecuentes</h2>
+
+<aside class="adhesivo">
+  <p class="adhesivo-titulo">Entregables de los pasos 1 y 2</p>
+  <p>Del paso 1: el acta de alcance, de una página y aprobada por el patrocinador, el mensaje al equipo ya enviado y el plan de entrevistas. Del paso 2: el inventario de procesos (una fila por proceso con disparador, resultado, dueño y volumen), el inventario de sistemas con su forma de acceso, la matriz de sistemas y datos y la lista de procesos que se mapean primero. Están terminados cuando alguien que no estuvo en las reuniones puede decir qué se va a mapear y qué quedó fuera.</p>
+</aside>
+
+<p>Los errores de estos dos pasos se pagan tarde: aparecen cuando ya hay mapas hechos sobre un alcance equivocado.</p>
+
+<table>
+  <thead>
+    <tr><th>Error</th><th>Cómo evitarlo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Empezar por la herramienta («queremos un agente»)</td><td>El objetivo del acta se escribe sin nombrar tecnología. La agencia <a href="https://somosidle.com/blog-automatizacion-pymes-latinoamerica-casos-reales/">Idle</a> observa que los proyectos que fallan eligieron la herramienta antes de mapear el proceso</td></tr>
+    <tr><td>Alcance sin exclusiones</td><td>Inicio, fin y «fuera de alcance» por escrito, y la frase «descubrir no es comprometerse a construir»</td></tr>
+    <tr><td>Entrevistar solo al dueño y a los jefes</td><td>Plan con los tres perfiles; insistir en hablar con quien ejecuta</td></tr>
+    <tr><td>Llegar a la primera entrevista sin mensaje del patrocinador</td><td>El mensaje sale antes de agendar, firmado por quien decide</td></tr>
+    <tr><td>Fijar metas numéricas sin línea base</td><td>En el acta va el indicador; la meta se fija en el paso 4</td></tr>
+    <tr><td>Inventario calcado del organigrama</td><td>PCF como lista de selección; cada fila con disparador y resultado propios</td></tr>
+    <tr><td>Inventariar solo los sistemas «oficiales»</td><td>Preguntar qué hoja, grupo de WhatsApp o correo existe «solo para que esto funcione»</td></tr>
+    <tr><td>Anotar «tiene API» sin comprobarlo</td><td>Revisar el plan, hacer una llamada y registrar cómo se supo</td></tr>
+    <tr><td>Dejar los datos personales para el final</td><td>Restricciones en el acta, antes de pedir accesos o grabar</td></tr>
+    <tr><td>Querer mapear todo</td><td>Volumen por dolor por alcance; de uno a tres procesos en la primera ronda</td></tr>
+  </tbody>
+</table>
+
+<section class="ejercicio">
+  <h3>Aplícalo: encuadra e inventaría tu tienda o la de un cliente</h3>
+  <ol>
+    <li>Escribe el acta en una página, con el objetivo sin nombrar herramientas.</li>
+    <li>Redacta el mensaje al equipo. Marca entre corchetes lo que el patrocinador todavía debe decidir.</li>
+    <li>Lista los procesos recorriendo las categorías del PCF, cada uno con su «empieza cuando… termina cuando…», su dueño y un volumen estimado.</li>
+    <li>Levanta el inventario de sistemas con fuente de verdad, forma de acceso y puente humano. En un sistema, comprueba el acceso con la revisión rápida.</li>
+    <li>Puntúa volumen, dolor y alcance, y elige de uno a tres procesos para mapear.</li>
+  </ol>
+  <p>Usa las <a href="plantillas.html">plantillas</a> de acta e inventarios.</p>
+</section>
+
+<section class="quiz">
+  <h2>Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">En la primera entrevista, Camila te pregunta: «¿esto es para reemplazarnos?». ¿Qué respondes?</p>
+    <ul>
+      <li data-op="a">«No, tranquila: nadie va a perder su puesto»</li>
+      <li data-op="b">Que tu trabajo es revisar el proceso y no a las personas, que ella verá su mapa antes que Laura, y que sobre los puestos decide Laura; después le llevas la pregunta a la patrocinadora</li>
+      <li data-op="c">Cambias de tema para no contaminar la entrevista</li>
+    </ul>
+    <p class="q-porque">No prometes lo que no depende de ti. Esquivar la pregunta confirma el temor, y entonces te describirán el proceso oficial. La pregunta también indica que el mensaje del patrocinador no llegó o no fue claro.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">El dueño de una empresa te dice: «entrevísteme a mí y al jefe de operaciones; así no interrumpimos al equipo». ¿Qué haces?</p>
+    <ul>
+      <li data-op="a">Aceptas: son quienes mejor conocen la empresa</li>
+      <li data-op="b">Aceptas y compensas con un cuestionario en línea para el equipo</li>
+      <li data-op="c">Insistes en incluir a quienes ejecutan, con sesiones cortas en su puesto de trabajo</li>
+    </ul>
+    <p class="q-porque">Los mandos describen el proceso diseñado; quien opera describe el real. Un cuestionario no muestra hojas paralelas ni doble digitación. Que nadie hable con el equipo es una señal de alarma del diagnóstico.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">En un inventario encuentras la fila «Contabilidad — dueña: Sofía». ¿Qué corriges?</p>
+    <ul>
+      <li data-op="a">Es un área: se reemplaza por procesos con disparador y resultado, como «Conciliar pagos: empieza cada lunes; termina cuando las diferencias quedan explicadas»</li>
+      <li data-op="b">Nada: tiene nombre y dueña</li>
+      <li data-op="c">Le falta el diagrama BPMN</li>
+    </ul>
+    <p class="q-porque">Una fila sin disparador ni resultado no se puede medir ni priorizar. El diagrama viene después, y solo para los procesos elegidos.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">En la matriz de sistemas y datos de Circuito, las existencias aparecen en Shopify y en la hoja «Inventario bodega», y no coinciden. ¿Qué anotas?</p>
+    <ul>
+      <li data-op="a">Que la fuente de verdad es Shopify, porque tiene API</li>
+      <li data-op="b">Que la fuente de verdad está en disputa, y que cualquier automatización que dependa de ese dato espera hasta que se resuelva</li>
+      <li data-op="c">Nada: el inventario no es parte del despacho</li>
+    </ul>
+    <p class="q-porque">Tener API no vuelve correcto un dato. Una alerta de reorden construida sobre existencias que no coinciden avisaría mal. El hallazgo se registra aunque el proceso no sea el primero en mapearse.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">En Circuito, la preventa por WhatsApp (P2) es el segundo proceso con más horas, pero el objetivo del acta es el tiempo y el costo administrativo del despacho. ¿Qué mapeas primero?</p>
+    <ul>
+      <li data-op="a">P1 y después P3; P2 espera, y si Laura quiere incluirlo se cambia el acta</li>
+      <li data-op="b">P2, porque las horas mandan</li>
+      <li data-op="c">Los ocho procesos, para no perder nada</li>
+    </ul>
+    <p class="q-porque">El volumen es uno de tres criterios; el alcance del objetivo deja a P2 con un puntaje bajo. Mapear los ocho consume el tiempo del diagnóstico sin terminar ninguno.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2>Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">Lilach Bullock, «AI audit for small business: what it includes»</a>: duración, qué pedir, caso de la agencia y señales de alarma (cifras autorreportadas).</li>
+    <li><a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">Digital Colliers, «How to run an AI audit»</a> y <a href="https://www.woodfrog.tech/offerings/ai-audit">Woodfrog, «AI audit»</a>: duración y alineación con el patrocinador.</li>
+    <li><a href="https://www.rand.org/pubs/research_reports/RRA2680-1.html">RAND (2024)</a>: el problema mal entendido.</li>
+    <li><a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/">SAP Signavio, errores de mapeo</a>: alcance y exclusiones.</li>
+    <li><a href="https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=1539">Universidad de Arkansas, guía de entrevistas de descubrimiento</a>: apertura y cierre de la entrevista.</li>
+    <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981">Ley 1581 de 2012</a> y <a href="https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf">SIC, Circular Externa 002 de 2024</a>: datos personales en Colombia.</li>
+    <li><a href="https://learn.microsoft.com/en-us/power-automate/guidance/automation-coe/automation-maturity-model-overview">Microsoft, modelo de madurez de automatización</a> y <a href="https://somosidle.com/blog-automatizacion-pymes-latinoamerica-casos-reales/">Idle, automatización en pymes de Latinoamérica</a> (página comercial): madurez.</li>
+    <li><a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/">BPMInstitute, «Using interviews to document business processes»</a>: miedo del operador.</li>
+    <li><a href="https://blog.workday.com/en-us/how-employees-feel-ai-at-work.html">Workday</a> y <a href="https://www.gallup.com/workplace/713231/ai-not-reassure-workers-managers-do.aspx">Gallup</a> (datos de fuentes secundarias) y <a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters</a>: seguridad laboral frente a la IA.</li>
+    <li><a href="https://process-improvement-guide.pages.dev/docs/03-discovery/">Guía de mejora de procesos, capítulo de descubrimiento</a>: qué pedir antes de entrevistar.</li>
+    <li><a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo, «How to run a process discovery workshop»</a>, <a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs, «Audit, rank, ship»</a> y <a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency</a>: a quién entrevistar.</li>
+    <li><a href="https://www.apqc.org/process-frameworks/pcf-faqs">APQC, preguntas frecuentes del PCF</a>: el PCF como lista de selección.</li>
+    <li><a href="https://ciela.ai/blogs/what-to-ask-on-discovery-call-for-ai-automation">Ciela</a>, <a href="https://creately.com/guides/questions-to-ask-when-creating-a-new-process/">Creately</a> y <a href="https://zapier.com/blog/how-to-automate-your-business/">Zapier, «How to automate your business»</a>: volumen, registro oficial y puente humano.</li>
+  </ul>
+</section>

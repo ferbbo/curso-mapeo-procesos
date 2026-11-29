@@ -1,0 +1,2 @@
+proceso,paso,rol,sistema,tiempo_proceso_min,espera_min,pct_completo_correcto,volumen_mensual,fuente_del_dato,confianza
+(id del proceso),(numero y verbo + objeto),(quien lo ejecuta),(donde lo ejecuta),(minutos de trabajo efectivo por caso),(minutos habiles de espera antes del paso),(0 a 100: veces que el siguiente recibe el trabajo sin corregir ni completar),(casos al mes que pasan por este paso),(taller / observacion / registro del sistema / conteo de muestra),(alta media o baja)

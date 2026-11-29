@@ -1,0 +1,379 @@
+<!--meta
+{
+  "titulo": "Descubrir el proceso real: entrevistas, talleres y observación",
+  "resumen": "Cómo levantar lo que de verdad pasa entre el disparador y el resultado: qué técnica usar, qué preguntar, cómo tratar a quien entrevistas y cómo comprobar lo que anotaste.",
+  "paso": "Paso 3: Descubrir",
+  "duracion": "60 min",
+  "objetivos": [
+    "Elegir la técnica de levantamiento según lo que necesitas saber y el sesgo de cada una",
+    "Conducir una entrevista individual y un taller de 90 minutos con guion",
+    "Formular preguntas que saquen pasos, reglas, excepciones y trabajo invisible",
+    "Registrar cada dato con su nivel de confianza y validarlo en 48 horas",
+    "Usar IA para ordenar una transcripción sin que rellene los huecos"
+  ]
+}
+-->
+
+<p class="entrada">El proceso que te cuenta la gerencia no suele ser el que se ejecuta. Si dibujas y automatizas esa versión, automatizas un proceso que no existe. Este módulo te da las técnicas, el guion y las preguntas para llegar al proceso real, y la disciplina para comprobar que lo que anotaste es cierto.</p>
+
+<h2>La brecha entre lo que se cree y lo que pasa</h2>
+
+<p>Todo proceso tiene tres formas: lo que creemos que es, lo que realmente es y lo que debería ser. La formulación la recoge <a href="https://leanblog.org/2007/07/3-forms-of-any-process">Mark Graban (2007)</a>, sin autor original identificado. La distancia entre la segunda y la tercera es desperdicio. La que hay entre la primera y la segunda suele ser igual de grande, y por eso hay que ir a ver: el riesgo de trabajar solo en una sala es documentar la primera.</p>
+
+<p>El curso suma una cuarta forma: lo documentado, el procedimiento escrito (SOP), que en una pyme puede no existir o estar viejo. En el paso 3 buscas la segunda forma, el estado actual (AS-IS). Lo que debería ser se discute en el paso 5, no en la entrevista.</p>
+
+<p>La brecha tiene una explicación sencilla: «los mandos describen el proceso diseñado; el personal de primera línea describe el real», como lo resume <a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo</a>. Por eso el <a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/">BPMInstitute</a> pide insistir en hablar con quien ejecuta, aunque el jefe se ofrezca a explicarlo «para no interrumpir la operación».</p>
+
+<h3>Por qué triangular</h3>
+
+<p>Cada técnica ve una parte del proceso y ninguna lo ve completo. La regla de <a href="https://www.heflo.com/blog/elicitation-techniques">heflo</a> es entrevistar para entender la intención, observar para ver la conducta, analizar datos para cuantificar y usar el taller para resolver los conflictos entre las tres. Su ejemplo: el supervisor dice que «la recepción toma veinte minutos»; al observar, eso solo se cumple cuando la remisión coincide con la orden de compra.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart LR
+  ent["Entrevista: la intención"] --> con{"¿Coinciden?"}
+  obs["Observación: la conducta"] --> con
+  dat["Datos: la cantidad"] --> con
+  con -->|"sí"| ok["Hallazgo confirmado"]
+  con -->|"no"| tal["Taller: resolver el conflicto"]
+  tal --> ok
+  </pre>
+  <figcaption>Triangular es cruzar tres fuentes. Mira la salida del «no»: una diferencia no se promedia, se resuelve en el taller o siguiendo un caso real.</figcaption>
+</figure>
+
+<p>De ahí sale una regla de trabajo: ningún hallazgo entra al mapa con una sola fuente, como pide la <a href="https://process-improvement-guide.pages.dev/docs/03-discovery/">guía de descubrimiento</a>.</p>
+
+<h2>Técnicas de levantamiento y el sesgo de cada una</h2>
+
+<p>Ninguna técnica es neutral: se elige por lo que necesitas saber y se compensa su sesgo con otra.</p>
+
+<table>
+  <thead>
+    <tr><th>Técnica</th><th>Sirve para</th><th>Sesgo o costo</th><th>Fuente</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Entrevista al dueño del proceso</td><td>Intención, política, indicadores</td><td>Describe el proceso diseñado</td><td><a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo</a></td></tr>
+    <tr><td>Entrevista a quien opera</td><td>El proceso real y sus dolores</td><td>Olvida lo que ya no nota; puede callar por miedo a perder el puesto</td><td><a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/">BPMInstitute</a></td></tr>
+    <tr><td>Taller</td><td>Negociar y validar entre áreas</td><td>Agenda difícil; dominan una o dos voces</td><td>BPMInstitute; Crismo</td></tr>
+    <tr><td>Observación (gemba, shadowing)</td><td>Doble digitación, hojas paralelas, conocimiento tácito</td><td>La gente cambia al ser observada</td><td><a href="https://www.heflo.com/blog/elicitation-techniques">heflo</a>; <a href="https://www.lean.org/lexicon-terms/gemba/">Lean Enterprise Institute</a></td></tr>
+    <tr><td>Análisis de documentos y sistemas</td><td>Cuantificar lo que la gente estima</td><td>El documento puede estar viejo</td><td>heflo</td></tr>
+    <tr><td>Diario de trabajo</td><td>Reparto del tiempo y frecuencia de atajos</td><td>Es autorreporte</td><td>Según la <a href="https://sheffield.pressbooks.pub/workarounds/chapter/discovery/">Univ. de Sheffield</a></td></tr>
+    <tr><td>Grabación de pantalla</td><td>Un instructivo paso a paso con capturas por clic</td><td>Captura clics, no razones. Según la documentación de <a href="https://docs.uipath.com/task-capture/docs/capture-process">UiPath Task Capture</a>, cada captura admite hasta 500 acciones</td><td>UiPath</td></tr>
+    <tr><td>Minería de procesos (process mining)</td><td>Flujo real y variantes a partir de los registros del sistema</td><td>Exige datos; no ve lo que ocurre fuera del sistema</td><td><a href="https://learn.microsoft.com/en-us/power-automate/process-advisor-overview">Microsoft</a></td></tr>
+    <tr><td>Minería de tareas (task mining)</td><td>Qué hace la gente en el escritorio entre un evento y otro</td><td>Privacidad; mucho ruido</td><td><a href="https://www.celonis.com/insights/topics/what-is-task-mining">Celonis</a></td></tr>
+  </tbody>
+</table>
+
+<p>Para una pyme, el curso recomienda este orden: entrevista al dueño, entrevista con observación a cada operador, revisión de documentos y datos para poner números, y taller solo si las versiones chocan. Al observar, sigue la regla del <a href="https://www.lean.org/lexicon-terms/gemba/">Lean Enterprise Institute</a>: acompaña un solo caso de principio a fin a través de las áreas, en lugar de mirar un puesto aislado.</p>
+
+<h3>Cuándo vale la pena la minería y cuándo no</h3>
+
+<p>La minería de procesos usa los registros de eventos de un sistema para mostrar el proceso real; <a href="https://learn.microsoft.com/en-us/power-automate/process-advisor-overview">Microsoft</a> la compara con una radiografía. La de tareas registra lo que pasa en el escritorio: clics, copiar y pegar, tiempo por aplicación. El requisito mínimo, según <a href="https://fluxicon.com/book/read/dataext/">Fluxicon</a>, es un registro con tres columnas: identificador del caso, actividad y marca de tiempo. No hay un mínimo de datos, pero la muestra debe ser representativa.</p>
+
+<p>El criterio del curso: vale la pena cuando el proceso vive en un sistema con registro (ERP, CRM, mesa de ayuda, tienda en línea), hay volumen suficiente para que las variantes importen y sospechas desviaciones. En una pyme que opera por WhatsApp y Excel no hay registro que minar: primero entrevista y observación. Caso Circuito: Shopify guarda los pedidos, pero la copia a la hoja, la espera de la factura y el aviso por WhatsApp no dejan rastro en un registro común. Ahí rinde más sentarse con Andrés.</p>
+
+<p>Si un cliente sí tiene los datos, hay una entrada barata: al 29 de noviembre de 2026, la <a href="https://learn.microsoft.com/en-us/power-automate/process-advisor-overview">documentación de Microsoft</a> indica que Power Automate incluye minería de procesos y de tareas en la licencia Premium, con una prueba de 90 días. Confirma el precio en la página oficial. Sin herramienta, las marcas de tiempo que ya existen (correos, pedidos, mensajes) permiten una minería a mano, que el curso desarrolla en el <a href="modulo-05-medir.html">módulo 05</a>.</p>
+
+<h2>La entrevista individual y el taller, con guion</h2>
+
+<p>Una entrevista sin guion termina en una conversación amable de la que no sale un mapa. Elige primero a quién: operadores para ver la fricción, mandos para saber qué es caro y qué se intentó antes, y uno o dos decisores para conocer prioridades, como propone <a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs</a>. Entre dos candidatos, el más operativo y no el más sénior, recomienda <a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency</a>.</p>
+
+<p>Antes de la sesión envía las preguntas y pide muestras de formatos, como aconseja el BPMInstitute. La <a href="https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=1539">Universidad de Arkansas</a> recomienda un facilitador y un tomador de notas; si trabajas solo, la grabación hace de segundo par de oídos.</p>
+
+<h3>Guion de una entrevista de 45 a 60 minutos</h3>
+
+<p>La estructura es la de la Universidad de Arkansas para entrevistas de 30 a 60 minutos; el reparto de minutos es propuesta del curso. Con 45 minutos, recorta restricciones y resultados deseados; el recorrido y el cierre no se tocan.</p>
+
+<table>
+  <thead>
+    <tr><th>Minutos</th><th>Bloque</th><th>Qué haces</th><th>Frase literal</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0–5</td><td>Apertura</td><td>Propósito, consentimiento para grabar y reglas de trato</td><td>La apertura del recuadro de abajo</td></tr>
+    <tr><td>5–10</td><td>Rol y contexto</td><td>Ubicas a la persona en el proceso</td><td>«¿Cuál es tu papel en este proceso y hace cuánto lo haces?»</td></tr>
+    <tr><td>10–30</td><td>Recorrido del estado actual</td><td>Sigues un caso real reciente, en pantalla, y anotas cada herramienta, persona y vacío</td><td>«Abre el último caso que atendiste y hazlo como siempre; yo pregunto mientras tanto.»</td></tr>
+    <tr><td>30–40</td><td>Dolores y atajos</td><td>Preguntas por lo que estorba y por lo que se inventaron para que funcione</td><td>«¿Qué atajos existen hoy y por qué se crearon?»</td></tr>
+    <tr><td>40–47</td><td>Restricciones, riesgos y dependencias</td><td>Lo que no se puede cambiar y de quién depende la persona para terminar</td><td>«¿De qué persona, sistema o proveedor dependes para terminar un caso?»</td></tr>
+    <tr><td>47–52</td><td>Resultados deseados</td><td>Qué sería «mejor» para quien hace el trabajo</td><td>«Si esto funcionara bien, ¿qué cambiaría en tu día?»</td></tr>
+    <tr><td>52–60</td><td>Cierre</td><td>Resumes en voz alta, preguntas qué faltó, pides el siguiente contacto y prometes el mapa en 48 horas</td><td>«Te lo repito… ¿Así es? ¿Qué me faltó? ¿Con quién más debo hablar?»</td></tr>
+  </tbody>
+</table>
+
+<aside class="aviso aviso-ejemplo">
+  <p class="aviso-titulo">Apertura literal</p>
+  <p>«Gracias por el tiempo. Estoy documentando cómo se hace hoy el despacho de pedidos. No vengo a evaluar tu trabajo ni traigo una solución decidida: primero quiero entender cómo funciona. Lo que me cuentes lo resumo por temas, junto con lo que digan los demás. Si estás de acuerdo, grabo para no perder detalle; la grabación solo la uso para armar el mapa. Antes de que lo vea alguien más, te lo mando para que me corrijas. ¿Empezamos por el último pedido que atendiste?»</p>
+  <p>Del guion de Arkansas vienen tres ideas: no hay compromiso de solución, se documenta cómo se trabaja hoy y las respuestas se resumen en temas. El resto es añadido del curso.</p>
+</aside>
+
+<p>Dos reglas para el recorrido. Evita abrir con «¿cómo funciona el proceso?»: según una <a href="https://skills.visual-paradigm.com/?p=881">guía de Visual Paradigm</a>, invita a respuestas vagas. Y deja hablar sin interrumpir mientras anotas cada herramienta, persona y vacío, como recomienda la agencia <a href="https://ciela.ai/blogs/what-to-ask-on-discovery-call-for-ai-automation">Ciela</a>.</p>
+
+<h3>Agenda del taller de 90 minutos</h3>
+
+<p>El taller sirve cuando un proceso cruza varias áreas y hay que acordar una sola versión. La agenda es la de <a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo</a> y cubre un proceso de 10 a 20 pasos.</p>
+
+<table>
+  <thead>
+    <tr><th>Minutos</th><th>Actividad</th><th>Qué cuidar</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0–10</td><td>Encuadre: «este proceso empieza cuando… y termina cuando…»</td><td>Que todos acepten los dos bordes antes de hablar de pasos</td></tr>
+    <tr><td>10–50</td><td>Camino feliz de principio a fin</td><td>Las excepciones se anotan a la vista, en un «parqueadero», y se aplazan</td></tr>
+    <tr><td>50–70</td><td>Excepciones y decisiones</td><td>Para cada una: «¿con qué frecuencia pasa?, ¿quién lo resuelve?»</td></tr>
+    <tr><td>70–85</td><td>Releer el proceso al grupo</td><td>Asignar un responsable a cada paso</td></tr>
+    <tr><td>85–90</td><td>Cierre</td><td>Preguntas abiertas y quién produce el diagrama limpio</td></tr>
+  </tbody>
+</table>
+
+<p>Invita de 3 a 8 personas (Crismo) o de 4 a 6 (BPMInstitute): operadores, un supervisor, un contacto del área vecina y el dueño del proceso. En remoto, Crismo baja la sesión a 60 minutos, grabada con consentimiento. Contra el sesgo del taller, el BPMInstitute aconseja vigilar gestos y comentarios al margen y citar aparte a quien calla.</p>
+
+<h2>Las preguntas que sacan el proceso real</h2>
+
+<p>Una buena pregunta pide un hecho, no una opinión. Las de esta sección van por bloque de la ficha, con su razón y su fuente entre paréntesis: <a href="https://creately.com/guides/questions-to-ask-when-creating-a-new-process/">Creately</a>, <a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo</a>, <a href="https://www.servicenow.com/community/workflow-data-fabric-blog/opportunity-analysis-of-right-rpa-candidate/ba-p/2917698">ServiceNow</a>, <a href="https://ciela.ai/blogs/what-to-ask-on-discovery-call-for-ai-automation">Ciela</a>, <a href="https://www.heflo.com/blog/elicitation-techniques">heflo</a>, <a href="https://blog.gembaacademy.com/?p=22165">Gemba Academy</a> y la <a href="https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=1539">Univ. de Arkansas</a>. Las que dicen «curso» son propuestas nuestras. El <a href="banco-preguntas.html">banco de preguntas</a> las tiene todas, con filtros.</p>
+
+<h3>Cinco técnicas que cambian la respuesta</h3>
+
+<table>
+  <thead>
+    <tr><th>Técnica</th><th>Cómo se dice</th><th>Por qué funciona</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Muéstrame, no me cuentes</td><td>«Hazlo en pantalla y explícame mientras tanto.»</td><td>Lo que la persona ya no nota aparece al hacerlo. Atiende al «normalmente hacemos X, pero a veces…» (<a href="https://sheffield.pressbooks.pub/workarounds/chapter/discovery/">Univ. de Sheffield</a>, heflo, <a href="https://process-improvement-guide.pages.dev/docs/03-discovery/">guía de descubrimiento</a>)</td></tr>
+    <tr><td>Caso real reciente</td><td>«Tomemos el último caso que atendiste y recorrámoslo paso a paso.»</td><td>Un caso concreto impide describir el proceso ideal. Es propuesta del curso; el BPMInstitute recomienda usar escenarios reales</td></tr>
+    <tr><td>5 porqués</td><td>«¿Por qué pasa eso? ¿Y eso por qué?»</td><td>Lleva del síntoma a la causa; el cinco no es literal (<a href="https://www.lean.org/lexicon-terms/5-whys/">Lean Enterprise Institute</a>)</td></tr>
+    <tr><td>La persona nueva</td><td>«¿Qué le dirías a un compañero nuevo en su primer día?»</td><td>La gente suelta el lenguaje oficial y cuenta los trucos (Crismo)</td></tr>
+    <tr><td>Quitar el paso</td><td>«¿Qué pasaría si quitáramos este paso por completo?»</td><td>Revela para qué existe el paso, o que nadie lo sabe (<a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs</a>)</td></tr>
+  </tbody>
+</table>
+
+<p>El ejemplo clásico de los 5 porqués es de Ohno: un fusible quemado lleva, pregunta tras pregunta, hasta un filtro que faltaba. Con la última técnica, anota la respuesta y sigue: las ideas de mejora van a una lista aparte, porque el primer mapa es del estado actual, insiste <a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/">SAP Signavio</a>.</p>
+
+<h3>Disparador y alcance</h3>
+<ul class="preguntas">
+  <li>«¿Qué evento inicia el proceso y cuál lo termina?» <span class="para-que">Fija los dos bordes del mapa (Creately).</span></li>
+  <li>«¿Para qué sirve esta actividad y quién necesita su salida?» <span class="para-que">Si nadie la necesita, el paso es candidato a desaparecer (Gemba Academy).</span></li>
+</ul>
+
+<h3>Entradas y salidas</h3>
+<ul class="preguntas">
+  <li>«¿Qué dato o documento necesitas para empezar, quién te lo entrega y en qué formato?» <span class="para-que">Identifica al proveedor de cada entrada (Creately).</span></li>
+  <li>«¿Llega en papel, digital o por voz?» <span class="para-que">Lo que no llega digital hay que digitalizarlo antes de automatizar (ServiceNow).</span></li>
+  <li>«¿Qué información falta con más frecuencia al empezar?» <span class="para-que">Señala el origen del retrabajo; en Circuito, la dirección (Univ. de Arkansas).</span></li>
+</ul>
+
+<h3>Volumen y tiempos</h3>
+<ul class="preguntas">
+  <li>«¿Cuántos casos hay por día y por semana? ¿Hay picos?» <span class="para-que">Si no lo saben, eso ya es un hallazgo (ServiceNow, Ciela).</span></li>
+  <li>«¿Cuánto tarda este paso normalmente y qué lo demora?» <span class="para-que">Separa el tiempo de trabajo de la espera (Crismo).</span></li>
+  <li>«¿De dónde sale ese número: lo mediste o lo calculas de memoria?» <span class="para-que">Te da el nivel de confianza del dato (curso).</span></li>
+</ul>
+
+<h3>Pasos y traspasos</h3>
+<ul class="preguntas">
+  <li>«¿Quién toca el proceso y en qué orden?» <span class="para-que">Arma la secuencia y los carriles (Crismo).</span></li>
+  <li>«¿Dónde pasa el trabajo de un rol o sistema a otro, y cómo confirma el que recibe?» <span class="para-que">Los traspasos concentran esperas y pérdidas de información (Creately).</span></li>
+  <li>«¿Dónde suele esperar, devolverse o perder contexto una solicitud?» <span class="para-que">Ubica las colas y los reprocesos (Creately).</span></li>
+</ul>
+
+<h3>Decisiones y reglas</h3>
+<ul class="preguntas">
+  <li>«¿Hay una decisión aquí? ¿Qué determina el camino?» <span class="para-que">Convierte un «depende» en una condición que se puede escribir (Crismo).</span></li>
+  <li>«¿Qué parte de esto es regla con datos estructurados, regla con datos no estructurados y juicio?» <span class="para-que">Anticipa el tipo de solución del paso (ServiceNow).</span></li>
+</ul>
+
+<h3>Excepciones</h3>
+<ul class="preguntas">
+  <li>«¿Qué pasa si el cliente disputa la factura?» <span class="para-que">Las reglas de negocio aparecen al preguntar por excepciones (heflo).</span></li>
+  <li>«¿A dónde van los casos que no se cierran?» <span class="para-que">Encuentra la bandeja de pendientes sin dueño (Ciela).</span></li>
+  <li>«¿Dónde ocurren más errores y por qué?» <span class="para-que">Dice dónde medir primero (<a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency</a>).</span></li>
+</ul>
+
+<h3>Sistemas y datos</h3>
+<ul class="preguntas">
+  <li>«¿Dónde está el registro oficial del estado?» <span class="para-que">Define la fuente de verdad; lo demás son copias (Creately).</span></li>
+  <li>«¿Qué se copia entre sistemas y quién revisa que quedó bien?» <span class="para-que">Cada copia manual es candidata a integración (Creately).</span></li>
+</ul>
+
+<h3>Trabajo invisible y TI en la sombra</h3>
+<ul class="preguntas">
+  <li>«¿Qué Excel, grupo de WhatsApp o correo existe solo para que esto funcione?» <span class="para-que">Destapa los sistemas paralelos (curso).</span></li>
+  <li>«¿Qué anotas en papel o guardas de memoria?» <span class="para-que">Encuentra el conocimiento que vive en una sola persona (curso).</span></li>
+</ul>
+
+<p>Estos sistemas paralelos son la TI en la sombra (shadow IT). Dos advertencias de la guía de la Universidad de Sheffield: nadie tiene incentivo para confesar un atajo, y si lo eliminas tienes que reemplazarlo por algo.</p>
+
+<h3>Métricas y cumplimiento</h3>
+<ul class="preguntas">
+  <li>«¿Qué aprobación o norma aplica y qué evidencia queda?» <span class="para-que">Marca los pasos que no se pueden quitar (Creately).</span></li>
+  <li>«¿Qué no debe hacer nunca un sistema automático aquí y qué exige aprobación de una persona?» <span class="para-que">Fija los límites antes de hablar de soluciones (curso).</span></li>
+</ul>
+
+<h3>Validación</h3>
+<ul class="preguntas">
+  <li>«Te lo repito: [resumen]. ¿Así es? ¿Qué me faltó?» <span class="para-que">Corrige malentendidos con la persona al frente (Crismo).</span></li>
+  <li>«¿Con quién más debo hablar?» <span class="para-que">Encuentra a quien no estaba en el plan (Univ. de Arkansas).</span></li>
+</ul>
+
+<h2>El miedo a ser reemplazado y las reglas de trato</h2>
+
+<p>Quien cree que su puesto está en juego te cuenta el proceso oficial. Hay motivos para esperarlo: según <a href="https://blog.workday.com/en-us/how-employees-feel-ai-at-work.html">Workday</a>, solo el 39 % de los empleados dice que su empleador ha sido transparente sobre el uso de la IA. <a href="https://www.gallup.com/workplace/713231/ai-not-reassure-workers-managers-do.aspx">Gallup</a> reporta que el buen liderazgo reduce de forma sustancial ese temor, y <a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters</a> pide abordar de frente la seguridad laboral desde la planeación.</p>
+
+<p>El curso propone cuatro reglas de trato, que se acuerdan con el patrocinador en el paso 1:</p>
+
+<ul>
+  <li><strong>El patrocinador comunica el propósito antes de la primera entrevista.</strong> El mensaje lo da quien decide, no el analista.</li>
+  <li><strong>Se evalúa el proceso, no a la persona.</strong> Un atajo es información, no una falta.</li>
+  <li><strong>No prometes lo que no depende de ti.</strong> «Nadie va a perder su trabajo» lo puede decir la gerencia, no tú. Di lo que sí controlas: qué documentas, quién lo ve y cuándo lo devuelves.</li>
+  <li><strong>El mapa vuelve primero al entrevistado.</strong> Lo corrige antes de que lo vea su jefe.</li>
+</ul>
+
+<aside class="aviso aviso-ejemplo">
+  <p class="aviso-titulo">Caso Circuito: el mensaje de Laura al equipo</p>
+  <p>«Esta semana vamos a revisar cómo despachamos los pedidos, para quitar trabajo repetido. Una persona va a sentarse con cada uno a ver cómo lo hacen hoy. No está calificando a nadie: a mí me llega un resumen por temas, y cada uno revisa su parte del mapa antes que yo.» Ejemplo ilustrativo.</p>
+</aside>
+
+<h2>Capturar y validar: del audio al mapa en 48 horas</h2>
+
+<p>Lo que no quedó anotado con su fuente no es un dato. Cuatro prácticas sostienen la captura: grabar con consentimiento y transcribir; completar las notas el mismo día, como pide la Universidad de Arkansas; anotar un nivel de confianza por dato, práctica de LOW/CODE Agency; y separar los hechos de las ideas de mejora.</p>
+
+<p>Para la confianza bastan dos valores con su fuente. Alta: lo viste hacer o sale de un registro. Baja: alguien lo dijo de memoria. Caso Circuito: «las direcciones incompletas pasan de vez en cuando» es confianza baja; «6 % de los pedidos, contando una semana de la hoja» es confianza alta.</p>
+
+<h3>IA: de la transcripción a la tabla de pasos</h3>
+
+<p>La IA acorta el camino entre la grabación y el primer borrador: transcribe, extrae pasos, decisiones y roles, y de ahí salen el SOP y el diagrama. Las prácticas que recoge <a href="https://gotranscript.com/en/blog/turn-meeting-transcripts-into-sops">GoTranscript</a> ordenan ese trabajo:</p>
+
+<ul>
+  <li>Fija primero la «caja»: nombre del proceso, disparador, resultado y dueño.</li>
+  <li>Un SOP por proceso, con los pasos en imperativo y el rol en lugar de «nosotros».</li>
+  <li>Conserva las marcas de tiempo, para rastrear cada línea hasta la transcripción.</li>
+  <li>Convierte cada «a menos que…» en una regla si/entonces.</li>
+  <li>Marca los debates sin cerrar como <code>[decisión abierta]</code>.</li>
+</ul>
+
+<p>El prompt de extracción que propone el curso pide una tabla con paso, rol, sistema, entrada, salida, cita textual y minuto. Exige separar lo que la persona dijo que hace de lo que opina, y listar los huecos como preguntas abiertas en lugar de completarlos. La cita y el minuto son el control: una fila sin cita es una fila inventada. Los prompts completos están en <a href="plantillas.html">plantillas y prompts</a>. Según <a href="https://dev.to/crismoteam/from-interview-notes-to-bpmn-the-crismo-discovery-workflow-5c14">Crismo</a>, el borrador rinde mejor con una conversación real de 10 a 30 pasos.</p>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">Un hueco rellenado parece un dato</p>
+  <p>Los límites están documentados. Según un estudio publicado en <a href="https://www.mdpi.com/2079-3197/14/1/10">MDPI Computation</a>, los diagramas generados captan los elementos principales, pero omiten pasos, tienen lógica inconsistente o violan reglas de modelado. Un modelo más grande no genera necesariamente mejor BPMN (<a href="https://arxiv.org/html/2601.21787v1">arXiv 2601.21787</a>). Y ante entradas incompletas, el modelo entrega salidas «completas» apoyadas en supuestos implícitos (<a href="https://arxiv.org/pdf/2603.12895">arXiv 2603.12895</a>). La IA no observó el trabajo: tú sí.</p>
+</aside>
+
+<p>Una transcripción contiene nombres y datos de clientes, y la confidencialidad es la dimensión que más se omite en estos diagnósticos, advierte <a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">Lilach Bullock</a>. Antes de subirla a cualquier servicio, confirma qué autorizó el cliente.</p>
+
+<h3>Validación en 48 horas</h3>
+
+<p>El mapa se valida mientras la conversación está fresca. El ciclo que propone Crismo tiene dos momentos: al cerrar la sesión lees el proceso de vuelta, y en 48 horas envías el diagrama limpio con dos preguntas: «¿es lo que hablamos?» y «¿qué faltó?». SAP Signavio añade una prueba más exigente: recorrer el mapa con un caso real o con datos, no con opiniones.</p>
+
+<h3>Cuando las versiones no coinciden</h3>
+
+<p>Dos personas que describen distinto el mismo paso son un hallazgo, no un problema de tus notas. La regla de Crismo es documentar las variantes como rutas separadas y no forzar el consenso. Después se triangula: se sigue un caso real o se cuentan registros para saber cuál ocurre y con qué frecuencia. Si ocurren las dos, ese paso no tiene estándar.</p>
+
+<h2>Circuito: lo que dijo Laura y lo que se vio</h2>
+
+<p>La entrevista con Laura dio un proceso corto y limpio; sentarse con Andrés y Sofía dio siete pasos y cuatro hallazgos que no habrían salido en una sala. Caso Circuito, ejemplo ilustrativo.</p>
+
+<table>
+  <thead>
+    <tr><th>Tema</th><th>Lo que dijo Laura</th><th>Lo que se vio con Andrés y Sofía</th><th>Qué cambia en el mapa</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cómo llega el pedido a bodega</td><td>«El pedido entra pagado por Shopify y bodega lo empaca.»</td><td>Andrés copia cada pedido del correo de Shopify a la hoja «Pedidos del día», por tandas, porque la bodega no tiene usuario de Shopify</td><td>Aparece un paso completo y su causa: un problema de acceso, no una necesidad</td></tr>
+    <tr><td>La factura</td><td>«Sofía factura en Siigo.»</td><td>Sofía digita la factura mirando el correo del pedido en otra ventana, y lo hace en la tarde</td><td>Doble digitación y cuatro horas de espera antes del paso</td></tr>
+    <tr><td>El aviso al cliente</td><td>«Camila le manda la guía por WhatsApp.»</td><td>Camila guarda en las notas del celular los pedidos «a los que hay que avisarles»</td><td>Hay una lista privada de pendientes que nadie más ve</td></tr>
+    <tr><td>Direcciones incompletas</td><td>«Eso pasa de vez en cuando.»</td><td>Nadie sabía cuántas eran. Contar una semana de la hoja dio 6 %</td><td>Una excepción con número: 72 pedidos al mes que esperan unas cinco horas más</td></tr>
+  </tbody>
+</table>
+
+<p>Laura no mintió: describió el proceso diseñado, que es lo que ve desde su puesto. Cada hallazgo salió con una técnica distinta: la hoja y la doble digitación, con observación; las notas del celular, con un «muéstrame cómo sabes a quién avisarle»; el 6 %, con análisis de documentos.</p>
+
+<aside class="adhesivo">
+  <p class="adhesivo-titulo">Entregable del paso 3 (primera parte)</p>
+  <p>De aquí sale la <a href="herramienta-ficha.html">ficha de proceso</a> en borrador: disparador y resultado, pasos con rol y sistema, decisiones, excepciones, dolores y atajos, y cada dato con su fuente y su confianza. El mapa AS-IS validado se construye en el <a href="modulo-04-mapear-notaciones.html">módulo 04</a>.</p>
+</aside>
+
+<section class="ejercicio">
+  <h3>Aplícalo: levanta un proceso con una entrevista y una observación</h3>
+  <ol>
+    <li>Elige un proceso que se repita a diario y escribe su «empieza cuando… termina cuando…».</li>
+    <li>Arma tu guion con 12 a 15 preguntas del <a href="banco-preguntas.html">banco de preguntas</a>, al menos una por bloque.</li>
+    <li>Entrevista 30 minutos a quien dirige el proceso y anota sus pasos.</li>
+    <li>Siéntate 45 minutos con quien lo ejecuta mientras atiende un caso real. Graba con su consentimiento.</li>
+    <li>El mismo día, pasa todo a la <a href="herramienta-ficha.html">ficha de proceso</a> y marca cada dato con confianza alta o baja.</li>
+    <li>Lista las diferencias entre las dos versiones. Si no hay ninguna, observa un segundo caso.</li>
+  </ol>
+</section>
+
+<section class="quiz">
+  <h2>Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">Laura te propone explicarte ella misma el despacho «para no interrumpir a bodega en temporada alta». ¿Qué haces?</p>
+    <ul>
+      <li data-op="a">Aceptas: ella diseñó el proceso y lo conoce mejor que nadie.</li>
+      <li data-op="b">Aceptas y le envías el mapa por correo a Andrés para que lo apruebe.</li>
+      <li data-op="c">La entrevistas para entender intención y política, e insistes en sentarte con quienes ejecutan, aunque sea menos tiempo.</li>
+    </ul>
+    <p class="q-porque">Quien dirige describe el proceso diseñado; el real lo tiene quien lo ejecuta. La entrevista con Laura sirve, pero no sustituye la observación. Aprobar por correo un mapa hecho con una sola versión solo confirma esa versión.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">Camila te dice que avisarle al cliente «toma un minuto». ¿Cuál es el siguiente movimiento?</p>
+    <ul>
+      <li data-op="a">Anotas un minuto en la ficha: ella es quien hace el paso.</li>
+      <li data-op="b">Le pides que lo haga con un pedido real mientras miras, y registras el dato con su fuente y su nivel de confianza.</li>
+      <li data-op="c">Promedias su estimación con la de Laura.</li>
+    </ul>
+    <p class="q-porque">Un número dicho de memoria entra con confianza baja y se reemplaza al observar. Al mirar aparece además lo que ella ya no nota, como las notas del celular. Promediar dos estimaciones no las vuelve una medición.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Un cliente que vende por WhatsApp y lleva los pedidos en Excel te pide «hacer process mining» porque lo vio en un video. ¿Qué respondes?</p>
+    <ul>
+      <li data-op="a">Que no hay un registro con caso, actividad y marca de tiempo que minar, y que primero van entrevistas y observación.</li>
+      <li data-op="b">Que empiecen con una prueba de una herramienta de minería y vean qué sale.</li>
+      <li data-op="c">Que instalen minería de tareas en los celulares de los vendedores.</li>
+    </ul>
+    <p class="q-porque">La minería necesita un registro de eventos, y aquí el proceso ocurre fuera de cualquier sistema que lo guarde. Probar una herramienta sin datos no produce nada, y la minería de tareas suma un problema de privacidad sin resolver el de fondo.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">Le pasas una transcripción a un modelo y la tabla de pasos incluye «verificar inventario en el sistema», que nadie mencionó. ¿Qué haces?</p>
+    <ul>
+      <li data-op="a">Lo dejas: es un paso lógico y seguramente lo hacen.</li>
+      <li data-op="b">Cambias a un modelo más grande para que no se equivoque.</li>
+      <li data-op="c">Lo sacas de la tabla, lo conviertes en pregunta abierta y exiges cita textual y minuto en cada fila.</li>
+    </ul>
+    <p class="q-porque">Ante entradas incompletas el modelo tiende a completar con supuestos. La cita y el minuto permiten rastrear cada fila; lo que no tiene cita se pregunta, no se asume. Un modelo más grande no garantiza un mejor resultado.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">En un taller con un cliente, dos vendedores describen de forma distinta en qué momento piden el anticipo. ¿Cómo lo manejas?</p>
+    <ul>
+      <li data-op="a">Pides al grupo que vote y dibujas la versión ganadora.</li>
+      <li data-op="b">Documentas las dos variantes como rutas separadas y revisas casos reales para ver cuál ocurre y con qué frecuencia.</li>
+      <li data-op="c">Dibujas la versión del vendedor con más antigüedad.</li>
+    </ul>
+    <p class="q-porque">El consenso forzado borra un hallazgo: en ese paso no hay estándar. Las variantes se documentan y se resuelven con casos o datos, no con votos ni con jerarquía.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2>Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://leanblog.org/2007/07/3-forms-of-any-process">Mark Graban, «3 forms of any process» (2007)</a>: las tres formas de un proceso.</li>
+    <li><a href="https://dev.to/crismoteam/how-to-run-a-process-discovery-workshop-4f4n">Crismo, «How to run a process discovery workshop»</a>: agenda del taller de 90 minutos, preguntas y validación en 48 horas.</li>
+    <li><a href="https://www.bpminstitute.org/resources/articles/using-interviews-document-business-processes/">BPMInstitute, «Using interviews to document business processes»</a>: reglas de oficio para entrevistas y talleres.</li>
+    <li><a href="https://www.heflo.com/blog/elicitation-techniques">heflo, «Elicitation techniques»</a>: triangulación y sesgo de cada técnica.</li>
+    <li><a href="https://www.lean.org/lexicon-terms/gemba/">Lean Enterprise Institute, «Gemba»</a> y <a href="https://www.lean.org/lexicon-terms/5-whys/">«5 whys»</a>: seguir un caso de principio a fin y los cinco porqués.</li>
+    <li><a href="https://sheffield.pressbooks.pub/workarounds/chapter/discovery/">Universidad de Sheffield, «Workarounds: discovery»</a>: diario de trabajo, «muéstrame» y advertencias sobre los atajos (dato tomado de un resumen de búsqueda).</li>
+    <li><a href="https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=1539">Universidad de Arkansas, guía de entrevistas de descubrimiento</a>: estructura de la entrevista, guion de apertura y cierre.</li>
+    <li><a href="https://creately.com/guides/questions-to-ask-when-creating-a-new-process/">Creately, «Questions to ask when creating a new process» (2026)</a>: preguntas por bloque.</li>
+    <li><a href="https://www.servicenow.com/community/workflow-data-fabric-blog/opportunity-analysis-of-right-rpa-candidate/ba-p/2917698">ServiceNow, «Opportunity analysis of right RPA candidate»</a>: preguntas de volumen, entradas y tipo de regla.</li>
+    <li><a href="https://ciela.ai/blogs/what-to-ask-on-discovery-call-for-ai-automation">Ciela, «What to ask on a discovery call for AI automation»</a>: preguntas de agencia.</li>
+    <li><a href="https://blog.gembaacademy.com/?p=22165">Gemba Academy, ECRS</a>: la pregunta por el propósito de cada actividad.</li>
+    <li><a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency, «Zapier automation audit»</a>: nivel de confianza por dato y a quién entrevistar.</li>
+    <li><a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs, «Audit, rank, ship»</a>: perfiles de entrevistados y la pregunta de quitar el paso.</li>
+    <li><a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">Lilach Bullock, «AI audit for small business»</a>: la confidencialidad como dimensión omitida.</li>
+    <li><a href="https://process-improvement-guide.pages.dev/docs/03-discovery/">Guía de descubrimiento (process-improvement-guide)</a>: verificar cada hallazgo con más de una fuente.</li>
+    <li><a href="https://skills.visual-paradigm.com/?p=881">Visual Paradigm, guía de entrevistas</a>: cómo no abrir una entrevista (resumen de búsqueda).</li>
+    <li><a href="https://learn.microsoft.com/en-us/power-automate/process-advisor-overview">Microsoft, minería de procesos y de tareas en Power Automate</a>, <a href="https://www.celonis.com/insights/topics/what-is-task-mining">Celonis, «What is task mining»</a> y <a href="https://fluxicon.com/book/read/dataext/">Fluxicon, «Data extraction»</a>: qué es la minería y qué datos exige.</li>
+    <li><a href="https://docs.uipath.com/task-capture/docs/capture-process">UiPath, Task Capture</a>: límite de acciones por captura (resumen de búsqueda).</li>
+    <li><a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/">SAP Signavio, «Process mapping mistakes»</a>: estado actual primero y validación con casos reales.</li>
+    <li><a href="https://blog.workday.com/en-us/how-employees-feel-ai-at-work.html">Workday</a>, <a href="https://www.gallup.com/workplace/713231/ai-not-reassure-workers-managers-do.aspx">Gallup</a> y <a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters</a>: transparencia sobre la IA y temor al reemplazo (las dos primeras, tomadas de fuente secundaria).</li>
+    <li><a href="https://gotranscript.com/en/blog/turn-meeting-transcripts-into-sops">GoTranscript, «Turn meeting transcripts into SOPs»</a> y <a href="https://dev.to/crismoteam/from-interview-notes-to-bpmn-the-crismo-discovery-workflow-5c14">Crismo, «From interview notes to BPMN»</a>: de la transcripción al SOP y al diagrama.</li>
+    <li><a href="https://www.mdpi.com/2079-3197/14/1/10">MDPI Computation</a>, <a href="https://arxiv.org/html/2601.21787v1">arXiv 2601.21787</a> y <a href="https://arxiv.org/pdf/2603.12895">arXiv 2603.12895</a>: límites de la generación de modelos de proceso con IA (tomados de extractos).</li>
+  </ul>
+</section>

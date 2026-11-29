@@ -1,0 +1,381 @@
+<!--meta
+{
+  "titulo": "Diseñar, pilotar y operar",
+  "resumen": "Convierte una oportunidad priorizada en un diseño TO-BE, pruébala en un piloto que no puede romper nada y déjala operando con dueño, alertas y reglas de datos claras.",
+  "paso": "Paso 8: Diseñar y pilotar",
+  "duracion": "75 min",
+  "objetivos": [
+    "Describir un diseño TO-BE con sus ocho elementos, incluida la rama de excepción y la cola de revisión",
+    "Llenar la ficha de automatización de una página para una oportunidad real",
+    "Planear un piloto con criterios de éxito y de parada, modo sombra y despliegue gradual",
+    "Dejar una automatización en operación con dueño, alertas, inventario y credenciales propias",
+    "Identificar qué obligaciones de datos personales hay que revisar antes de conectar sistemas o modelos"
+  ]
+}
+-->
+
+<p class="entrada">Una oportunidad priorizada todavía no es una automatización. Falta decidir qué la dispara, qué hace cuando algo sale mal, quién la vigila y cómo vas a saber si funcionó. Este módulo toma la primera oportunidad de Circuito, la convierte en un diseño, la lleva a un piloto que no puede romper nada y la entrega a alguien que responde por ella.</p>
+
+<h2>El diseño TO-BE en ocho elementos</h2>
+
+<p>Un diseño del estado futuro (TO-BE) está completo cuando responde ocho preguntas. La que quede sin responder la improvisará quien construya, y casi siempre la resolverá pensando solo en el camino feliz. Los ocho elementos son una síntesis del curso a partir de plantillas de proveedores y agencias; no son un estándar.</p>
+
+<p>El ejemplo es la oportunidad O1 del caso Circuito: crear la factura en Siigo desde el pedido pagado. Hoy Sofía digita cada factura mirando el correo del pedido en otra ventana. Son 3 minutos por pedido, 4 horas de espera porque factura en la tarde y un 3 % de facturas con error de digitación.</p>
+
+<table>
+  <thead>
+    <tr><th>Elemento</th><th>Pregunta que obliga a responder</th><th>En la O1 (caso Circuito)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1. Disparador</td><td>¿Qué evento, horario o petición lo arranca? ¿Qué pasa si llega dos veces?</td><td>El pedido queda pagado en Shopify y la tienda avisa con un webhook. Es un evento, no un horario: la espera de 4 horas de hoy nace de facturar por tandas.</td></tr>
+    <tr><td>2. Entradas</td><td>¿Qué datos necesita, en qué formato, de dónde salen y cómo se validan?</td><td>Cliente, identificación, productos, cantidades, impuestos y total del pedido. Se valida que la identificación exista y que cada producto tenga equivalente en Siigo.</td></tr>
+    <tr><td>3. Reglas</td><td>¿Qué decide el código, qué la IA y qué la persona?</td><td>Todo el camino feliz es regla fija: una tabla de equivalencias entre campos del pedido y campos de la factura. No hay IA. La persona decide solo los casos de la cola.</td></tr>
+    <tr><td>4. Salidas</td><td>¿Qué se escribe, dónde y quién lo recibe?</td><td>La factura en Siigo, que es la fuente de verdad de facturas, y el número de factura anotado en el pedido de Shopify.</td></tr>
+    <tr><td>5. Excepciones</td><td>¿Qué puede fallar en el negocio y qué en la técnica? ¿A dónde va cada caso?</td><td>De negocio: falta la identificación o un producto no tiene equivalente. Técnica: Siigo no responde. Reintentos para la segunda; cola de revisión para ambas.</td></tr>
+    <tr><td>6. Intervención humana</td><td>¿En qué punto, con qué información y en qué plazo?</td><td>Sofía revisa la cola en su jornada de la tarde. Cada caso llega con el pedido, el motivo y lo que hay que corregir. Plazo: el mismo día hábil.</td></tr>
+    <tr><td>7. Registro y observabilidad</td><td>¿Cómo se reconstruye lo que hizo en cada ejecución? ¿Cómo nos enteramos de que falló?</td><td>Una entrada de bitácora por pedido, alerta a Andrés si una ejecución falla y un conteo diario de facturas creadas, en cola y fallidas.</td></tr>
+    <tr><td>8. Métricas de éxito</td><td>¿Cuál es la línea base y cuál la meta?</td><td>Línea base: 3 min por factura, 4 h de espera, 3 % con error. Meta ilustrativa: factura creada en menos de 10 minutos desde el pago el 95 % de las veces, con menos errores que hoy.</td></tr>
+  </tbody>
+</table>
+
+<p>El diagrama se dibuja con la rama de excepción desde el primer borrador. Si solo aparece el camino feliz, nadie ha decidido todavía qué pasa con el pedido al que le falta un dato.</p>
+
+<figure>
+  <pre class="mermaid">
+flowchart TD
+  subgraph flujo["Workflow"]
+    A["Pedido pagado en Shopify"] --> K{"¿Interruptor encendido?"}
+    K -->|"sí"| B{"¿Ya tiene factura?"}
+    B -->|"sí"| C["Terminar sin duplicar"]
+    B -->|"no"| D{"¿Datos completos?"}
+    D -->|"sí"| E["Crear factura en Siigo"]
+    E --> F{"¿Siigo la aceptó?"}
+    F -->|"sí"| G["Anotar número en el pedido"]
+    F -->|"no responde"| H["Reintentar con espera"]
+    H -->|"otro intento"| E
+    G --> I["Registrar en la bitácora"]
+  end
+  subgraph conta["Sofía, contabilidad"]
+    Q["Cola de revisión"] --> J["Corregir el dato y reprocesar"]
+  end
+  K -->|"no"| Q
+  D -->|"no"| Q
+  F -->|"la rechaza"| Q
+  H -->|"intentos agotados"| Q
+  J --> B
+  </pre>
+  <figcaption>TO-BE de la O1 (caso Circuito). Mira las cuatro flechas que entran a la cola de revisión: interruptor apagado, dato faltante, rechazo de Siigo e intentos agotados. El caso corregido vuelve a pasar por la comprobación de duplicados.</figcaption>
+</figure>
+
+<aside class="aviso aviso-clave">
+  <p class="aviso-titulo">Se diseña sobre el proceso ya simplificado</p>
+  <p>La O1 arranca del evento de Shopify, no de una fila en «Pedidos del día», porque la O2 eliminó esa hoja en el paso 5. Si diseñas el TO-BE sobre el AS-IS sin cuestionar, terminas automatizando la copia que debía desaparecer.</p>
+</aside>
+
+<h2>La ficha de automatización de una página</h2>
+
+<p>La ficha es el acuerdo entre quien pide, quien construye y quien opera. Cabe en una página y se llena antes de escribir código. Los campos son una propuesta del curso que integra la ficha de una página y el paquete de traspaso de <a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs</a> con la <a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/agentic-ai-assessment">evaluación de ideas agénticas de UiPath</a>, que pide rol y límites, fuentes de conocimiento, cuándo interviene una persona y qué es el éxito. La plantilla en blanco está en <a href="plantillas.html">plantillas y prompts</a>.</p>
+
+<table>
+  <thead>
+    <tr><th>Campo</th><th>O1: factura automática desde el pedido pagado (caso Circuito)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Problema y dueño</td><td>Doble digitación del pedido en Siigo; 3 % de facturas con error (36 al mes, 9 horas de retrabajo). Dueño: Andrés, dueño de P1. Quien lo ejecuta hoy: Sofía.</td></tr>
+    <tr><td>Disparador</td><td>Evento: pedido pagado en Shopify.</td></tr>
+    <tr><td>Pasos</td><td>Recibir el evento, comprobar que el pedido no tenga factura, validar datos, crear la factura, anotar el número en el pedido, registrar. Todos son regla fija; ninguno usa IA.</td></tr>
+    <tr><td>Sistemas e integración</td><td>Shopify (API y webhooks) y Siigo Nube (API). Antes de construir: confirmar que el plan de Siigo habilita la API y revisar si ya existe un conector.</td></tr>
+    <tr><td>Datos</td><td>Datos del pedido y del cliente: existen hoy en Shopify. Tabla de equivalencias de productos e impuestos entre Shopify y Siigo: hay que crearla.</td></tr>
+    <tr><td>Rol y límites</td><td>Crea facturas de pedidos pagados. No anula ni corrige facturas, no toca cartera y no modifica el pedido más allá de anotar el número de factura.</td></tr>
+    <tr><td>Fuentes de conocimiento</td><td>No aplica: no hay IA. La única referencia es la tabla de equivalencias.</td></tr>
+    <tr><td>Excepciones</td><td>Falta la identificación del cliente; producto sin equivalente; Siigo rechaza la factura; Siigo no responde; el evento llega repetido.</td></tr>
+    <tr><td>Persona en el circuito</td><td>Sofía resuelve la cola de revisión el mismo día. Andrés recibe las alertas técnicas y maneja el interruptor.</td></tr>
+    <tr><td>Métrica de éxito</td><td>Meta ilustrativa: factura creada en menos de 10 minutos desde el pago el 95 % de las veces; facturas con error por debajo del 3 % actual.</td></tr>
+    <tr><td>Línea base</td><td>3 min de digitación y 4 h de espera por pedido; 97 % completo y correcto.</td></tr>
+    <tr><td>Si usa IA</td><td>No usa. Autonomía, evaluación y guardrails quedan en «no aplica».</td></tr>
+    <tr><td>Riesgo y datos</td><td>Datos personales del cliente viajan de Shopify a Siigo, dos sistemas que Circuito ya usa. Corregir una factura mal emitida cuesta hoy 15 minutos: el diseño prefiere una factura tardía a una duplicada.</td></tr>
+    <tr><td>Caso de negocio</td><td>Hoy: 60 h de digitación más 9 h de retrabajo al mes, 69 h, es decir 1.380.000 COP. No se asume el 100 %: la cola sigue costando tiempo. Costos de construcción y de operación: los del caso de negocio del paso 7.</td></tr>
+    <tr><td>Operación</td><td>Alerta por ejecución fallida, conteo diario, guía de operación de una página, revisión a los 3 meses.</td></tr>
+    <tr><td>Decisión</td><td>Elegida para el piloto. Responsable: Andrés. Fecha de revisión escrita en el inventario de automatizaciones.</td></tr>
+  </tbody>
+</table>
+
+<p>Para procesos largos existe un formato más pesado. El documento de definición del proceso (PDD) describe el proceso para quien lo va a automatizar: la <a href="https://docs.uipath.com/task-capture/standalone/2022.4/user-guide/details-about-the-pdd">plantilla por defecto de UiPath</a> incluye introducción, resumen, aplicaciones, mapa AS-IS, estadísticas, pasos detallados con tiempo y captura, descripción TO-BE con lo que queda dentro y fuera del alcance, excepciones de negocio, errores de aplicación y reportes. El documento de diseño de la solución (SDD) lo traduce a diseño técnico: arquitectura, enfoque y manejo de excepciones, según la descripción que circula en el <a href="https://forum.uipath.com/t/pdd-and-sdd-templates/800665">foro de UiPath</a>; el informe del curso no verificó una plantilla oficial.</p>
+
+<p>Valen la pena cuando el riesgo lo pide: muchas aplicaciones, un proceso regulado, un tercero que construye o varias personas que mantendrán la solución. Para una integración entre dos sistemas, como la O1, la ficha basta. EY advierte en <a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">«Get ready for robots»</a> contra la documentación que no aporta valor, y de ahí sale el criterio del curso: la documentación crece con el riesgo, no con el tamaño del proyecto.</p>
+
+<h2>Para quien programa: el diseño de excepciones</h2>
+
+<p>El camino feliz se automatiza y las excepciones se diseñan. La plantilla PDD ya separa dos familias, excepciones de negocio y errores de aplicación, y la distinción importa porque cada una pide una reacción distinta.</p>
+
+<table>
+  <thead>
+    <tr><th>Familia</th><th>Ejemplo en la O1</th><th>Reacción</th><th>¿Se reintenta?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>De negocio</td><td>Pedido sin identificación del cliente; producto sin equivalente en Siigo</td><td>Va a la cola de revisión con el motivo escrito</td><td>No: el dato no va a cambiar solo</td></tr>
+    <tr><td>Técnica</td><td>Siigo no responde; se supera el límite de tasa; la credencial venció</td><td>Reintento con espera; si se agotan los intentos, cola de revisión y alerta al dueño</td><td>Sí, con un tope</td></tr>
+  </tbody>
+</table>
+
+<p>Cuatro decisiones quedan escritas en el diseño antes de programar.</p>
+
+<h3>Reintentos</h3>
+<p>Define cuántos, con qué espera entre uno y otro y qué pasa al agotarlos. Un reintento sin tope convierte una caída de Siigo en una fila de ejecuciones colgadas que nadie ve. Y reintentar una excepción de negocio solo repite el mismo rechazo.</p>
+
+<h3>Idempotencia</h3>
+<p>Repetir no duplica. El evento de Shopify puede llegar dos veces, y un reintento puede salir cuando Siigo sí creó la factura pero la respuesta se perdió. Por eso el flujo pregunta «¿este pedido ya tiene factura?» antes de crear, usando el identificador del pedido como clave. En la O1 esa comprobación es la regla más importante del diseño.</p>
+
+<h3>Cola de revisión</h3>
+<p>Es un lugar con estados, dueño y plazo; un correo no lo es. Cada caso llega con lo que pasó, por qué y qué hay que corregir, y al resolverse vuelve al flujo. Sin cola, las excepciones reaparecen como el olor de «correo o WhatsApp como cola de trabajo» que encontraste en el paso 5.</p>
+
+<h3>Interruptor de apagado</h3>
+<p>Un solo control, fuera del flujo, que detiene los efectos y manda todo al proceso manual. El dueño debe poder usarlo sin llamar a quien programó. En Circuito lo maneja Andrés, y con el interruptor apagado Sofía factura como antes.</p>
+
+<pre><code class="lang-js">// Una entrada de bitácora por ejecución (datos ficticios)
+{
+  ejecucion: "2026-11-27T15:04:10-05:00",
+  pedido: "CIR-10482",
+  clave_idempotencia: "factura:CIR-10482",
+  resultado: "en_cola", // creada | duplicada_omitida | en_cola | error_tecnico
+  tipo_excepcion: "negocio",
+  motivo: "Falta la identificación del cliente",
+  intentos: 1,
+  factura: null
+}</code></pre>
+
+<p>El código de reintentos, claves de idempotencia y verificación de firma de webhooks está en el <a href="modulo-10-tecnologias-integracion.html">módulo 10</a>.</p>
+
+<h2>Si la solución usa IA: cuatro decisiones más</h2>
+
+<p>Un paso con IA añade cuatro campos a la ficha: nivel de autonomía, conjunto de evaluación, guardrails y datos que salen a terceros. El ejemplo es la O6 del caso Circuito, asistir garantías: de 45 casos al mes, el modelo extrae los datos del mensaje, clasifica el caso según la política y redacta un borrador de respuesta.</p>
+
+<h3>Nivel de autonomía</h3>
+<p>La O6 se diseña en nivel 2 de la escala del curso: la IA ejecuta tras aprobación. Julián lee el borrador, lo corrige si hace falta y lo envía él. La <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">guía de agentes de OpenAI</a> señala dos disparadores para llamar a una persona: superar umbrales de fallo y acciones de alto riesgo, como los reembolsos. La autonomía se sube cuando las evaluaciones lo respaldan, no cuando el piloto «va bien».</p>
+
+<h3>Conjunto de evaluación</h3>
+<p>Según <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic</a>, una evaluación (eval) es una entrada más una lógica de calificación, y el calificador puede ser código, un modelo o una persona. Se puede empezar con «20–50 tareas simples extraídas de fallos reales» y combinar evaluaciones automáticas, monitoreo en producción y revisión humana periódica. Para la O6, los casos salen de la hoja «Garantías»: el mensaje del cliente es la entrada y la decisión que tomó Julián es la referencia. La clasificación se califica con código; el borrador, con una persona que verifica que cite la política correcta.</p>
+
+<p>De cara al cliente, la misma fuente advierte que importa acertar en todos los intentos y no en alguno: es la métrica pass^k, que da un caso por aprobado solo si sale bien las k veces que se ejecuta. Un borrador que acierta cuatro de cinco veces le falla a uno de cada cinco clientes.</p>
+
+<h3>Guardrails</h3>
+<p>El mensaje del cliente es contenido no confiable. La inyección de prompts es el primer riesgo de la lista de <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP para aplicaciones con modelos de lenguaje</a>, que reconoce que no hay método infalible de prevención y recomienda validar el formato de salida con código, filtrar entradas y salidas, aplicar mínimo privilegio y pedir aprobación humana para las acciones de alto riesgo. En la O6 eso significa una categoría tomada de una lista cerrada, un borrador anclado al texto de la política y ningún permiso para reembolsar. OWASP añade que la <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">autorización se aplica en los sistemas de destino</a>; no se delega en el modelo.</p>
+
+<h3>Datos que salen a terceros</h3>
+<p>Lista qué campos viajan al proveedor del modelo y quita los que la tarea no necesita. Para clasificar una garantía hacen falta el mensaje, el producto y la fecha de compra; la identificación, el teléfono y la dirección no. Esa lista es la que revisarás en la sección de protección de datos.</p>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">La empresa responde por lo que diga su automatización</p>
+  <p>En el caso <em>Moffatt v. Air Canada</em>, el tribunal responsabilizó a la aerolínea por la información errónea que su chatbot dio sobre una tarifa, según el <a href="https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot">análisis de McCarthy Tétrault</a>. Si el borrador de garantía promete un reembolso que la política no da, la promesa es de Circuito.</p>
+</aside>
+
+<h2>Del papel al piloto</h2>
+
+<h3>Delimita una sola oportunidad</h3>
+<p>El piloto es una oportunidad, de puntaje alto y con datos en verde. «Un caso de uso a la vez; probar valor en producción antes de expandir», recomienda <a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">Digital Colliers</a>, y <a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters</a> pide empezar por tareas de alto impacto y baja complejidad. En Circuito eso deja a la O1 por delante de la O11, cuyo semáforo está en amarillo porque el inventario de Shopify no coincide con la hoja de bodega. La solución es la más simple posible, criterio que <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic</a> sostiene incluso cuando hay IA de por medio.</p>
+
+<h3>Escribe los criterios de éxito y de parada antes de construir</h3>
+<p>Thomson Reuters pide criterios cuantitativos, como tiempo por tarea y volumen frente a la línea base, y cualitativos, como la confianza del equipo en el resultado. El curso añade los de parada: qué resultado apaga el piloto sin discusión. Escritos después de ver los datos, los criterios se acomodan a lo que salió.</p>
+
+<table>
+  <thead>
+    <tr><th>Criterio (ejemplo ilustrativo, caso Circuito)</th><th>Tipo</th><th>Umbral</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Facturas con error</td><td>Éxito</td><td>Por debajo de la línea base del 3 %</td></tr>
+    <tr><td>Tiempo de Sofía por pedido, incluida la cola</td><td>Éxito</td><td>Por debajo de los 3 minutos actuales</td></tr>
+    <tr><td>Confianza de Sofía en la factura creada</td><td>Éxito (cualitativo)</td><td>Deja de revisar cada factura una por una</td></tr>
+    <tr><td>Factura duplicada</td><td>Parada</td><td>Una sola apaga el interruptor</td></tr>
+    <tr><td>Pedidos que caen en la cola</td><td>Parada</td><td>Tantos que Sofía gasta más tiempo que digitando</td></tr>
+  </tbody>
+</table>
+
+<h3>Arma el equipo con entusiastas y escépticos</h3>
+<p>Thomson Reuters recomienda incluir en el equipo piloto a quienes quieren la herramienta y a quienes dudan de ella. Quien duda encuentra los casos raros antes que el cliente. En Circuito, Sofía participa desde el diseño: nadie conoce mejor los pedidos que siempre dan problemas.</p>
+
+<h3>Modo sombra</h3>
+<p>En modo sombra la automatización procesa casos reales y solo registra lo que habría hecho, mientras el proceso humano conserva el control. La regla, formulada en <a href="https://hackernoon.com/how-to-shadow-test-an-ai-agent-without-letting-it-act-twice">HackerNoon</a>, es duplicar la observación y la decisión, nunca la autoridad ni los efectos: sin credenciales de escritura, con un registro aparte y con un interruptor de apagado independiente. Se comparan decisiones, no frases, y los umbrales se fijan según el riesgo y la línea base.</p>
+
+<p>En la O1, el flujo arma la factura que habría creado y la guarda en su bitácora sin escribir en Siigo. Cada tarde se compara campo a campo con la que digitó Sofía: cliente, productos, impuestos y total. Como la línea base tiene 3 % de error humano, parte de las diferencias serán errores de digitación y no del flujo; cada diferencia se revisa antes de culpar a alguien. El informe del curso no halló un estándar de duración para la sombra: mantenla hasta haber visto las variantes que conoces del proceso.</p>
+
+<h3>Despliegue gradual</h3>
+
+<table>
+  <thead>
+    <tr><th>Etapa</th><th>Qué se hace</th><th>En la O1 (caso Circuito)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1. Verificaciones estáticas</td><td>Revisar configuración, permisos y equivalencias sin ejecutar nada</td><td>Todos los productos activos tienen equivalente en Siigo; la credencial solo permite crear facturas</td></tr>
+    <tr><td>2. Repetición sin conexión</td><td>Pasar casos históricos por el flujo, sin tocar sistemas reales</td><td>Los pedidos del mes pasado, comparados con las facturas que ya existen</td></tr>
+    <tr><td>3. Sombra</td><td>Casos reales en paralelo, sin efectos</td><td>El flujo registra; Sofía factura</td></tr>
+    <tr><td>4. Canario con reversión</td><td>Una porción acotada con efectos reales y vuelta atrás probada</td><td>Una parte de los pedidos del día; el resto sigue manual y el interruptor está a mano</td></tr>
+    <tr><td>5. Expansión</td><td>Subir el volumen por tramos mientras los criterios se cumplen</td><td>Todos los pedidos; Sofía solo atiende la cola</td></tr>
+  </tbody>
+</table>
+
+<p>La secuencia es la de la misma fuente. Saltarse la sombra para «ganar una semana» traslada las pruebas a los clientes.</p>
+
+<h3>Mide contra la línea base</h3>
+<p>El piloto se mide con las mismas métricas y el mismo método del paso 4: si contaste errores en una semana de facturas, cuenta otra semana igual. Thomson Reuters propone revisiones trimestrales con cálculo de ROI una vez desplegado. El informe del piloto termina en una de tres decisiones: escalar, ajustar o detener.</p>
+
+<h2>Traspaso y operación</h2>
+
+<p>Una automatización sin dueño es deuda. El traspaso define quién la opera, cómo se entera de que falló y qué puede cambiar sin ayuda.</p>
+
+<ul>
+  <li><strong>Paquete de traspaso.</strong> <a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs</a> entrega documentación de arquitectura, guías para quien opera, registro de casos límite, rutas de escalamiento y media jornada de capacitación. Su vara: a los 30 días el equipo debe poder hacer cambios rutinarios.</li>
+  <li><strong>Flujo de error.</strong> Un flujo aparte que avise cuando otro falla; la <a href="https://docs.n8n.io/flow-logic/error-handling/">documentación de n8n</a> lo describe como patrón. Una automatización que falla en silencio es peor que el proceso manual, porque nadie está mirando.</li>
+  <li><strong>Inventario de automatizaciones.</strong> Una tabla con nombre, dueño, sistemas que toca, credencial que usa, dónde está la guía y fecha de la próxima revisión. Es recomendación del curso y es lo primero que pedirás al diagnosticar una empresa que ya automatizó.</li>
+  <li><strong>Auditoría periódica.</strong> <a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency</a> recomienda revisar las automatizaciones cada 3 a 6 meses o tras un cambio grande: cuáles siguen corriendo, cuáles fallan, cuáles ya no tienen dueño.</li>
+  <li><strong>Control de cambios y regresión.</strong> Antes de cada cambio se vuelven a correr los casos de prueba, incluido el conjunto de evaluación si hay IA. <a href="https://www.theregister.com/2024/01/23/dpd_chatbot_goes_rogue">The Register</a> reportó que el chatbot de DPD insultó a un cliente tras una actualización. Microsoft pide además <a href="https://learn.microsoft.com/en-us/power-automate/guidance/automation-kit/overview/automation-coe-strategy">entornos separados</a> de desarrollo, pruebas y producción.</li>
+  <li><strong>Credenciales.</strong> <a href="https://www.forrester.com/blogs/the-state-of-agentic-ai-in-2026-companies-are-chasing-few-are-catching/">Forrester</a> plantea que cada agente sea una identidad gobernada, con credenciales únicas, mínimo privilegio, registro completo y un responsable con nombre. El curso lo extiende a cualquier automatización: nada de credenciales personales compartidas ni secretos escritos dentro del flujo. La O1 usa un usuario propio en Siigo, no el de Sofía.</li>
+</ul>
+
+<h2>Protección de datos: lo que debes revisar</h2>
+
+<p>Conectar sistemas mueve datos personales, y enviar texto a un modelo los saca de la empresa. Esta sección indica qué leer y qué preguntar; no es asesoría legal, y en un diagnóstico para un cliente la respuesta la da su abogado.</p>
+
+<table>
+  <thead>
+    <tr><th>Norma</th><th>Qué establece (según el informe del curso)</th><th>Pregunta para tu diseño</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://gdpr-info.eu/art-22-gdpr/">RGPD, artículo 22</a> (Unión Europea)</td><td>Derecho a no ser objeto de una decisión basada únicamente en tratamiento automatizado que produzca efectos jurídicos o afecte significativamente; cuando se permite, hay derecho a obtener intervención humana</td><td>¿Algún paso decide solo sobre una persona? En la O6, rechazar una garantía la decide Julián</td></tr>
+    <tr><td><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981">Ley 1581 de 2012</a> (Colombia)</td><td>Principios de finalidad, libertad (consentimiento previo, expreso e informado), veracidad, seguridad y confidencialidad; datos sensibles (artículo 5); figuras de Responsable y Encargado; prohibición de transferir datos a países sin nivel adecuado de protección, con excepciones (artículo 26)</td><td>¿El uso nuevo cabe en la finalidad que el cliente autorizó? ¿Hay datos sensibles? ¿Quién es Responsable y quién Encargado? ¿En qué país procesa los datos el proveedor?</td></tr>
+    <tr><td><a href="https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf">Circular Externa 002 de 2024 de la SIC</a></td><td>Sobre datos personales en sistemas de IA: ponderar idoneidad, necesidad, razonabilidad y proporcionalidad; responsabilidad demostrada; estudio de impacto de privacidad si hay alto riesgo; privacidad desde el diseño y por defecto</td><td>¿Puedes demostrar por qué el modelo necesita cada dato que le envías? ¿El riesgo amerita un estudio de impacto?</td></tr>
+  </tbody>
+</table>
+
+<p>La transferencia internacional es la que más toca a quien automatiza: un proveedor de IA o una plataforma de workflows en el exterior recibe datos de los clientes de tu cliente. Por eso la ficha pide la lista de datos que salen a terceros.</p>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">Confirma el estado de la regulación de IA en Colombia</p>
+  <p>Al 29 de noviembre de 2026, el informe de investigación del curso no verificó ninguna ley de IA aprobada en Colombia y lo dejó como pendiente; según el seguimiento de <a href="https://www.mofo.com/artificial-intelligence/colombia">Morrison Foerster</a>, hay proyectos en trámite. Revisa el estado vigente antes de diseñar y antes de entregar un diagnóstico.</p>
+</aside>
+
+<h2>Gestión del cambio</h2>
+
+<p>La mayor parte del esfuerzo no es técnica. BCG lo resume en su regla 10-20-70: 10 % en algoritmos, 20 % en tecnología y datos y 70 % en personas y procesos, según su <a href="https://www.bcg.com/press/24october2024-ai-adoption-in-2024-74-of-companies-struggle-to-achieve-and-scale-value">comunicado de 2024</a>. Si tu plan de piloto solo tiene tareas de construcción, le falta más de la mitad.</p>
+
+<p>Decide antes a qué se destina el tiempo liberado. EY advierte, en el documento ya citado, que sin reorganización las personas liberadas derivan a otras tareas y el ahorro no aparece. La O1 libera horas de Sofía, que trabaja medio tiempo: Laura y Sofía acuerdan antes del piloto a qué van esas horas, y ese acuerdo se escribe en el caso de negocio.</p>
+
+<p>El operador es coautor. Sofía define las equivalencias, revisa las diferencias de la sombra y redacta con Andrés la guía de operación. La consultora Lilach Bullock cuenta el caso contrario: <a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">USD 4.000 en software sin usar</a> porque nadie capacitó al equipo.</p>
+
+<h2>Errores frecuentes</h2>
+
+<table>
+  <thead>
+    <tr><th>Error</th><th>Cómo evitarlo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dibujar solo el camino feliz</td><td>El diagrama TO-BE no se aprueba sin rama de excepción y cola de revisión</td></tr>
+    <tr><td>Reintentar excepciones de negocio</td><td>Clasifica cada fallo; solo los técnicos se reintentan, y con tope</td></tr>
+    <tr><td>Fijar los criterios después de ver los datos</td><td>Criterios de éxito y de parada firmados antes de construir</td></tr>
+    <tr><td>Dar credenciales de escritura a la sombra</td><td>La sombra observa y decide; no tiene autoridad ni produce efectos</td></tr>
+    <tr><td>Pasar de la sombra a todo el volumen</td><td>Canario acotado, con la reversión probada antes de ampliar</td></tr>
+    <tr><td>Usar el usuario de una persona</td><td>Una identidad por automatización, con mínimo privilegio</td></tr>
+    <tr><td>Entregar sin dueño ni alertas</td><td>Paquete de traspaso, flujo de error y fila en el inventario</td></tr>
+    <tr><td>Subir la autonomía porque «va bien»</td><td>Solo cuando el conjunto de evaluación lo respalda</td></tr>
+  </tbody>
+</table>
+
+<aside class="adhesivo">
+  <p class="adhesivo-titulo">Entregable del paso 8</p>
+  <p>Tres documentos cortos. La ficha de automatización, con el diagrama TO-BE y los criterios de éxito y de parada. El informe del piloto: resultados de la sombra y del canario frente a la línea base, casos límite encontrados y la decisión de escalar, ajustar o detener. La guía de operación: qué hace, cómo se apaga, qué alertas emite, quién responde y cuándo se revisa.</p>
+</aside>
+
+<section class="ejercicio">
+  <h3>Aplícalo: diseña el piloto de tu primera oportunidad</h3>
+  <ol>
+    <li>Toma la primera oportunidad de tu matriz del paso 7 que tenga los datos en verde.</li>
+    <li>Responde las ocho preguntas del TO-BE en una tabla y dibuja el diagrama con la rama de excepción y la cola de revisión.</li>
+    <li>Clasifica cinco fallos posibles en de negocio o técnicos y escribe la reacción de cada uno.</li>
+    <li>Escribe tres criterios de éxito y dos de parada, cada uno con un umbral atado a tu línea base.</li>
+    <li>Define qué registrará la sombra y contra qué decisión humana la vas a comparar.</li>
+    <li>Anota el dueño, la credencial que usará y la fecha de la primera revisión.</li>
+  </ol>
+  <p>Usa la plantilla de ficha de automatización de <a href="plantillas.html">plantillas y prompts</a>.</p>
+  <details>
+    <summary>Ver una comprobación rápida</summary>
+    <p>Tu diseño pasa si otra persona puede responder, solo con la ficha, estas tres preguntas: qué ocurre si el disparador llega dos veces, quién se entera si el sistema de destino se cae un sábado y cómo se apaga sin llamarte.</p>
+  </details>
+</section>
+
+<section class="quiz">
+  <h2>Comprueba lo aprendido</h2>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">En la O1, Siigo tarda en responder, el flujo reintenta y al día siguiente aparecen dos facturas del mismo pedido. ¿Qué elemento del diseño faltó?</p>
+    <ul>
+      <li data-op="a">Más reintentos con una espera más larga</li>
+      <li data-op="b">Idempotencia: comprobar si el pedido ya tiene factura antes de crearla</li>
+      <li data-op="c">Una alerta al dueño cuando Siigo se demora</li>
+    </ul>
+    <p class="q-porque">El reintento salió cuando la primera factura sí se había creado. Más reintentos empeoran el problema, y la alerta avisa pero no evita el duplicado. La comprobación con el identificador del pedido hace que repetir no duplique.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">Un pedido llega sin la identificación del cliente. ¿Qué debe hacer el flujo?</p>
+    <ul>
+      <li data-op="a">Reintentar cada cinco minutos hasta que el dato aparezca</li>
+      <li data-op="b">Crear la factura con un valor genérico para no frenar el despacho</li>
+      <li data-op="c">Enviarlo a la cola de revisión con el motivo y no reintentar</li>
+    </ul>
+    <p class="q-porque">Es una excepción de negocio: el dato no cambia solo, así que reintentar no sirve. Inventar un valor produce una factura con error, justo lo que la automatización busca reducir. La cola le da a Sofía el caso con su motivo.</p>
+  </div>
+  <div class="q" data-correcta="a">
+    <p class="q-texto">Para acelerar la sombra de la O1, alguien propone darle al flujo la credencial de escritura de Siigo «y luego borramos las facturas de prueba». ¿Qué respondes?</p>
+    <ul>
+      <li data-op="a">No: la sombra duplica la observación y la decisión, nunca la autoridad ni los efectos</li>
+      <li data-op="b">Sí, siempre que las pruebas se hagan fuera del horario de Sofía</li>
+      <li data-op="c">Sí, pero solo durante la primera semana</li>
+    </ul>
+    <p class="q-porque">Con credenciales de escritura ya no es sombra: es producción sin controles. El flujo registra la factura que habría creado y se compara con la de Sofía. Los efectos reales empiezan en el canario, con reversión probada.</p>
+  </div>
+  <div class="q" data-correcta="b">
+    <p class="q-texto">El asistente de garantías (O6) clasifica bien 9 de cada 10 casos del conjunto de evaluación cuando se corre una vez. ¿Qué falta saber antes de ponerlo frente a casos reales?</p>
+    <ul>
+      <li data-op="a">Nada: 90 % supera el 83 % de completo y correcto de P1</li>
+      <li data-op="b">Si acierta cada caso todas las veces que se repite, y qué hace Julián con los que falla</li>
+      <li data-op="c">Si un modelo más grande llega al 100 %</li>
+    </ul>
+    <p class="q-porque">De cara al cliente importa acertar en todos los intentos (pass^k), no en uno. Comparar con el indicador de otro proceso no dice nada, y cambiar de modelo no reemplaza la aprobación humana del nivel 2.</p>
+  </div>
+  <div class="q" data-correcta="c">
+    <p class="q-texto">El piloto de la O1 funcionó. Tres meses después, Laura no ve ningún ahorro. ¿Cuál es la causa más probable según lo visto?</p>
+    <ul>
+      <li data-op="a">La línea base estaba mal medida</li>
+      <li data-op="b">Faltó una herramienta de monitoreo más completa</li>
+      <li data-op="c">Nadie decidió antes a qué se destinaría el tiempo liberado</li>
+    </ul>
+    <p class="q-porque">EY advierte que, sin reorganización, el tiempo liberado deriva a otras tareas y el beneficio no se materializa. La decisión sobre esas horas va en el caso de negocio, antes del piloto.</p>
+  </div>
+</section>
+
+<section class="fuentes">
+  <h2>Fuentes de este módulo</h2>
+  <ul>
+    <li><a href="https://www.iyaralabs.com/blog/audit-rank-ship-ai-implementation-framework">Iyara Labs, «Audit → Rank → Ship»</a>: ficha de una página y paquete de traspaso (metodología de agencia).</li>
+    <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/agentic-ai-assessment">UiPath, evaluación de ideas de IA agéntica</a>: campos de rol, límites, fuentes de conocimiento e intervención humana.</li>
+    <li><a href="https://docs.uipath.com/task-capture/standalone/2022.4/user-guide/details-about-the-pdd">UiPath, detalles de la plantilla PDD</a>: contenido del documento de definición del proceso.</li>
+    <li><a href="https://forum.uipath.com/t/pdd-and-sdd-templates/800665">Foro de UiPath, plantillas PDD y SDD</a>: descripción del SDD (fuente secundaria).</li>
+    <li><a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">EY, «Get ready for robots» (2016)</a>: documentación proporcional y beneficio que no se materializa.</li>
+    <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI, «A practical guide to building agents»</a>: cuándo interviene una persona.</li>
+    <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic, «Demystifying evals for AI agents» (2026)</a>: qué es una eval, 20–50 casos y pass^k.</li>
+    <li><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic, «Building effective agents» (2024)</a>: la solución más simple posible.</li>
+    <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP, LLM01:2025 Prompt Injection</a> y <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">LLM06:2025 Excessive Agency</a>: guardrails y autorización en los sistemas de destino.</li>
+    <li><a href="https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot">McCarthy Tétrault, «Moffatt v. Air Canada»</a>: responsabilidad por lo que dice un chatbot (fuente secundaria).</li>
+    <li><a href="https://dev.to/digitalcolliers/how-to-run-an-ai-audit-finding-where-ai-actually-moves-the-needle-in-your-business-5ghc">Digital Colliers, «How to run an AI audit»</a>: un caso de uso a la vez y semáforo de datos.</li>
+    <li><a href="https://tax.thomsonreuters.com/blog/the-5-phase-ai-implementation-roadmap-why-your-audit-firm-cant-skip-the-pilot/">Thomson Reuters, «The 5-phase AI implementation roadmap»</a>: criterios de éxito, equipo piloto y medición.</li>
+    <li><a href="https://hackernoon.com/how-to-shadow-test-an-ai-agent-without-letting-it-act-twice">HackerNoon, «How to shadow test an AI agent without letting it act twice»</a>: modo sombra y despliegue gradual.</li>
+    <li><a href="https://docs.n8n.io/flow-logic/error-handling/">n8n, documentación de manejo de errores</a>: flujo de error (dato tomado de un extracto).</li>
+    <li><a href="https://www.lowcode.agency/blog/zapier-automation-audit">LOW/CODE Agency, «Zapier automation audit»</a>: auditoría cada 3 a 6 meses.</li>
+    <li><a href="https://www.theregister.com/2024/01/23/dpd_chatbot_goes_rogue">The Register, sobre el chatbot de DPD (2024)</a>: fallo tras una actualización (prensa secundaria).</li>
+    <li><a href="https://learn.microsoft.com/en-us/power-automate/guidance/automation-kit/overview/automation-coe-strategy">Microsoft, estrategia del centro de excelencia de automatización</a>: entornos separados.</li>
+    <li><a href="https://www.forrester.com/blogs/the-state-of-agentic-ai-in-2026-companies-are-chasing-few-are-catching/">Forrester, «The state of agentic AI in 2026»</a>: identidad y credenciales por agente.</li>
+    <li><a href="https://gdpr-info.eu/art-22-gdpr/">Reglamento General de Protección de Datos, artículo 22</a>: decisiones automatizadas.</li>
+    <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981">Colombia, Ley 1581 de 2012</a>: principios, datos sensibles, Responsable, Encargado y transferencia internacional.</li>
+    <li><a href="https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf">Superintendencia de Industria y Comercio, Circular Externa 002 de 2024</a>: datos personales en sistemas de IA.</li>
+    <li><a href="https://www.mofo.com/artificial-intelligence/colombia">Morrison Foerster, seguimiento de regulación de IA en Colombia</a>: proyectos en trámite (por confirmar).</li>
+    <li><a href="https://www.bcg.com/press/24october2024-ai-adoption-in-2024-74-of-companies-struggle-to-achieve-and-scale-value">BCG, comunicado sobre adopción de IA (2024)</a>: regla 10-20-70 (dato tomado de un extracto).</li>
+    <li><a href="https://www.lilachbullock.com/ai-audit-for-small-business-what-it-includes/">Lilach Bullock, «AI audit for small business»</a>: software sin usar por falta de capacitación (autorreportado).</li>
+  </ul>
+</section>

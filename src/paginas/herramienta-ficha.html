@@ -1,0 +1,115 @@
+<!--meta
+{
+  "titulo": "Ficha de proceso",
+  "navegacion": "Ficha de proceso",
+  "resumen": "Describe un proceso paso a paso y obtén sus métricas, la lectura de dónde se va el tiempo y el diagrama de carriles listo para copiar.",
+  "grupo": "herramientas",
+  "orden": 1,
+  "scripts": ["diagramas.js", "tools/ficha.js"]
+}
+-->
+<p>Sirve para los pasos 3 y 4 del método. Llena lo que sepas; lo que no sepas es una pregunta para la siguiente entrevista. Todo se guarda en este navegador y no sale de él. Si quieres ver una ficha terminada, carga el ejemplo de Circuito.</p>
+
+<noscript><p class="aviso aviso-cuidado">Esta herramienta necesita JavaScript. Puedes usar la plantilla en Markdown de <a href="plantillas.html">plantillas y prompts</a>.</p></noscript>
+
+<div class="panel" id="ficha-barra">
+  <div class="rejilla-campos">
+    <label class="campo"><span>Proceso guardado</span><select id="ficha-selector"></select></label>
+    <div class="fila-botones al-pie">
+      <button class="boton boton-secundario boton-chico" type="button" id="ficha-nueva">Nuevo proceso</button>
+      <button class="boton boton-secundario boton-chico" type="button" id="ficha-ejemplo">Cargar el ejemplo de Circuito</button>
+      <button class="boton boton-secundario boton-chico" type="button" id="ficha-borrar">Eliminar este proceso</button>
+    </div>
+  </div>
+  <p class="estado" id="ficha-estado" role="status"></p>
+</div>
+
+<form id="ficha" autocomplete="off">
+  <h2>Identificación</h2>
+  <div class="panel">
+    <div class="rejilla-campos">
+      <label class="campo ancho"><span>Nombre del proceso</span><input type="text" name="nombre" placeholder="Verbo + objeto: despachar un pedido"><small>Un verbo y un objeto. Si necesitas una «y», son dos procesos.</small></label>
+      <label class="campo"><span>Empieza cuando…</span><input type="text" name="disparador" placeholder="El pedido queda pagado"></label>
+      <label class="campo"><span>Termina cuando…</span><input type="text" name="resultado" placeholder="El cliente recibe el número de guía"></label>
+      <label class="campo"><span>Dueño del proceso</span><input type="text" name="dueno"></label>
+      <label class="campo"><span>Quién recibe el resultado</span><input type="text" name="cliente"></label>
+      <label class="campo"><span>Casos al mes</span><input type="number" name="volumen" min="0" step="1" inputmode="numeric"><small>Si nadie lo sabe, ese ya es un hallazgo: anota una estimación y baja la confianza.</small></label>
+      <label class="campo"><span>Costo por hora de trabajo</span><input type="number" name="costoHora" min="0" step="100" inputmode="numeric"><small>Costo cargado (salario más prestaciones), en tu moneda.</small></label>
+      <label class="campo ancho"><span>Qué incluye y qué queda fuera</span><textarea name="alcance" rows="2"></textarea></label>
+    </div>
+  </div>
+
+  <h2>Pasos del estado actual</h2>
+  <p>Un paso por fila, en el orden en que ocurre. «Espera antes» es el tiempo que el caso pasa quieto antes de que alguien lo tome. «% completo y correcto» es la proporción de veces que quien recibe el trabajo puede seguir sin corregir ni preguntar.</p>
+      <table id="ficha-pasos">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Paso</th>
+          <th>Rol</th>
+          <th>Sistema</th>
+          <th>Trabajo (min)</th>
+          <th>Espera antes (min)</th>
+          <th>% completo y correcto</th>
+          <th>% de casos</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th><span class="solo-lector">Acciones</span></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  <div class="fila-botones"><button class="boton boton-secundario" type="button" id="ficha-agregar-paso">Agregar un paso</button></div>
+
+  <h2>Retrabajo</h2>
+  <p>Lo que se hace porque algo salió mal: corregir, volver a pedir un dato, repetir. Es tiempo que no aparece en el camino normal.</p>
+      <table id="ficha-retrabajo">
+      <thead><tr><th>Qué se repite o corrige</th><th>Casos al mes</th><th>Minutos por caso</th><th><span class="solo-lector">Acciones</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  <div class="fila-botones"><button class="boton boton-secundario" type="button" id="ficha-agregar-retrabajo">Agregar un retrabajo</button></div>
+
+  <h2>Reglas, excepciones y dolores</h2>
+  <div class="panel">
+    <div class="rejilla-campos">
+      <label class="campo"><span>Decisiones y reglas</span><textarea name="reglas" rows="4" placeholder="Si el pago está pendiente, se verifica en la pasarela antes de alistar"></textarea><small>Una por línea, como «si… entonces…».</small></label>
+      <label class="campo"><span>Excepciones</span><textarea name="excepciones" rows="4" placeholder="Dirección incompleta: se escribe al cliente (6 % de los pedidos)"></textarea><small>Cuál, con qué frecuencia y quién la resuelve.</small></label>
+      <label class="campo"><span>Dolores y atajos, en palabras de quien opera</span><textarea name="dolores" rows="4"></textarea></label>
+      <label class="campo"><span>De dónde salen los números</span><textarea name="fuenteDatos" rows="4" placeholder="Tiempos estimados en taller; volumen del reporte de pedidos"></textarea></label>
+      <label class="campo"><span>Confianza en los datos</span>
+        <select name="confianza">
+          <option value="">Sin definir</option>
+          <option value="alta">Alta: medido o sacado de un sistema</option>
+          <option value="media">Media: estimado y contrastado</option>
+          <option value="baja">Baja: estimado por una sola persona</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</form>
+
+<h2>Lo que dicen los números</h2>
+<dl class="cifras" id="ficha-cifras"></dl>
+<div class="panel">
+  <h3>Lectura</h3>
+  <ul class="lectura" id="ficha-lectura"><li>Agrega pasos con sus tiempos para ver la lectura.</li></ul>
+</div>
+
+<h2>Diagrama de carriles</h2>
+<p>Se genera con los pasos, un carril por rol. El código es Mermaid: cópialo a tu repositorio junto a la ficha.</p>
+<figure>
+  <pre class="diagrama" id="ficha-diagrama">El diagrama aparece cuando hay al menos un paso.</pre>
+</figure>
+<details>
+  <summary>Ver el código Mermaid</summary>
+  <pre><code id="ficha-mermaid"></code></pre>
+</details>
+
+<h2>Llevarte la ficha</h2>
+<div class="fila-botones">
+  <button class="boton" type="button" id="ficha-copiar-md">Copiar como Markdown</button>
+  <button class="boton boton-secundario" type="button" id="ficha-descargar-md">Descargar .md</button>
+  <button class="boton boton-secundario" type="button" id="ficha-descargar-json">Descargar .json</button>
+  <label class="boton boton-secundario">Abrir un .json<input type="file" id="ficha-abrir" accept="application/json,.json" class="solo-lector"></label>
+</div>
+<p>El siguiente paso es clasificar cada paso con la <a href="herramienta-escalera.html">escalera de soluciones</a> y llevar las oportunidades a la <a href="herramienta-matriz.html">matriz</a>.</p>

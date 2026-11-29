@@ -1,0 +1,110 @@
+<!--meta
+{
+  "titulo": "Fuentes e investigación",
+  "resumen": "De dónde sale el contenido del curso, cómo se verificó cada dato y qué quedó pendiente de confirmar.",
+  "grupo": "referencia",
+  "orden": 2
+}
+-->
+<p class="entrada">El curso se escribió a partir de cuatro investigaciones hechas el 29 de noviembre de 2026. Cada módulo enlaza sus fuentes al final; esta página explica el método y reúne las lecturas que más pesan.</p>
+
+<h2>Las cuatro investigaciones</h2>
+<p>Los informes completos están en el repositorio, con la dirección de cada fuente junto a cada afirmación.</p>
+<table>
+  <thead>
+    <tr><th>Informe</th><th>Qué cubre</th><th>Alimenta los módulos</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="https://github.com/ferbbo/curso-mapeo-procesos/blob/main/docs/investigacion/01-mapeo.md">Metodologías de mapeo y levantamiento</a></td><td>Arquitectura de procesos, notaciones, técnicas de levantamiento, banco de preguntas, métricas, análisis Lean y herramientas para diagramar</td><td>1 a 6</td></tr>
+    <tr><td><a href="https://github.com/ferbbo/curso-mapeo-procesos/blob/main/docs/investigacion/02-identificacion.md">Identificar, evaluar y priorizar automatizaciones</a></td><td>Criterios de automatizabilidad, árbol de decisión, workflow frente a agente, riesgos de la IA, retorno, tasas de fracaso, gobierno y protección de datos</td><td>1, 6, 7, 8 y 9</td></tr>
+    <tr><td><a href="https://github.com/ferbbo/curso-mapeo-procesos/blob/main/docs/investigacion/03-tecnologias.md">Tecnologías vigentes a finales de 2026</a></td><td>Workflows, RPA y uso de computador, modelos, agentes y protocolos, documentos, canales, orquestación, integración, observabilidad y software de Colombia y Latinoamérica</td><td>10 y 11</td></tr>
+    <tr><td><a href="https://github.com/ferbbo/curso-mapeo-procesos/blob/main/docs/investigacion/04-auditoria.md">Cómo se hace un diagnóstico en la práctica</a></td><td>Metodologías publicadas por consultoras y agencias, guiones, plantillas, uso de IA en el diagnóstico, pilotos, casos y antipatrones</td><td>2, 3, 9, 12 y 13</td></tr>
+  </tbody>
+</table>
+
+<h2>El delta: qué se tomó de cada escuela</h2>
+<p>Las cuatro investigaciones se cruzaron buscando dos cosas: lo que todas las escuelas hacen y lo que solo una aporta. El método del curso es el resultado.</p>
+<table>
+  <thead>
+    <tr><th>Lo que hacen todas</th><th>Paso del método</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Empiezan por el problema de negocio, no por la herramienta</td><td>1. Encuadrar</td></tr>
+    <tr><td>Hablan con quien ejecuta el trabajo, además de quien lo dirige</td><td>3. Descubrir</td></tr>
+    <tr><td>Documentan el estado actual real: disparador, pasos, decisiones, excepciones, sistemas</td><td>2 y 3</td></tr>
+    <tr><td>Cuantifican frecuencia, tiempo, errores y costo</td><td>4. Medir</td></tr>
+    <tr><td>Simplifican antes de automatizar</td><td>5. Cuestionar</td></tr>
+    <tr><td>Separan «¿se puede?» de «¿vale la pena?»</td><td>6 y 7</td></tr>
+    <tr><td>Recomiendan pocos primeros pasos y un piloto medido antes de escalar</td><td>7 y 8</td></tr>
+    <tr><td>Nombran un dueño y validan con los participantes</td><td>3 y 8</td></tr>
+  </tbody>
+</table>
+<p>El aporte propio de cada escuela y su punto ciego están en el <a href="modulo-01-fundamentos.html">módulo 1</a>.</p>
+
+<h2>Cómo se verificó cada dato</h2>
+<p>Los informes marcan cada afirmación con su nivel de verificación, y los módulos respetan esas marcas.</p>
+<table>
+  <thead>
+    <tr><th>Nivel</th><th>Qué significa</th><th>Cómo aparece en el curso</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Verificado</td><td>Se leyó la fuente primaria</td><td>Se afirma, con enlace</td></tr>
+    <tr><td>Secundario</td><td>Viene de un extracto, de prensa o de un comparador; la fuente primaria es de pago o no cargó</td><td>Se atribuye («según…») y se enlaza</td></tr>
+    <tr><td>Autorreportado</td><td>La cifra la publica el proveedor o la agencia que hizo el trabajo</td><td>Se dice quién la reporta</td></tr>
+    <tr><td>No verificado</td><td>No se encontró fuente fiable</td><td>No se usa como hecho</td></tr>
+    <tr><td>Propuesta del curso</td><td>Síntesis propia a partir de varias fuentes</td><td>Se presenta como recomendación</td></tr>
+  </tbody>
+</table>
+
+<aside class="aviso aviso-cuidado">
+  <p class="aviso-titulo">Lo que caduca primero</p>
+  <p>Precios, nombres de producto y disponibilidad de las API. En 2026 cambiaron de modelo de cobro varias plataformas de workflows y WhatsApp, y hubo adquisiciones y retiros de productos de agentes. Confirma en la página oficial el día que tomes una decisión de compra.</p>
+</aside>
+
+<h2>Lecturas que más pesan</h2>
+<h3>Mapear y medir</h3>
+<ul>
+  <li><a href="https://www.apqc.org/process-frameworks/pcf-faqs">APQC, preguntas frecuentes del Process Classification Framework</a>: el inventario como lista de selección.</li>
+  <li><a href="https://docs.camunda.io/docs/components/best-practices/modeling/creating-readable-process-models/">Camunda, «Creating readable process models»</a> y <a href="https://www.vdaalst.com/publications/p574.pdf">Mendling, Reijers y van der Aalst, «Seven process modeling guidelines»</a>: reglas de calidad de un modelo.</li>
+  <li><a href="https://www.signavio.com/wiki/process-discovery/process-mapping-mistakes/">SAP Signavio, errores al mapear procesos</a>.</li>
+  <li><a href="https://redhat.com/de/blog/metrics-based-process-mapping-mbpm">Red Hat, «Metrics-based process mapping»</a>: tiempo de proceso, tiempo total y porcentaje completo y correcto.</li>
+  <li><a href="https://leanblog.org/2007/07/3-forms-of-any-process">Mark Graban, las tres formas de un proceso</a>.</li>
+  <li><a href="https://www.lean.org/the-lean-post/articles/the-eight-wastes-of-lean/">Lean Enterprise Institute, los ocho desperdicios</a> y <a href="https://blog.gembaacademy.com/?p=22165">Gemba Academy, eliminar, combinar, reordenar y simplificar antes de automatizar</a>.</li>
+  <li><a href="https://folk.idi.ntnu.no/thomasos/paper/hammer_reengineering.pdf">Michael Hammer, «Reengineering Work: Don't Automate, Obliterate» (1990)</a>.</li>
+</ul>
+<h3>Decidir qué automatizar y con qué</h3>
+<ul>
+  <li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, «Building effective agents»</a>: workflows frente a agentes y sus patrones.</li>
+  <li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI, «A practical guide to building agents»</a>: cuándo un agente y cuándo interviene una persona.</li>
+  <li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan">Microsoft, plan de estrategia para agentes</a> y <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system">Google Cloud, cómo elegir un patrón de diseño agéntico</a>: cuándo no usar un agente.</li>
+  <li><a href="https://docs.uipath.com/automation-hub/automation-cloud/latest/user-guide/information-about-the-detailed-assessment-algorithm">UiPath Automation Hub, algoritmo de evaluación detallada</a>: factibilidad, potencial y facilidad de implementación.</li>
+  <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work">McKinsey, seis lecciones de un año de IA agéntica</a>.</li>
+  <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic, «Demystifying evals for AI agents»</a>.</li>
+  <li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP, inyección de prompts</a>, <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">agencia excesiva</a> y <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison, la «trifecta letal»</a>.</li>
+</ul>
+<h3>Por qué fallan los proyectos</h3>
+<ul>
+  <li><a href="https://www.rand.org/pubs/research_reports/RRA2680-1.html">RAND, causas raíz del fracaso de proyectos de IA (2024)</a>.</li>
+  <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner, pronóstico de cancelación de proyectos agénticos (2025)</a>.</li>
+  <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">McKinsey, «The state of AI» (2026)</a>.</li>
+  <li><a href="https://www.eyfinancialservicesthoughtgallery.ie/wp-content/uploads/2016/11/ey-get-ready-for-robots.pdf">EY, «Get ready for robots» (2016)</a>.</li>
+  <li><a href="https://www.forrester.com/blogs/automation-builders-beware-dont-repeat-the-rpa-mistakes-with-agentic-automation/">Forrester, no repetir con agentes los errores del RPA</a>.</li>
+</ul>
+<h3>Datos personales</h3>
+<ul>
+  <li><a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981">Colombia, Ley 1581 de 2012</a>.</li>
+  <li><a href="https://sedeelectronica.sic.gov.co/sites/default/files/normativa/Circular%20Externa%20No.%20002%20del%2021%20de%20agosto%20de%202024.pdf">Superintendencia de Industria y Comercio, Circular Externa 002 de 2024</a>, sobre datos personales en sistemas de IA.</li>
+  <li><a href="https://gdpr-info.eu/art-22-gdpr/">RGPD, artículo 22</a>, sobre decisiones automatizadas.</li>
+</ul>
+
+<h2>Lo que quedó sin confirmar</h2>
+<p>Estos puntos no se pudieron verificar en fuente primaria. El curso no los afirma, y conviene que los confirmes si dependes de ellos.</p>
+<ul>
+  <li>La tarifa exacta de WhatsApp Business Platform para Colombia y los precios por plan de varias plataformas (Make, Activepieces, Pipedream, UiPath, Automation Anywhere).</li>
+  <li>La disponibilidad y el alcance de la API de varios sistemas locales: World Office, Helisa, Bold, Servientrega, las guías nacionales de Coordinadora y Envía (Colvanes). En Siigo, qué planes la habilitan.</li>
+  <li>El estado de la regulación de inteligencia artificial en Colombia: al cierre de la investigación había proyectos en trámite y ninguna ley aprobada verificada.</li>
+  <li>La cita atribuida a Bill Gates sobre automatizar operaciones ineficientes, que no se contrastó con el libro.</li>
+  <li>Las cifras sobre el peso del mantenimiento en el costo de los robots de RPA, que solo aparecen en blogs de proveedores.</li>
+  <li>Los casos de pymes latinoamericanas con cifras: son anónimos y los publica la agencia que hizo el trabajo.</li>
+</ul>
+<p>Si encuentras un dato desactualizado, abre una incidencia en <a href="https://github.com/ferbbo/curso-mapeo-procesos/issues">el repositorio</a>.</p>
